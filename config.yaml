@@ -10,7 +10,8 @@ paths:
 secrets_file: secrets.env   # copie de secrets.example.env, jamais partagé
 
 format:
-  min_seconds: 62      # > 1 min : éligible TikTok Creator Rewards ; reste un Short YouTube (< 3 min)
+  min_seconds: 0       # phase croissance (décision du 30/11) : épisodes courts 30–40 s ; repasser à 62 pour viser la rémunération TikTok (> 1 min)
+  target_seconds: 35
 
 tts:
   engine: piper         # gratuit, local (option google = voix Chirp 3 HD, demande une carte bancaire : refusée le 30/11)
@@ -27,7 +28,7 @@ veille:
   queries: ["vrai prix", "combien coûte", "décomposition prix", "où va ton argent", "prix carburant"]
 
 publication:
-  per_day: 1            # rythme du test 30 jours
+  per_day: 2            # 2 vidéos par jour (12h17 et 18h17)
   hour_local: "18:30"   # heure de lancement conseillée pour la tâche planifiée
 
 platforms:
@@ -41,7 +42,7 @@ platforms:
     app_audited: false
 
 qc:
-  min_duration: 61
+  min_duration: 15
   max_duration: 179
 
 costs_eur_per_video:   # tenu à jour à chaque activation d'un service payant (aucun actif)

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: ["usine/**", "episodes/**", "config.yaml", "requirements.txt", ".github/workflows/production.yml"]
   schedule:
+    - cron: "17 11 * * *"   # 12h17 à Paris (heure d'hiver)
     - cron: "17 17 * * *"   # 18h17 à Paris (heure d'hiver)
   workflow_dispatch:
     inputs:

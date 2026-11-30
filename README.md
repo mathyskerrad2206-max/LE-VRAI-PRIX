@@ -33,3 +33,13 @@ Sur GitHub : onglet Actions → « Production quotidienne » → Run workflow (m
 
 Historique : `data/usine.sqlite` (videos, publications, stats, errors, inspirations). Vidéos : artefacts de chaque exécution (30 jours).
 Polices Inter : licence SIL OFL 1.1 (`assets/fonts/LICENSE-Inter.txt`).
+
+## Règles de rédaction des épisodes (à suivre par la tâche quotidienne)
+Décision du 30/11/2026 après le pilote (76 s : 1,6 % des spectateurs jusqu'au bout, la plupart partis dans les 3 premières secondes) :
+- **Format court, phase de croissance** : 30 à 40 s, 5 à 7 scènes, 70 à 95 mots de narration au total.
+- **Première image = la chute** : scène `hook` avec les lignes à `t: 0` (affichées instantanément), compteur avec `from` proche de `to`. Première phrase ≤ 10 mots : la chute ou la question qui l'annonce.
+- Un changement visuel toutes les 3 à 5 s (le rendu ajoute un zoom « punch » à chaque nouveau plan).
+- Tutoiement, ton vivant ; fin : question à commenter + « abonne-toi pour le prochain prix ».
+- Titre ≤ 100 caractères avec les mots recherchés (« prix », le produit, l'année).
+- Éviter tabac, alcool, jeux d'argent (diffusion restreinte sur TikTok).
+- **Rythme : 2 vidéos par jour** (12h17 et 18h17) → garder **4 fiches prêtes** non publiées en permanence.

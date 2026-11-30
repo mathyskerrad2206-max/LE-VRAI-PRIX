@@ -130,8 +130,9 @@ def chrome(d, ctx: Ctx, t_abs: float):
 
 def scene_hook(d, sc, t, ctx):
     y = 470
+    first = ctx.t0 == 0  # tout premier plan de la vidéo : rien ne doit « arriver », tout est déjà là
     for ln in sc["lines"]:
-        a = ease_out((t - ln["t"]) / 0.35)
+        a = 1.0 if (first and ln["t"] == 0) else ease_out((t - ln["t"]) / 0.25)
         if t < ln["t"]:
             y += int(ln.get("size", 80) * 1.25) + 50
             continue
@@ -139,7 +140,7 @@ def scene_hook(d, sc, t, ctx):
         dy = (1 - a) * 40
         if "counter" in ln:
             c = ln["counter"]
-            k = ease_out((t - ln["t"]) / c["dur"])
+            k = 1.0 if (first and ln["t"] == 0) else ease_out((t - ln["t"]) / c["dur"])
             v = c["from"] + (c["to"] - c["from"]) * k
             txt = fr_number(v) + " €"
         else:
@@ -265,6 +266,12 @@ def draw_frame(sc, t, ctx: Ctx, caption: str | None = None) -> Image.Image:
     d = ImageDraw.Draw(layer)
     chrome(d, ctx, ctx.t0 + t)
     SCENES[sc["type"]](d, sc, t, ctx)
+    if t < 0.3 and ctx.t0 > 0:  # « punch » de zoom à chaque changement de plan (rythme)
+        k = 1 + 0.06 * (1 - ease_out(t / 0.3))
+        big = layer.resize((int(W * k), int(H * k)), Image.BILINEAR)
+        x0, y0 = (big.width - W) // 2, (big.height - H) // 2
+        layer = big.crop((x0, y0, x0 + W, y0 + H))
+        d = ImageDraw.Draw(layer)
     if caption:  # sous-titres de la voix off (mode voix)
         cs = fit_size(d, caption, "black", 58, SAFE_X1 - SAFE_X0 - 60)
         tw = max(d.textlength(l, font=font("black", cs)) for l in caption.split("\n"))
