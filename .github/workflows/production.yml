@@ -98,6 +98,16 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
+      - name: Aperçu de la dernière vidéo (branche « apercu », écrasée à chaque fois)
+        if: always()
+        run: |
+          ls output/*.mp4 >/dev/null 2>&1 || exit 0
+          mkdir -p /tmp/apercu && cp output/*.mp4 output/*.jpg output/*.json /tmp/apercu/ 2>/dev/null || true
+          cd /tmp/apercu && git init -q -b apercu
+          git config user.name "le-vrai-prix-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Aperçu exécution ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apercu
+
       - name: Enregistrer l'historique
         if: always()
         run: |
