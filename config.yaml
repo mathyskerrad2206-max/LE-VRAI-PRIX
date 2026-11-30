@@ -18,7 +18,9 @@ tts:
     voice: fr-FR-Chirp3-HD-Puck   # voix masculine dynamique ; alternatives : Charon, Fenrir, Aoede, Kore
     speaking_rate: 1.08
   piper_model: models/fr_FR-siwis-medium.onnx
-  length_scale: 0.92
+  length_scale: 0.86    # voix A (siwis) choisie le 30/11 : plus rapide…
+  noise_scale: 0.8      # …et plus expressive
+  noise_w_scale: 0.9
 
 veille:
   days: 30

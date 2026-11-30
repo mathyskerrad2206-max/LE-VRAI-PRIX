@@ -76,8 +76,15 @@ def synth(text: str, out_wav: str, cfg: dict) -> str | None:
         from piper import PiperVoice, SynthesisConfig
 
         voice = PiperVoice.load(model)
+        kw = dict(length_scale=scale, noise_scale=float(cfg["tts"].get("noise_scale", 0.8)),
+                  noise_w_scale=float(cfg["tts"].get("noise_w_scale", 0.9)))
+        try:
+            syn = SynthesisConfig(**kw)
+        except TypeError:  # anciennes versions sans noise_w_scale
+            kw.pop("noise_w_scale")
+            syn = SynthesisConfig(**kw)
         with wave.open(out_wav, "wb") as wf:
-            voice.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=scale))
+            voice.synthesize_wav(text, wf, syn_config=syn)
         return out_wav
     except ImportError:
         pass
