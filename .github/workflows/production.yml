@@ -1,6 +1,9 @@
 name: Production quotidienne
 
 on:
+  push:                     # chaque modification du code ou d'un épisode = production test automatique
+    branches: [main]
+    paths: ["usine/**", "episodes/**", "config.yaml", "requirements.txt", ".github/workflows/production.yml"]
   schedule:
     - cron: "17 17 * * *"   # 18h17 à Paris (heure d'hiver)
   workflow_dispatch:
@@ -66,7 +69,7 @@ jobs:
 
       - name: Produire (et publier en mode auto)
         env:
-          MODE: ${{ inputs.mode || vars.MODE || 'test' }}
+          MODE: ${{ github.event_name == 'push' && 'test' || inputs.mode || vars.MODE || 'test' }}
           EP: ${{ inputs.episode }}
         run: |
           case "$MODE" in test|auto) ;; *) MODE=test ;; esac

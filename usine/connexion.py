@@ -17,7 +17,12 @@ from . import youtube
 
 
 def redirect_uri() -> str:
-    return os.environ["PAGES_URL"].rstrip("/") + "/callback.html"
+    url = os.environ.get("PAGES_URL")
+    if not url:
+        import yaml
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        url = yaml.safe_load(open(os.path.join(root, "config.yaml")))["pages_url"]
+    return url.rstrip("/") + "/callback.html"
 
 
 def youtube_link():
