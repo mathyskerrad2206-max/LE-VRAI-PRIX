@@ -13,7 +13,7 @@ format:
   min_seconds: 62      # > 1 min : éligible TikTok Creator Rewards ; reste un Short YouTube (< 3 min)
 
 tts:
-  engine: google        # google = voix humaine Chirp 3 HD si GOOGLE_TTS_API_KEY existe, sinon Piper (gratuit, local)
+  engine: piper         # gratuit, local (option google = voix Chirp 3 HD, demande une carte bancaire : refusée le 30/11)
   google:
     voice: fr-FR-Chirp3-HD-Puck   # voix masculine dynamique ; alternatives : Charon, Fenrir, Aoede, Kore
     speaking_rate: 1.08

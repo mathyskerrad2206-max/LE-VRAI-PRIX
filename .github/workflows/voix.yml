@@ -1,0 +1,34 @@
+name: Échantillons de voix
+
+on:
+  push:
+    branches: [main]
+    paths: ["usine/samples.py", ".github/workflows/voix.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install piper-tts
+      - name: Télécharger les voix
+        run: |
+          mkdir -p models && cd models
+          b=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR
+          for v in siwis/medium/fr_FR-siwis-medium tom/medium/fr_FR-tom-medium upmc/medium/fr_FR-upmc-medium gilles/low/fr_FR-gilles-low; do
+            curl -sSfL -O $b/$v.onnx -O $b/$v.onnx.json || echo "voix indisponible : $v"
+          done
+      - run: python -m usine.samples
+      - name: Publier sur la branche « voix »
+        run: |
+          cd samples && git init -q -b voix
+          git config user.name "le-vrai-prix-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Échantillons de voix"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voix
