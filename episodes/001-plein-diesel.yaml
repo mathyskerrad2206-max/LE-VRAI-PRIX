@@ -81,7 +81,7 @@ voice: true   # utilisée si un moteur TTS est disponible, sinon texte animé se
 scenes:
   - type: hook
     duration: 3.8
-    narration: "Sur ce plein de diesel à cent quatre euros, la station garde… à peine un euro."
+    narration: "Cent quatre euros de diesel… et tu sais combien garde la station ? À peine un euro. Sérieux."
     lines:
       - {t: 0.0, text: "Plein de diesel", size: 84}
       - {t: 0.0, counter: {from: 0, to: 104.91, dur: 0.7, fmt: "{:.2f} €"}, size: 170, color: white}
@@ -89,33 +89,33 @@ scenes:
       - {t: 1.6, text: "0,50 à 1 €", size: 150, color: green}
   - type: intro
     duration: 3.8
-    narration: "Alors, où partent les cent quatre euros restants ? On décortique un plein de cinquante litres."
+    narration: "Alors, où passe tout le reste ? On ouvre ton plein de cinquante litres, et on regarde dedans."
     title: "Où part le reste ?"
     subtitle: "Plein de 50 L de gazole\nprix moyen France : 2,098 €/L"
     source: "Source : DGEC, note du 20/11/2026"
   - type: stack
     duration: 5.0
     reveal: 0
-    narration: "Quarante-huit euros quatre-vingt-cinq paient le gazole lui-même, au prix du marché international."
+    narration: "D'abord, le gazole lui-même : quarante-huit euros quatre-vingt-cinq. Acheté sur le marché mondial. Jusque-là, logique."
     note: "le gazole acheté\nsur le marché mondial"
   - type: stack
     duration: 5.8
     reveal: 1
-    narration: "Trente euros trente-huit d'accise. C'est une taxe fixe : soixante centimes par litre, que le prix monte ou baisse."
+    narration: "Ensuite… l'accise : trente euros trente-huit ! Une taxe fixe : soixante centimes par litre, que le pétrole monte ou qu'il baisse."
     note: "taxe fixe :\n60,75 cts par litre"
   - type: stack
     duration: 6.2
     reveal: 2
-    narration: "Dix-sept euros quarante-huit de TVA. Et elle s'applique aussi sur l'accise : six euros de taxe sur la taxe."
+    narration: "Et là, attention : dix-sept euros quarante-huit de TVA. Sauf que la TVA… se calcule aussi sur l'accise. Six euros de taxe sur la taxe. Oui, vraiment."
     note: "dont 6,08 €\nde TVA… sur l'accise"
   - type: stack
     duration: 6.6
     reveal: 3
-    narration: "Huit euros vingt pour le transport, le stockage et la distribution. La marge nette de la station, elle, tourne souvent autour d'un à deux centimes par litre."
+    narration: "Il reste huit euros vingt pour le transport, le stockage et la distribution. Et la station, dans tout ça ? Sa marge nette tourne souvent autour d'un ou deux centimes par litre. C'est tout."
     note: "marge nette station :\n≈ 1 à 2 cts par litre"
   - type: hook
     duration: 6.4
-    narration: "Et voilà le piège de la taxe fixe : si le prix du pétrole était divisé par deux, ton plein ne baisserait que de vingt-huit pour cent."
+    narration: "Maintenant, le piège de la taxe fixe. Imagine que le prix du pétrole soit divisé par deux. Ton plein, lui, ne baisserait… que de vingt-huit pour cent !"
     lines:
       - {t: 0.0, text: "Le piège de la taxe fixe", size: 76, color: amber}
       - {t: 0.8, text: "Pétrole divisé par 2…", size: 80}
@@ -123,21 +123,21 @@ scenes:
       - {t: 3.2, text: "28 % seulement", size: 140, color: red}
   - type: hook
     duration: 6.0
-    narration: "Avec un plein par semaine, tu verses à l'État deux mille quatre cent quatre-vingt-huit euros par an, rien que sur ton carburant."
+    narration: "Et sur une année ? Avec un plein par semaine, tu donnes à l'État deux mille quatre cent quatre-vingt-huit euros. Rien qu'en carburant !"
     lines:
       - {t: 0.0, text: "1 plein par semaine", size: 84}
       - {t: 0.9, text: "= taxes payées en un an", size: 66}
       - {t: 1.6, counter: {from: 0, to: 2488.72, dur: 1.4, fmt: "{:.2f} €"}, size: 150, color: red}
   - type: summary
     duration: 6.4
-    narration: "Bilan : quarante-sept euros quatre-vingt-six pour l'État, presque autant que le pétrole. Et pour la station, entre cinquante centimes et un euro."
+    narration: "Bilan : quarante-sept euros quatre-vingt-six pour l'État, presque autant que le pétrole lui-même. Et la station ? Entre cinquante centimes et un euro."
     rows:
       - {label: "Pétrole", value: "48,85 €", color: amber}
       - {label: "État (accise + TVA)", value: "47,86 €", color: red, sub: "46 % du plein"}
       - {label: "Station (net)", value: "0,50 à 1 €", color: green}
   - type: outro
     duration: 5.0
-    narration: "Tu pensais que c'était combien ? Dis-le en commentaire, et abonne-toi : un vrai prix décortiqué chaque jour."
+    narration: "Et toi, tu pensais que c'était combien ? Dis-le-moi en commentaire ! Et abonne-toi : chaque jour, je décortique un nouveau prix."
     question: "Tu pensais que\nc'était combien ?"
     next: "Abonne-toi : un vrai prix\nchaque jour"
 
