@@ -1,0 +1,6 @@
+pyyaml
+requests
+numpy
+scipy
+pillow
+piper-tts

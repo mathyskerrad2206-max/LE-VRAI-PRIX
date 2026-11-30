@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autorisation reçue — Le Vrai Prix</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Autorisation reçue</h1>
+<p id="msg">Copie ce code, puis relance le workflow « Connexion d'un compte » sur GitHub en le collant dans le champ <b>code</b>. Il expire en quelques minutes.</p>
+<code id="code">—</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent).then(()=>{this.textContent='Copié ✓'})">Copier le code</button>
+<script>
+const p=new URLSearchParams(location.search);
+const c=p.get('code'), e=p.get('error');
+document.getElementById('code').textContent = c || ('Erreur : ' + (e||'aucun code reçu') + ' ' + (p.get('error_description')||''));
+if(p.get('state')) document.getElementById('msg').insertAdjacentHTML('afterbegin','<b>Plateforme : '+p.get('state').replace(/[^a-z]/g,'')+'</b><br>');
+</script>
+</body></html>

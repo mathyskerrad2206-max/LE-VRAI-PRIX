@@ -1,0 +1,44 @@
+name: Connexion d'un compte
+
+# 1re exécution sans code : le journal affiche le lien d'autorisation.
+# 2e exécution avec le code affiché par la page de retour : le jeton est rangé dans les secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      plateforme:
+        type: choice
+        options: [youtube, tiktok]
+      code:
+        description: "Code affiché après autorisation (laisser vide la 1re fois)"
+        required: false
+
+jobs:
+  connecter:
+    runs-on: ubuntu-latest
+    env:
+      PAGES_URL: ${{ vars.PAGES_URL }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TOKEN_OUT: /tmp/new_token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Lien ou échange du code
+        env:
+          PLATEFORME: ${{ inputs.plateforme }}
+          CODE: ${{ inputs.code }}
+        run: python -m usine.connexion "$PLATEFORME" "$CODE"
+      - name: Ranger le jeton dans les secrets
+        if: inputs.code != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          PLATEFORME: ${{ inputs.plateforme }}
+        run: |
+          NAME=$( [ "$PLATEFORME" = youtube ] && echo YOUTUBE_REFRESH_TOKEN || echo TIKTOK_REFRESH_TOKEN )
+          gh secret set "$NAME" --repo "$GITHUB_REPOSITORY" < "$TOKEN_OUT"
+          rm -f "$TOKEN_OUT"

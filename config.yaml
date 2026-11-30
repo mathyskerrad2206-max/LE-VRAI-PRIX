@@ -1,0 +1,46 @@
+# Le Vrai Prix — configuration de l'usine à Shorts
+mode: test            # test = produit et enregistre en local ; auto = publie si accès + audits OK
+
+paths:
+  episodes: episodes
+  output: output
+  db: data/usine.sqlite
+
+secrets_file: secrets.env   # copie de secrets.example.env, jamais partagé
+
+format:
+  min_seconds: 62      # > 1 min : éligible TikTok Creator Rewards ; reste un Short YouTube (< 3 min)
+
+tts:
+  engine: piper                         # gratuit, local. "none" = texte animé seul
+  piper_model: models/fr_FR-siwis-medium.onnx
+  length_scale: 0.92
+
+veille:
+  days: 30
+  queries: ["vrai prix", "combien coûte", "décomposition prix", "où va ton argent", "prix carburant"]
+
+publication:
+  per_day: 1            # rythme du test 30 jours
+  hour_local: "18:30"   # heure de lancement conseillée pour la tâche planifiée
+
+platforms:
+  youtube:
+    enabled: true
+    privacy: public
+    api_project_audited: false   # passe à true une fois l'audit YouTube API accepté
+  tiktok:
+    enabled: true
+    mode: draft                  # draft = arrive dans ta boîte TikTok, tu valides ; direct = après audit
+    app_audited: false
+
+qc:
+  min_duration: 61
+  max_duration: 179
+
+costs_eur_per_video:   # tenu à jour à chaque activation d'un service payant (aucun actif)
+  tts: 0
+  visuels: 0
+  musique: 0
+  script_llm: 0
+  hebergement: 0

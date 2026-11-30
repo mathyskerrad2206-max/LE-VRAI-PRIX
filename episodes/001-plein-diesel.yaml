@@ -1,0 +1,148 @@
+# Épisode pilote — Le Vrai Prix
+id: ep001
+slug: plein-diesel
+series: Le Vrai Prix
+episode_number: 1
+category: energie
+hook_type: chiffre-choc        # sert au test A/B des accroches
+title: "Plein de diesel à 104,91 € : la station garde à peine 1 €"
+description: |
+  Sur un plein de 50 L de gazole à 104,91 €, où va vraiment ton argent ?
+  Pétrole, accise, TVA (calculée aussi sur l'accise), transport et marge de la station : on décortique tout.
+  Prix moyen national du gazole d'après la note hebdomadaire DGEC du 20/11/2026.
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#carburant", "#diesel", "#prix", "#economie", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • DGEC, note hebdomadaire du 20/11/2026 (cotation et marge transport-distribution du gazole) : https://www.ecologie.gouv.fr/sites/default/files/documents/NPG-2026.11.20.pdf
+  • Accise gazole 2026 (0,6075 €/L) : https://services.totalenergies.fr/faq/q/carburant-et-biocarburant-quel-est-le-taux-de-taxe-sur-le-carburant-pour-2026
+  • Marge nette de la station (≈ 1 à 2 cts/L) : https://www.connaissancedesenergies.org/fiche-pedagogique/structuration-des-prix-de-l-essence-et-du-gazole-france
+  Calcul : (97,7 + 16,4 + 60,75) c€/L × 1,20 = 209,82 c€/L. Plein de 50 L = 104,91 €.
+  Taxes (accise + TVA) sur un plein : 47,86 € ; × 52 pleins = 2 488,72 €/an.
+  Cotation divisée par 2 : −29,31 € sur 104,91 €, soit −28 %.
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [50, 20, 1, 2, 2026, 11, 0.5, 60.75, 52]
+
+sources:
+  dgec:
+    publisher: "Ministère de la Transition écologique — DGEC"
+    title: "Note hebdomadaire prix des produits pétroliers, 20/11/2026"
+    url: "https://www.ecologie.gouv.fr/sites/default/files/documents/NPG-2026.11.20.pdf"
+    accessed: "2026-11-29"
+    excerpts: ["97,7", "16,4", "114,1"]
+  accise:
+    publisher: "TotalEnergies (reprend le tarif normal du CIBS)"
+    title: "Quel est le taux de taxe sur le carburant pour 2026 ?"
+    url: "https://services.totalenergies.fr/faq/q/carburant-et-biocarburant-quel-est-le-taux-de-taxe-sur-le-carburant-pour-2026"
+    accessed: "2026-11-29"
+    excerpts: ["60,75"]
+  accise_bis:
+    publisher: "Selectra (cite le bulletin officiel des douanes)"
+    title: "Taxes sur un plein de carburant en 2026"
+    url: "https://selectra.info/finance/actualites/marche/taxes-plein-carburant-2026-regle-or-tva-accise"
+    accessed: "2026-11-29"
+    excerpts: ["60,75 centimes"]
+  marge_station:
+    publisher: "Connaissance des Énergies"
+    title: "Structuration des prix de l'essence et du gazole en France"
+    url: "https://www.connaissancedesenergies.org/fiche-pedagogique/structuration-des-prix-de-l-essence-et-du-gazole-france"
+    accessed: "2026-11-29"
+    excerpts: ["1 ou 2 centimes"]
+
+facts:
+  - {id: cotation_l, value: 97.7, unit: "c€/L", sources: [dgec], claim: "Cotation internationale du gazole"}
+  - {id: marge_td_l, value: 16.4, unit: "c€/L", sources: [dgec], claim: "Marge brute transport-distribution"}
+  - {id: accise_l, value: 60.75, unit: "c€/L", sources: [accise, accise_bis], claim: "Accise gazole 2026"}
+  - {id: prix_l, value: 2.098, unit: "€/L", derived: "(cotation_l + marge_td_l + accise_l) * 1.2 / 100", claim: "Prix TTC moyen"}
+  - {id: petrole, value: 48.85, unit: "€", derived: "cotation_l * 50 / 100"}
+  - {id: transport, value: 8.20, unit: "€", derived: "marge_td_l * 50 / 100"}
+  - {id: accise, value: 30.38, unit: "€", derived: "accise_l * 50 / 100"}
+  - {id: tva, value: 17.48, unit: "€", derived: "(cotation_l + marge_td_l + accise_l) * 0.2 * 50 / 100"}
+  - {id: total, value: 104.91, unit: "€", derived: "(cotation_l + marge_td_l + accise_l) * 1.2 * 50 / 100"}
+  - {id: tva_sur_accise, value: 6.08, unit: "€", derived: "accise_l * 0.2 * 50 / 100"}
+  - {id: etat, value: 47.86, unit: "€", derived: "(accise_l * 50 / 100) + ((cotation_l + marge_td_l + accise_l) * 0.2 * 50 / 100)"}
+  - {id: etat_pct, value: 46, unit: "%", derived: "100 * (accise_l*1.2 + (cotation_l + marge_td_l)*0.2) / ((cotation_l + marge_td_l + accise_l) * 1.2)"}
+  - {id: baisse_pct, value: 28, unit: "%", derived: "100 * (cotation_l * 0.5 * 1.2) / ((cotation_l + marge_td_l + accise_l) * 1.2)", claim: "baisse du plein si la cotation est divisée par 2"}
+  - {id: etat_an, value: 2488.72, unit: "€", derived: "52 * ((accise_l * 50 / 100) + ((cotation_l + marge_td_l + accise_l) * 0.2 * 50 / 100))", claim: "taxes sur 52 pleins"}
+  - {id: station_min, value: 0.50, unit: "€", sources: [marge_station], derived: "1 * 50 / 100"}
+  - {id: station_max, value: 1, unit: "€", sources: [marge_station], derived: "2 * 50 / 100"}
+
+checks:
+  - {name: "somme des parts = plein", parts: [petrole, transport, accise, tva], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true   # utilisée si un moteur TTS est disponible, sinon texte animé seul
+
+scenes:
+  - type: hook
+    duration: 3.8
+    narration: "Sur ce plein de diesel à cent quatre euros, la station garde… à peine un euro."
+    lines:
+      - {t: 0.0, text: "Plein de diesel", size: 84}
+      - {t: 0.0, counter: {from: 0, to: 104.91, dur: 0.7, fmt: "{:.2f} €"}, size: 170, color: white}
+      - {t: 0.9, text: "La station en garde…", size: 70}
+      - {t: 1.6, text: "0,50 à 1 €", size: 150, color: green}
+  - type: intro
+    duration: 3.8
+    narration: "Alors, où partent les cent quatre euros restants ? On décortique un plein de cinquante litres."
+    title: "Où part le reste ?"
+    subtitle: "Plein de 50 L de gazole\nprix moyen France : 2,098 €/L"
+    source: "Source : DGEC, note du 20/11/2026"
+  - type: stack
+    duration: 5.0
+    reveal: 0
+    narration: "Quarante-huit euros quatre-vingt-cinq paient le gazole lui-même, au prix du marché international."
+    note: "le gazole acheté\nsur le marché mondial"
+  - type: stack
+    duration: 5.8
+    reveal: 1
+    narration: "Trente euros trente-huit d'accise. C'est une taxe fixe : soixante centimes par litre, que le prix monte ou baisse."
+    note: "taxe fixe :\n60,75 cts par litre"
+  - type: stack
+    duration: 6.2
+    reveal: 2
+    narration: "Dix-sept euros quarante-huit de TVA. Et elle s'applique aussi sur l'accise : six euros de taxe sur la taxe."
+    note: "dont 6,08 €\nde TVA… sur l'accise"
+  - type: stack
+    duration: 6.6
+    reveal: 3
+    narration: "Huit euros vingt pour le transport, le stockage et la distribution. La marge nette de la station, elle, tourne souvent autour d'un à deux centimes par litre."
+    note: "marge nette station :\n≈ 1 à 2 cts par litre"
+  - type: hook
+    duration: 6.4
+    narration: "Et voilà le piège de la taxe fixe : si le prix du pétrole était divisé par deux, ton plein ne baisserait que de vingt-huit pour cent."
+    lines:
+      - {t: 0.0, text: "Le piège de la taxe fixe", size: 76, color: amber}
+      - {t: 0.8, text: "Pétrole divisé par 2…", size: 80}
+      - {t: 2.2, text: "ton plein baisse de", size: 70}
+      - {t: 3.2, text: "28 % seulement", size: 140, color: red}
+  - type: hook
+    duration: 6.0
+    narration: "Avec un plein par semaine, tu verses à l'État deux mille quatre cent quatre-vingt-huit euros par an, rien que sur ton carburant."
+    lines:
+      - {t: 0.0, text: "1 plein par semaine", size: 84}
+      - {t: 0.9, text: "= taxes payées en un an", size: 66}
+      - {t: 1.6, counter: {from: 0, to: 2488.72, dur: 1.4, fmt: "{:.2f} €"}, size: 150, color: red}
+  - type: summary
+    duration: 6.4
+    narration: "Bilan : quarante-sept euros quatre-vingt-six pour l'État, presque autant que le pétrole. Et pour la station, entre cinquante centimes et un euro."
+    rows:
+      - {label: "Pétrole", value: "48,85 €", color: amber}
+      - {label: "État (accise + TVA)", value: "47,86 €", color: red, sub: "46 % du plein"}
+      - {label: "Station (net)", value: "0,50 à 1 €", color: green}
+  - type: outro
+    duration: 5.0
+    narration: "Tu pensais que c'était combien ? Dis-le en commentaire, et abonne-toi : un vrai prix décortiqué chaque jour."
+    question: "Tu pensais que\nc'était combien ?"
+    next: "Abonne-toi : un vrai prix\nchaque jour"
+
+segments:   # parts du réservoir, dans l'ordre de remplissage (bas → haut)
+  - {label: "Pétrole", fact: petrole, color: amber}
+  - {label: "Accise", fact: accise, color: red}
+  - {label: "TVA 20 %", fact: tva, color: violet}
+  - {label: "Transport & distribution", fact: transport, color: teal}
