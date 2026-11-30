@@ -1,6 +1,6 @@
 # Le Vrai Prix — configuration de l'usine à Shorts
 pages_url: https://mathyskerrad2206-max.github.io/LE-VRAI-PRIX
-mode: test            # test = produit et enregistre en local ; auto = publie si accès + audits OK
+mode: test            # mode des lancements manuels/locaux ; la production planifiée de 18h17 tourne en « auto »
 
 paths:
   episodes: episodes

@@ -70,7 +70,7 @@ jobs:
 
       - name: Produire (et publier en mode auto)
         env:
-          MODE: ${{ github.event_name == 'push' && 'test' || inputs.mode || vars.MODE || 'test' }}
+          MODE: ${{ github.event_name == 'push' && 'test' || inputs.mode || vars.MODE || 'auto' }}
           EP: ${{ inputs.episode }}
         run: |
           case "$MODE" in test|auto) ;; *) MODE=test ;; esac
