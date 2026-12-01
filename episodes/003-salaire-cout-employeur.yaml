@@ -1,0 +1,98 @@
+# Le Vrai Prix — épisode 3
+id: ep003
+slug: salaire-cout-employeur
+series: Le Vrai Prix
+episode_number: 3
+category: travail
+hook_type: comparaison         # sert au test A/B des accroches
+title: "Salaire de 2 000 € net : combien paie vraiment ton patron en 2026 ?"
+description: |
+  Tu touches 2 000 € net ? Ton employeur, lui, débourse 3 257,15 €. Où passe la différence ?
+  Cotisations salariales, cotisations patronales, réduction générale : on décortique la fiche de paie.
+  Hypothèses : salarié non-cadre en CDI, entreprise de moins de 11 salariés, barèmes 2026 (simulateur URSSAF), mutuelle 40 € partagée, avant impôt sur le revenu.
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#salaire", "#fichedepaie", "#prix", "#economie", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Fiche de paie à 2 000 € net, détail des cotisations (barèmes 2026, simulateur URSSAF), JeChange, 23/10/2026 : https://www.jechange.fr/banques/news/fiche-de-paie-2000-euros-net-detail-cotisations-employeur
+  Hypothèses : non-cadre, CDI, moins de 11 salariés, mutuelle 40 € partagée, hors versement mobilité, avant prélèvement à la source.
+  Calculs : 2 000 € net + 554,25 € de cotisations salariales = 2 554,25 € brut ; + 702,90 € de cotisations patronales = 3 257,15 € de coût employeur.
+  Cotisations totales avant allègement : 1 669,92 € ; réduction générale : 412,77 €.
+  Cotisations totales : 1 257,15 €, soit 39 % du coût employeur.
+
+total_label: "sur un coût employeur de"
+summary_title: "Bilan de la paie"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [2026]
+
+sources:
+  jechange:
+    publisher: "JeChange (Selectra), calcul au simulateur public de l'URSSAF, barèmes 2026"
+    title: "Fiche de paie à 2 000 € net : le détail des cotisations salarié et employeur"
+    url: "https://www.jechange.fr/banques/news/fiche-de-paie-2000-euros-net-detail-cotisations-employeur"
+    accessed: "2026-12-01"
+    excerpts: ["Pour verser 2", "554,25", "702,90", "257,15", "412,77", "669,92"]
+
+facts:
+  - {id: net, value: 2000, unit: "€", sources: [jechange], claim: "Salaire net avant impôt"}
+  - {id: cotis_sal, value: 554.25, unit: "€", sources: [jechange], claim: "Total des cotisations salariales"}
+  - {id: cotis_pat, value: 702.90, unit: "€", sources: [jechange], claim: "Total des cotisations patronales après allègement"}
+  - {id: total, value: 3257.15, unit: "€", sources: [jechange], claim: "Coût employeur"}
+  - {id: reduction, value: 412.77, unit: "€", sources: [jechange], claim: "Réduction générale (allègement)"}
+  - {id: cotis_avant, value: 1669.92, unit: "€", sources: [jechange], claim: "Total des cotisations avant allègement"}
+  - {id: brut, value: 2554.25, unit: "€", derived: "net + cotis_sal"}
+  - {id: cotis_tot, value: 1257.15, unit: "€", derived: "cotis_sal + cotis_pat"}
+  - {id: cotis_pct, value: 39, unit: "%", derived: "100 * (cotis_sal + cotis_pat) / total"}
+
+checks:
+  - {name: "net + cotisations = coût employeur", parts: [net, cotis_sal, cotis_pat], total: total, tolerance: 0.011}
+  - {name: "allègement cohérent", parts: [cotis_sal, cotis_pat, reduction], total: cotis_avant, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.6
+    narration: "Tu touches deux mille euros net ? Ton patron, lui, en paie trois mille deux cent cinquante-sept."
+    lines:
+      - {t: 0.0, text: "Ton salaire : 2 000 € net", size: 80}
+      - {t: 0.0, text: "Ton patron paie…", size: 74}
+      - {t: 0.0, counter: {from: 3250, to: 3257.15, dur: 0.5}, size: 160, color: red}
+  - type: stack
+    duration: 4.2
+    reveal: 0
+    narration: "Deux mille euros arrivent sur ton compte. Avant l'impôt, bien sûr."
+    note: "ce que tu touches\n(avant impôt)"
+  - type: stack
+    duration: 4.8
+    reveal: 1
+    narration: "Cinq cent cinquante-quatre euros sont retenus sur ton brut : retraite, CSG, CRDS."
+    note: "retenues sur\nton salaire brut"
+  - type: stack
+    duration: 6.0
+    reveal: 2
+    narration: "Et là, attention : sept cent trois euros payés en plus par ton patron. Et ça, c'est après une ristourne de quatre cent treize euros !"
+    note: "après une réduction\nde 412,77 €"
+  - type: summary
+    duration: 6.0
+    narration: "Bilan : mille deux cent cinquante-sept euros de cotisations. Presque quatre euros sur dix de ce que tu coûtes."
+    rows:
+      - {label: "Ton net", value: "2 000 €", color: green}
+      - {label: "Cotisations", value: "1 257,15 €", color: red, sub: "39 %"}
+      - {label: "Coût employeur", value: "3 257,15 €", color: amber}
+  - type: outro
+    duration: 4.6
+    narration: "Tu connaissais ton super brut ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Tu connaissais\nton super brut ?"
+    next: "Abonne-toi pour\nle prochain prix"
+
+segments:   # parts de la jauge, de bas en haut
+  - {label: "Ton salaire net", fact: net, color: green}
+  - {label: "Cotisations salariales", fact: cotis_sal, color: violet}
+  - {label: "Cotisations patronales", fact: cotis_pat, color: red}

@@ -50,7 +50,7 @@ def numbers_in(text: str) -> list[float]:
 
 
 def screen_texts(spec: dict) -> list[str]:
-    texts = [spec.get("title", "")]
+    texts = [spec.get("title", ""), spec.get("total_label", ""), spec.get("summary_title", "")]
     for sc in spec["scenes"]:
         for k in ("title", "subtitle", "note", "question", "next", "source"):
             if sc.get(k):

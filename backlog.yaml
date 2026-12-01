@@ -1,23 +1,11 @@
 # Prochains épisodes. Une fiche episodes/NNN-slug.yaml est créée quand les données sont réunies
 # (chaque chiffre doit venir d'une source officielle ou d'un acteur identifié).
-- {n: 2, slug: baguette, category: alimentation, hook_type: question,
-   angle: "Baguette à ~1 € : farine, salaire du boulanger, énergie, loyer, TVA 5,5 %",
-   sources_a_trouver: ["INSEE prix moyen baguette", "Observatoire de la formation des prix et des marges", "Confédération nationale de la boulangerie"]}
 - {n: 3, slug: maison-neuve-100m2, category: logement, hook_type: chiffre-choc,
    angle: "Maison neuve de 100 m² : gros œuvre, second œuvre, terrain, frais de notaire, TVA 20 %, taxe d'aménagement",
    sources_a_trouver: ["INSEE indice du coût de la construction", "barème taxe d'aménagement 2026 (service-public.fr)", "notaires.fr frais d'acquisition"]}
 - {n: 4, slug: voiture-occasion-10000, category: auto, hook_type: chiffre-choc,
    angle: "Voiture d'occasion à 10 000 € chez un pro : achat, reconditionnement, garantie, TVA sur la marge, carte grise",
    sources_a_trouver: ["impots.gouv régime TVA sur marge", "barème carte grise par région (service-public.fr)"]}
-- {n: 5, slug: salaire-cout-employeur, category: travail, hook_type: comparaison,
-   angle: "3 000 € brut : coût employeur vs net en poche après prélèvement à la source",
-   sources_a_trouver: ["URSSAF taux de cotisations 2026", "simulateur mon-entreprise.urssaf.fr"]}
-- {n: 6, slug: facture-electricite, category: energie, hook_type: question,
-   angle: "100 € d'électricité : énergie, acheminement (TURPE), accise, TVA",
-   sources_a_trouver: ["CRE délibération TRVE 2026", "décomposition tarif bleu CRE"]}
-- {n: 7, slug: cigarettes, category: consommation, hook_type: chiffre-choc,
-   angle: "Paquet de cigarettes : part des taxes, part du buraliste, part du fabricant",
-   sources_a_trouver: ["douane.gouv fiscalité tabacs 2026", "arrêté prix de vente tabac"]}
 - {n: 8, slug: place-de-cinema, category: loisirs, hook_type: question,
    angle: "Place de ciné : exploitant, distributeur, producteur, TSA/CNC, TVA",
    sources_a_trouver: ["CNC bilan annuel", "CNC taxe sur les entrées en salle"]}
@@ -30,3 +18,14 @@
 - {n: 11, slug: cafe-terrasse, category: alimentation, hook_type: chiffre-choc,
    angle: "Café en terrasse à 2,50 € : le grain coûte quelques centimes, où va le reste ?",
    sources_a_trouver: ["INSEE prix café au comptoir", "cotation arabica ICE convertie", "TVA 10 % restauration"]}
+
+- {n: 2, slug: baguette, category: alimentation, hook_type: question,
+   note: "01/12/2026 : pas de décomposition récente trouvée (PDF OFPM 2026 redirigé, articles 2022-2023) — réessayer avec le rapport OFPM 2026",
+   angle: "Baguette à ~1 € : farine, salaire du boulanger, énergie, loyer, TVA 5,5 %",
+   sources_a_trouver: ["INSEE prix moyen baguette", "Observatoire de la formation des prix et des marges", "Confédération nationale de la boulangerie"]}
+- {n: 12, slug: eau-du-robinet, category: logement, hook_type: question,
+   angle: "Facture d'eau : eau potable, assainissement, redevances agence de l'eau, TVA — prix au litre vs eau en bouteille",
+   sources_a_trouver: ["Observatoire SISPEA services.eaufrance.fr prix moyen", "agences de l'eau redevances 2026"]}
+- {n: 13, slug: peage-autoroute, category: transport, hook_type: chiffre-choc,
+   angle: "Péage Paris-Lyon : entretien, remboursement, impôts (TAT, redevance domaniale), TVA, bénéfice du concessionnaire",
+   sources_a_trouver: ["ART rapport économie des concessions autoroutières", "tarifs péage 2026 concessionnaire"]}

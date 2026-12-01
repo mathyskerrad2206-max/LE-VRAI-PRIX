@@ -1,0 +1,113 @@
+# Le Vrai Prix — épisode 2
+id: ep002
+slug: facture-electricite
+series: Le Vrai Prix
+episode_number: 2
+category: energie
+hook_type: question            # sert au test A/B des accroches
+title: "Facture d'électricité 2026 : à peine 38,5 % pour le courant, le vrai prix décortiqué"
+description: |
+  Sur une facture d'électricité d'un an au tarif bleu (1 048,15 €), combien paie vraiment le courant ?
+  Fourniture, réseau (TURPE), accise, CTA et TVA… même sur les taxes : on décortique tout.
+  Facture type : 6 kVA, option Base, 4 287 kWh par an, tarif réglementé en vigueur depuis le 1er août 2026.
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#electricite", "#facture", "#prix", "#economie", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Décomposition d'une facture type (6 kVA, Base, 4 287 kWh/an, tarif réglementé d'août 2026), JeChange, 19/11/2026 : https://www.jechange.fr/energie/electricite/news/taxes-facture-electricite-31-pour-cent-france-europe
+  • Accise sur l'électricité au 1er août 2026 (3,062 c€/kWh, soit 30,62 €/MWh), EDF : https://www.edf.fr/entreprises/faq-entreprises/facture/les-taxes-evolutions-tarifaires-en-electricite/qu-est-ce-que-l-accise-sur-l-electricite
+  Calculs : fourniture 404,03 € + réseau 322,82 € + accise 131,27 € + CTA 15,35 € + TVA 174,69 € = 1 048,15 € (arrondis).
+  Taxes (accise + CTA + TVA) : 321,31 €, soit 31 % de la facture. Courant (fourniture) : 404,03 / 1 048,15 = 38,5 %.
+  Dont 29,32 € de TVA prélevés sur l'accise et la CTA.
+
+total_label: "sur une facture d'un an de"
+summary_title: "Bilan de la facture"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [6, 4287, 2026, 20, 1]
+
+sources:
+  jechange:
+    publisher: "JeChange (comparateur), d'après la délibération CRE du 15/07/2026"
+    title: "Près d'un tiers de la facture ne paie ni l'électricité ni le réseau"
+    url: "https://www.jechange.fr/energie/electricite/news/taxes-facture-electricite-31-pour-cent-france-europe"
+    accessed: "2026-12-01"
+    excerpts: ["404,03", "322,82", "131,27", "15,35", "174,69", "29,32", "30,62", "048,15"]
+  edf_accise:
+    publisher: "EDF"
+    title: "Taxes et contributions électricité : évolutions 2026"
+    url: "https://www.edf.fr/entreprises/faq-entreprises/facture/les-taxes-evolutions-tarifaires-en-electricite/qu-est-ce-que-l-accise-sur-l-electricite"
+    accessed: "2026-12-01"
+    excerpts: ["3,062"]
+
+facts:
+  - {id: fourniture, value: 404.03, unit: "€", sources: [jechange], claim: "Fourniture : énergie, garanties de capacité, frais commerciaux et marge"}
+  - {id: reseau, value: 322.82, unit: "€", sources: [jechange], claim: "Acheminement (TURPE)"}
+  - {id: accise_seule, value: 131.27, unit: "€", sources: [jechange], claim: "Accise sur l'électricité"}
+  - {id: cta, value: 15.35, unit: "€", sources: [jechange], claim: "Contribution tarifaire d'acheminement"}
+  - {id: tva, value: 174.69, unit: "€", sources: [jechange], claim: "TVA à 20 %"}
+  - {id: tva_sur_taxes, value: 29.32, unit: "€", sources: [jechange], claim: "TVA prélevée sur l'accise et la CTA"}
+  - {id: accise_mwh, value: 30.62, unit: "€/MWh", sources: [jechange, edf_accise], claim: "Accise ménages depuis le 1er août 2026"}
+  - {id: accise_cta, value: 146.62, unit: "€", derived: "accise_seule + cta"}
+  - {id: taxes, value: 321.31, unit: "€", derived: "accise_seule + cta + tva"}
+  - {id: total, value: 1048.15, unit: "€", sources: [jechange], claim: "Facture annuelle TTC"}
+  - {id: fourniture_pct, value: 38.5, unit: "%", derived: "100 * fourniture / total"}
+  - {id: taxes_pct, value: 31, unit: "%", derived: "100 * taxes / total"}
+
+checks:
+  - {name: "somme des parts = facture", parts: [fourniture, reseau, accise_cta, tva], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.2
+    narration: "Ta facture d'électricité : combien paie vraiment le courant ? Même pas quarante pour cent."
+    lines:
+      - {t: 0.0, text: "Facture d'électricité", size: 84}
+      - {t: 0.0, counter: {from: 1040, to: 1048.15, dur: 0.5}, size: 160, color: white}
+      - {t: 0.0, text: "Le courant lui-même ?", size: 74}
+      - {t: 0.0, text: "38,5 % seulement", size: 140, color: red}
+  - type: stack
+    duration: 4.6
+    reveal: 0
+    narration: "Sur un an au tarif bleu, le courant et la marge du fournisseur : quatre cent quatre euros."
+    note: "énergie + marge\ndu fournisseur"
+  - type: stack
+    duration: 4.2
+    reveal: 1
+    narration: "Les lignes, les poteaux, ton compteur : trois cent vingt-trois euros de réseau."
+    note: "lignes, compteurs\n(TURPE)"
+  - type: stack
+    duration: 4.4
+    reveal: 2
+    narration: "Ensuite, l'accise et une contribution : cent quarante-sept euros. Avant même la TVA."
+    note: "accise :\n30,62 € par MWh"
+  - type: stack
+    duration: 5.4
+    reveal: 3
+    narration: "Et là, attention : la TVA se calcule aussi sur ces taxes. Vingt-neuf euros de taxe sur la taxe !"
+    note: "dont 29,32 €\nde TVA sur les taxes"
+  - type: summary
+    duration: 4.8
+    narration: "Bilan : trois cent vingt et un euros de taxes. Presque un tiers de ta facture."
+    rows:
+      - {label: "Courant + fournisseur", value: "404,03 €", color: amber}
+      - {label: "Réseau", value: "322,82 €", color: teal}
+      - {label: "Taxes", value: "321,31 €", color: red, sub: "31 % du total"}
+  - type: outro
+    duration: 4.4
+    narration: "Tu t'en doutais ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Tu t'en\ndoutais ?"
+    next: "Abonne-toi pour\nle prochain prix"
+
+segments:   # parts de la jauge, de bas en haut
+  - {label: "Courant + fournisseur", fact: fourniture, color: amber}
+  - {label: "Réseau (TURPE)", fact: reseau, color: teal}
+  - {label: "Accise + CTA", fact: accise_cta, color: red}
+  - {label: "TVA 20 %", fact: tva, color: violet}

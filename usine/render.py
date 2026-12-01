@@ -221,11 +221,11 @@ def scene_stack(d, sc, t, ctx):
             ns = fit_size(d, note, "semibold", 50, maxw)
             text_left(d, x, y, note, ns, "semibold", "white", a2)
             y += int(ns * 1.2 * (note.count("\n") + 1)) + 30
-    text_center(d, 1400, f"sur un plein de {fr_number(ctx.facts['total'])} €", 40, "medium", "muted", 1, shadow=False)
+    text_center(d, 1400, f"{ctx.spec.get('total_label', 'sur un plein de')} {fr_number(ctx.facts['total'])} €", 40, "medium", "muted", 1, shadow=False)
 
 
 def scene_summary(d, sc, t, ctx):
-    text_center(d, 330, "Bilan du plein", 88, "black", "white", ease_out(t / 0.3))
+    text_center(d, 330, ctx.spec.get("summary_title", "Bilan du plein"), 88, "black", "white", ease_out(t / 0.3))
     y = 520
     for i, row in enumerate(sc["rows"]):
         a = ease_out((t - 0.35 - i * 0.55) / 0.35)
