@@ -7,6 +7,8 @@ on:
   schedule:
     - cron: "17 11 * * *"   # 12h17 à Paris (heure d'hiver)
     - cron: "17 17 * * *"   # 18h17 à Paris (heure d'hiver)
+    - cron: "7 12 * * *"    # secours 13h07 (GitHub retarde ou saute parfois les lancements planifiés)
+    - cron: "7 18 * * *"    # secours 19h07
   workflow_dispatch:
     inputs:
       mode:

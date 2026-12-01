@@ -29,6 +29,7 @@ veille:
 
 publication:
   per_day: 2            # 2 vidéos par jour (12h17 et 18h17)
+  min_gap_hours: 4      # les lancements de secours (13h07, 19h07) ne publient que si le créneau a été raté
   hour_local: "18:30"   # heure de lancement conseillée pour la tâche planifiée
 
 platforms:

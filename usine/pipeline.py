@@ -166,7 +166,11 @@ def cadence_ok(con, platform, cfg) -> bool:
     since = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
     n = con.execute("SELECT COUNT(*) FROM publications WHERE platform=? AND created_at>? AND status!='dry_run'",
                     (platform, since)).fetchone()[0]
-    return n < per_day
+    # écart minimal entre deux publications : permet des lancements de secours sans doublon de créneau
+    gap = cfg["publication"].get("min_gap_hours", 0)
+    recent = con.execute("SELECT COUNT(*) FROM publications WHERE platform=? AND created_at>? AND status!='dry_run'",
+                         (platform, (datetime.now(timezone.utc) - timedelta(hours=gap)).isoformat())).fetchone()[0]
+    return n < per_day and recent == 0
 
 
 def stage_publish(spec, path, cfg, secrets, con, verify_rep, qc_rep):

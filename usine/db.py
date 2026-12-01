@@ -83,6 +83,6 @@ def record_publication(con, episode_id, platform, digest, remote_id, status):
     con.execute("""INSERT INTO publications(episode_id, platform, sha256, remote_id, status, created_at)
                    VALUES(?,?,?,?,?,?)
                    ON CONFLICT(platform, episode_id) DO UPDATE SET remote_id=excluded.remote_id,
-                   status=excluded.status, sha256=excluded.sha256""",
+                   status=excluded.status, sha256=excluded.sha256, created_at=excluded.created_at""",
                 (episode_id, platform, digest, remote_id, status, now()))
     con.commit()
