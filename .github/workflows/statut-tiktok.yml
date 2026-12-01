@@ -1,0 +1,40 @@
+name: Statut d'un envoi TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_id:
+        description: "publish_id affiché dans le journal de production"
+        required: true
+
+jobs:
+  statut:
+    runs-on: ubuntu-latest
+    env:
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_TOKEN_OUT: /tmp/tiktok_new_refresh
+      PUBLISH_ID: ${{ inputs.publish_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+      - name: Interroger TikTok
+        run: |
+          python - <<'PY'
+          import os, json
+          from usine import tiktok
+          s = {k: os.environ[k] for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")}
+          print(json.dumps(tiktok.status(os.environ["PUBLISH_ID"], s), indent=2, ensure_ascii=False))
+          PY
+      - name: Ranger le jeton TikTok renouvelé
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -s "$TIKTOK_TOKEN_OUT" ] && [ -n "$GH_TOKEN" ]; then
+            gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$TIKTOK_TOKEN_OUT"
+          fi
