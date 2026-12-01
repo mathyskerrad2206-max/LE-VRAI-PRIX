@@ -112,6 +112,29 @@ jobs:
           git add -A && git commit -qm "Aperçu exécution ${{ github.run_number }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apercu
 
+      - name: "Vidéo à publier (branche a-publier, dernière vidéo envoyée + légende)"
+        if: always()
+        run: |
+          python - <<'PY'
+          import sqlite3, yaml, glob, os, shutil, datetime
+          con = sqlite3.connect("data/usine.sqlite")
+          r = con.execute("SELECT p.episode_id, v.path FROM publications p JOIN videos v ON v.episode_id=p.episode_id "
+                          "WHERE p.platform='tiktok' AND p.status='draft_sent' ORDER BY p.created_at DESC LIMIT 1").fetchone()
+          if not r or not r[1] or not os.path.exists(r[1]):
+              raise SystemExit(0)
+          spec = next(yaml.safe_load(open(f)) for f in glob.glob("episodes/*.yaml") if yaml.safe_load(open(f))["id"] == r[0])
+          os.makedirs("/tmp/apub", exist_ok=True)
+          shutil.copy(r[1], "/tmp/apub/video.mp4")
+          src = "; ".join(s["publisher"] for s in spec["sources"].values())
+          open("/tmp/apub/legende.txt", "w").write(f"{spec['title']} Sources : {src}. {' '.join(spec['hashtags'])}\n")
+          open("/tmp/apub/README.md", "w").write(f"# À publier sur TikTok\n\n[▶️ Télécharger la vidéo](video.mp4?raw=1)\n\n**Légende à copier :**\n\n```\n{open('/tmp/apub/legende.txt').read()}```\n")
+          PY
+          [ -f /tmp/apub/video.mp4 ] || exit 0
+          cd /tmp/apub && git init -q -b a-publier
+          git config user.name "le-vrai-prix-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "À publier"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" a-publier
+
       - name: Enregistrer l'historique
         if: always()
         run: |
