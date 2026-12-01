@@ -43,3 +43,4 @@ Décision du 30/11/2026 après le pilote (76 s : 1,6 % des spectateurs jusqu'au 
 - Titre ≤ 100 caractères avec les mots recherchés (« prix », le produit, l'année).
 - Éviter tabac, alcool, jeux d'argent (diffusion restreinte sur TikTok).
 - **Rythme : 2 vidéos par jour** (12h17 et 18h17) → garder **4 fiches prêtes** non publiées en permanence.
+- **Sources** : privilégier la source officielle en direct (CRE, URSSAF, INSEE, ministères, service-public.fr). Un comparateur ou un média ne sert qu'en appui, en citant la source officielle qu'il reprend.
