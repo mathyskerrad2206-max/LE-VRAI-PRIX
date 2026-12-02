@@ -1,0 +1,108 @@
+# Le Vrai Prix — épisode 4
+id: ep004
+slug: facture-eau
+series: Le Vrai Prix
+episode_number: 4
+category: logement
+hook_type: question            # sert au test A/B des accroches
+title: "Facture d'eau 2026 : pourquoi tu paies plus pour l'eau sale que pour l'eau du robinet ?"
+description: |
+  587 € par an de facture d'eau en moyenne : où va ton argent ?
+  Eau potable, assainissement (égouts et dépollution), TVA et redevances des agences de l'eau : on décortique la facture.
+  Chiffres officiels de l'observatoire SISPEA (OFB), prix moyen au 1er janvier 2025 pour 120 m³ par an, publiés en juin 2026.
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#eau", "#facture", "#prix", "#economie", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Observatoire des services d'eau et d'assainissement (SISPEA / OFB), rapport national 2024 publié en juin 2026 : 4,89 €/m³ TTC au 1er janvier 2025, dont 2,50 €/m³ pour l'eau potable et 2,39 €/m³ pour l'assainissement collectif, pour 120 m³ par an : https://www.eaufrance.fr/sites/default/files/documents/rapport_sispea_2024_vf.pdf
+  • JeChange, 10/10/2026, d'après ce rapport : facture moyenne de 587 €/an ; 38 % service d'eau potable, 42 % assainissement (hors taxes et redevances), 20 % de TVA et de redevances : https://www.jechange.fr/assurance/habitation/news/facture-eau-4-89-euros-m3-assainissement-moitie-facture
+  Calculs : 587 € × 38 % = 223,06 € ; × 42 % = 246,54 € ; × 20 % = 117,40 €.
+  Prix au litre : 4,89 € / 1 000 L ≈ 0,49 centime.
+  Moyennes nationales : ton prix dépend de ta commune.
+
+total_label: "sur une facture annuelle de"
+summary_title: "Bilan au mètre cube"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [2026]
+
+sources:
+  sispea:
+    publisher: "Office français de la biodiversité — observatoire SISPEA (rapport national, données 2024, juin 2026)"
+    title: "Panorama des services et de leur performance en 2024"
+    url: "https://www.eaufrance.fr/sites/default/files/documents/rapport_sispea_2024_vf.pdf"
+    accessed: "2026-12-02"
+    excerpts: ["4,89", "2,50", "2,39", "120 m3"]
+  jechange:
+    publisher: "JeChange (Selectra), d'après l'observatoire SISPEA"
+    title: "Sur les 4,89 € du mètre cube d'eau payé par les Français, près de la moitié va en fait à l'assainissement"
+    url: "https://www.jechange.fr/assurance/habitation/news/facture-eau-4-89-euros-m3-assainissement-moitie-facture"
+    accessed: "2026-12-02"
+    excerpts: ["4,89", "2,50", "2,39", "587", "TVA et de redevances"]
+
+facts:
+  - {id: prix_m3, value: 4.89, unit: "€/m³", sources: [sispea, jechange], claim: "Prix moyen TTC eau + assainissement collectif au 1er janvier 2025"}
+  - {id: potable_m3, value: 2.50, unit: "€/m³", sources: [sispea, jechange], claim: "Part eau potable"}
+  - {id: assain_m3, value: 2.39, unit: "€/m³", sources: [sispea, jechange], claim: "Part assainissement collectif"}
+  - {id: conso, value: 120, unit: "m³/an", sources: [sispea], claim: "Consommation annuelle de référence"}
+  - {id: total, value: 587, unit: "€", sources: [jechange], claim: "Facture moyenne annuelle pour 120 m³"}
+  - {id: pct_potable, value: 38, unit: "%", sources: [jechange], claim: "Service d'eau potable hors taxes et redevances"}
+  - {id: pct_assain, value: 42, unit: "%", sources: [jechange], claim: "Service d'assainissement hors taxes et redevances"}
+  - {id: pct_taxes, value: 20, unit: "%", sources: [jechange], claim: "TVA et redevances (agences de l'eau, VNF)"}
+  - {id: potable, value: 223.06, unit: "€", derived: "total * pct_potable / 100"}
+  - {id: assain, value: 246.54, unit: "€", derived: "total * pct_assain / 100"}
+  - {id: taxes, value: 117.40, unit: "€", derived: "total * pct_taxes / 100"}
+  - {id: facture_calc, value: 586.80, unit: "€", derived: "prix_m3 * conso"}
+
+checks:
+  - {name: "eau potable + assainissement = prix au m³", parts: [potable_m3, assain_m3], total: prix_m3, tolerance: 0.011}
+  - {name: "somme des parts = facture", parts: [potable, assain, taxes], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.6
+    narration: "Tu savais que tu paies plus pour l'eau que tu salis que pour celle que tu bois ?"
+    lines:
+      - {t: 0.0, text: "Ta facture d'eau", size: 84}
+      - {t: 0.0, counter: {from: 580, to: 587, dur: 0.5}, size: 150, color: white}
+      - {t: 0.0, text: "L'eau sale coûte", size: 74}
+      - {t: 0.0, text: "PLUS cher !", size: 140, color: red}
+  - type: stack
+    duration: 5.0
+    reveal: 0
+    narration: "Cinq cent quatre-vingt-sept euros par an pour un foyer moyen. Environ deux cent vingt-trois pour l'eau potable."
+    note: "pomper, traiter,\nacheminer"
+  - type: stack
+    duration: 5.0
+    reveal: 1
+    narration: "Et là, attention : deux cent quarante-sept euros pour les égouts et la station d'épuration !"
+    note: "égouts +\ndépollution"
+  - type: stack
+    duration: 4.8
+    reveal: 2
+    narration: "Le reste, cent dix-sept euros, part en TVA et en redevances pour les agences de l'eau."
+    note: "TVA + redevances\n(agences de l'eau)"
+  - type: summary
+    duration: 5.4
+    narration: "Bilan : quatre euros quatre-vingt-neuf le mètre cube. Moins d'un demi-centime le litre au robinet."
+    rows:
+      - {label: "Eau potable", value: "2,50 €/m³", color: teal}
+      - {label: "Assainissement", value: "2,39 €/m³", color: violet}
+      - {label: "Total TTC (120 m³ par an)", value: "4,89 €/m³", color: amber}
+  - type: outro
+    duration: 5.6
+    narration: "Tu t'en doutais ? Dis-le en commentaire. Prochain épisode : le vrai prix de ton passe Navigo. Abonne-toi pour ne pas le rater."
+    question: "Tu t'en\ndoutais ?"
+    next: "Prochain épisode :\nle vrai prix du Navigo"
+
+segments:   # parts de la jauge, de bas en haut
+  - {label: "Eau potable", fact: potable, color: teal}
+  - {label: "Assainissement", fact: assain, color: violet}
+  - {label: "TVA + redevances", fact: taxes, color: red}

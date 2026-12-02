@@ -23,9 +23,13 @@
    note: "01/12/2026 : pas de décomposition récente trouvée (PDF OFPM 2026 redirigé, articles 2022-2023) — réessayer avec le rapport OFPM 2026",
    angle: "Baguette à ~1 € : farine, salaire du boulanger, énergie, loyer, TVA 5,5 %",
    sources_a_trouver: ["INSEE prix moyen baguette", "Observatoire de la formation des prix et des marges", "Confédération nationale de la boulangerie"]}
-- {n: 12, slug: eau-du-robinet, category: logement, hook_type: question,
-   angle: "Facture d'eau : eau potable, assainissement, redevances agence de l'eau, TVA — prix au litre vs eau en bouteille",
-   sources_a_trouver: ["Observatoire SISPEA services.eaufrance.fr prix moyen", "agences de l'eau redevances 2026"]}
 - {n: 13, slug: peage-autoroute, category: transport, hook_type: chiffre-choc,
    angle: "Péage Paris-Lyon : entretien, remboursement, impôts (TAT, redevance domaniale), TVA, bénéfice du concessionnaire",
    sources_a_trouver: ["ART rapport économie des concessions autoroutières", "tarifs péage 2026 concessionnaire"]}
+- {n: 14, slug: plein-sp95-e10, category: energie, hook_type: comparaison,
+   note: "02/12/2026 : accise E10 incertaine (67,02 c€/L selon Selectra vs 67,50 €/hL dans le guide fiscalité DGEC) — trancher avec le guide officiel ; notes DGEC NPG non lisibles par l'outil de lecture",
+   angle: "Plein de SP95-E10 vs plein de diesel : cotation, marge, accise, TVA — pourquoi l'essence coûte moins cher que le gazole",
+   sources_a_trouver: ["note hebdomadaire DGEC (prix, cotation, marge)", "Guide 2026 sur la fiscalité des énergies (ecologie.gouv.fr)"]}
+- {n: 15, slug: timbre-lettre, category: quotidien, hook_type: question,
+   angle: "Timbre à ~1,50 € : coût de la distribution, mission de service public, compensation de l'État à La Poste",
+   sources_a_trouver: ["tarifs La Poste 2026", "Arcep rapport service universel postal", "contrat d'entreprise État-La Poste"]}

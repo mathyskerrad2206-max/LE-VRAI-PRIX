@@ -1,0 +1,102 @@
+# Le Vrai Prix — épisode 5
+id: ep005
+slug: passe-navigo
+series: Le Vrai Prix
+episode_number: 5
+category: transport
+hook_type: chiffre-choc        # sert au test A/B des accroches
+title: "Passe Navigo 2026 : tu paies 90,80 €, son vrai prix est de 280,07 € par mois"
+description: |
+  Le passe Navigo mensuel coûte 90,80 € en 2026. Sans aides ni subventions, il coûterait 280,07 € par mois.
+  Qui paie la différence ? Les entreprises franciliennes (versement mobilité), les collectivités, et d'autres recettes : on décortique.
+  Chiffres d'Île-de-France Mobilités pour 2026.
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#navigo", "#transport", "#prix", "#paris", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Île-de-France Mobilités, « Le passe Navigo coûtera 90,80 € en 2026. Pourquoi ? » (version espagnole de la page officielle) : prix réel sans aides 280,07 €/mois, dont 136,69 € payés par les entreprises (49 %), 33,10 € par les concours publics (14 %), 19,47 € par d'autres sources (5 %) et 90,80 € par les voyageurs (32 %) ; employeur : 50 % de l'abonnement : https://www.iledefrance-mobilites.fr/es/actualites/passe-navigo-augmentation-pourquoi
+  Calculs : 136,69 + 33,10 + 19,47 + 90,80 = 280,06 € (arrondi IDFM : 280,07 €).
+  Salarié remboursé à 50 % : 45,40 € par mois, soit 16 % du vrai prix.
+
+total_label: "sur un vrai prix de"
+summary_title: "Qui paie ton Navigo ?"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [2026]
+
+sources:
+  idfm:
+    publisher: "Île-de-France Mobilités (page officielle, version espagnole)"
+    title: "El Navigo Pass costará 90,80 € en 2026. ¿Por qué?"
+    url: "https://www.iledefrance-mobilites.fr/es/actualites/passe-navigo-augmentation-pourquoi"
+    accessed: "2026-12-02"
+    excerpts: ["90,80", "280,07", "136,69", "33,10", "19,47", "45,40"]
+
+facts:
+  - {id: prix, value: 90.80, unit: "€", sources: [idfm], claim: "Prix du passe Navigo mensuel 2026, payé par les voyageurs"}
+  - {id: total, value: 280.07, unit: "€", sources: [idfm], claim: "Prix réel du passe sans aides ni subventions"}
+  - {id: entreprises, value: 136.69, unit: "€", sources: [idfm], claim: "Part payée par les entreprises franciliennes"}
+  - {id: publics, value: 33.10, unit: "€", sources: [idfm], claim: "Part payée par les concours publics"}
+  - {id: autres, value: 19.47, unit: "€", sources: [idfm], claim: "Part payée par d'autres sources"}
+  - {id: employeur_pct, value: 50, unit: "%", sources: [idfm], claim: "Remboursement employeur"}
+  - {id: salarie, value: 45.40, unit: "€", sources: [idfm], derived: "prix * employeur_pct / 100", claim: "Reste à charge d'un salarié"}
+  - {id: entreprises_pct, value: 49, unit: "%", derived: "100 * entreprises / total"}
+  - {id: voyageurs_pct, value: 32, unit: "%", derived: "100 * prix / total"}
+  - {id: salarie_pct, value: 16, unit: "%", derived: "100 * salarie / total"}
+
+checks:
+  - {name: "somme des parts = prix réel", parts: [prix, entreprises, publics, autres], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.4
+    narration: "Ton passe Navigo ? Son vrai prix, c'est deux cent quatre-vingts euros par mois."
+    lines:
+      - {t: 0.0, text: "Passe Navigo : 90,80 €", size: 80}
+      - {t: 0.0, text: "Son vrai prix…", size: 74}
+      - {t: 0.0, counter: {from: 275, to: 280.07, dur: 0.5}, size: 160, color: red}
+  - type: stack
+    duration: 4.4
+    reveal: 0
+    narration: "Toi, tu paies quatre-vingt-dix euros quatre-vingts. Même pas un tiers."
+    note: "ce que paient\nles voyageurs (32 %)"
+  - type: stack
+    duration: 5.2
+    reveal: 1
+    narration: "Et là, attention : le plus gros, cent trente-sept euros, est payé par les entreprises, via une contribution sur les salaires."
+    note: "le versement\nmobilité (49 %)"
+  - type: stack
+    duration: 4.2
+    reveal: 2
+    narration: "Trente-trois euros viennent de la Région, de Paris et des départements."
+    note: "concours publics\n(collectivités)"
+  - type: stack
+    duration: 3.8
+    reveal: 3
+    narration: "Et dix-neuf euros d'autres recettes."
+    note: "autres recettes"
+  - type: summary
+    duration: 5.6
+    narration: "Bonus : si tu es salarié, ton patron rembourse la moitié. Toi, tu paies quarante-cinq euros quarante. Seize pour cent du vrai prix."
+    rows:
+      - {label: "Vrai prix", value: "280,07 €", color: red}
+      - {label: "Prix du passe", value: "90,80 €", color: amber}
+      - {label: "Toi, salarié", value: "45,40 €", color: green, sub: "16 %"}
+  - type: outro
+    duration: 5.0
+    narration: "Tu trouves ça cher ou pas cher ? Dis-le en commentaire. Et abonne-toi pour ne pas rater le prochain prix."
+    question: "Cher ou\npas cher ?"
+    next: "Prochain épisode :\nun nouveau prix décortiqué"
+
+segments:   # parts de la jauge, de bas en haut
+  - {label: "Les voyageurs", fact: prix, color: green}
+  - {label: "Les entreprises", fact: entreprises, color: violet}
+  - {label: "Les collectivités", fact: publics, color: teal}
+  - {label: "Autres recettes", fact: autres, color: amber}
