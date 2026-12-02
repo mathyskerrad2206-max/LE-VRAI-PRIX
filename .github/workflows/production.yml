@@ -4,11 +4,10 @@ on:
   push:                     # chaque modification du code ou d'un épisode = production test automatique
     branches: [main]
     paths: ["usine/**", "episodes/**", "config.yaml", "requirements.txt", ".github/workflows/production.yml"]
-  schedule:
-    - cron: "17 11 * * *"   # 12h17 à Paris (heure d'hiver)
-    - cron: "17 17 * * *"   # 18h17 à Paris (heure d'hiver)
-    - cron: "7 12 * * *"    # secours 13h07 (GitHub retarde ou saute parfois les lancements planifiés)
-    - cron: "7 18 * * *"    # secours 19h07
+  schedule:   # plusieurs tentatives par créneau : GitHub retarde souvent les lancements planifiés ;
+               # l'écart minimal de 4 h garantit une seule publication par créneau
+    - cron: "17,37,57 10,11 * * *"   # créneau de midi : 11h17 → 12h57 à Paris (heure d'hiver)
+    - cron: "17,37,57 16,17 * * *"   # créneau du soir : 17h17 → 18h57 à Paris
   workflow_dispatch:
     inputs:
       mode:
