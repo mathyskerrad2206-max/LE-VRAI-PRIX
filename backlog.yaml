@@ -1,40 +1,149 @@
-# Prochains épisodes. Une fiche episodes/NNN-slug.yaml est créée quand les données sont réunies
-# (chaque chiffre doit venir d'une source officielle ou d'un acteur identifié).
-- {n: 3, slug: maison-neuve-100m2, category: logement, hook_type: chiffre-choc,
-   angle: "Maison neuve de 100 m² : gros œuvre, second œuvre, terrain, frais de notaire, TVA 20 %, taxe d'aménagement",
-   sources_a_trouver: ["INSEE indice du coût de la construction", "barème taxe d'aménagement 2026 (service-public.fr)", "notaires.fr frais d'acquisition"]}
-- {n: 4, slug: voiture-occasion-10000, category: auto, hook_type: chiffre-choc,
-   angle: "Voiture d'occasion à 10 000 € chez un pro : achat, reconditionnement, garantie, TVA sur la marge, carte grise",
-   sources_a_trouver: ["impots.gouv régime TVA sur marge", "barème carte grise par région (service-public.fr)"]}
-- {n: 8, slug: place-de-cinema, category: loisirs, hook_type: question,
-   note: "03/12/2026 : PDF du bilan CNC 2025 non lisibles par l'outil de lecture (prix moyen, taux de location) — réessayer",
-   angle: "Place de ciné : exploitant, distributeur, producteur, TSA/CNC, TVA",
-   sources_a_trouver: ["CNC bilan annuel", "CNC taxe sur les entrées en salle"]}
-- {n: 9, slug: smartphone-1000, category: tech, hook_type: comparaison,
-   angle: "Smartphone à 1 000 € : composants, marque, distribution, TVA, copie privée",
-   sources_a_trouver: ["barème rémunération copie privée", "rapports de démontage publiés (coût composants)"]}
-- {n: 10, slug: billet-tgv, category: transport, hook_type: question,
-   angle: "Billet de TGV : péages ferroviaires SNCF Réseau, énergie, personnel, TVA 10 %",
-   sources_a_trouver: ["ART (Autorité de régulation des transports) bilan ferroviaire", "SNCF Réseau document de référence du réseau"]}
-- {n: 11, slug: cafe-terrasse, category: alimentation, hook_type: chiffre-choc,
-   angle: "Café en terrasse à 2,50 € : le grain coûte quelques centimes, où va le reste ?",
-   sources_a_trouver: ["INSEE prix café au comptoir", "cotation arabica ICE convertie", "TVA 10 % restauration"]}
-
-- {n: 2, slug: baguette, category: alimentation, hook_type: question,
-   note: "01/12/2026 : pas de décomposition récente trouvée (PDF OFPM 2026 redirigé, articles 2022-2023) — réessayer avec le rapport OFPM 2026",
-   angle: "Baguette à ~1 € : farine, salaire du boulanger, énergie, loyer, TVA 5,5 %",
-   sources_a_trouver: ["INSEE prix moyen baguette", "Observatoire de la formation des prix et des marges", "Confédération nationale de la boulangerie"]}
-- {n: 13, slug: peage-autoroute, category: transport, hook_type: chiffre-choc,
-   angle: "Péage Paris-Lyon : entretien, remboursement, impôts (TAT, redevance domaniale), TVA, bénéfice du concessionnaire",
-   sources_a_trouver: ["ART rapport économie des concessions autoroutières", "tarifs péage 2026 concessionnaire"]}
-- {n: 14, slug: plein-sp95-e10, category: energie, hook_type: comparaison,
-   note: "02/12/2026 : accise E10 incertaine (67,02 c€/L selon Selectra vs 67,50 €/hL dans le guide fiscalité DGEC) — trancher avec le guide officiel ; notes DGEC NPG non lisibles par l'outil de lecture",
-   angle: "Plein de SP95-E10 vs plein de diesel : cotation, marge, accise, TVA — pourquoi l'essence coûte moins cher que le gazole",
-   sources_a_trouver: ["note hebdomadaire DGEC (prix, cotation, marge)", "Guide 2026 sur la fiscalité des énergies (ecologie.gouv.fr)"]}
-- {n: 15, slug: timbre-lettre, category: quotidien, hook_type: question,
-   angle: "Timbre à ~1,50 € : coût de la distribution, mission de service public, compensation de l'État à La Poste",
-   sources_a_trouver: ["tarifs La Poste 2026", "Arcep rapport service universel postal", "contrat d'entreprise État-La Poste"]}
-- {n: 16, slug: facture-gaz-annuelle, category: energie, hook_type: chiffre-choc,
-   angle: "Facture annuelle de gaz (logement chauffé, consommation de référence CRE) : abonnement, gaz, accise fixe, TVA sur l'accise",
-   note: "trancher le taux d'accise 2026 (16,66 ou 16,39 €/MWh selon JeChange) avec le guide fiscalité DGEC",
-   sources_a_trouver: ["CRE prix repère et consommation de référence", "Guide 2026 fiscalité des énergies (ecologie.gouv.fr)"]}
+- slug: livret-a-vs-inflation
+  category: argent
+  hook_type: question
+  angle: 'Livret A : ton argent gagne-t-il vraiment de l''argent ? Taux du Livret
+    A vs inflation sur 1 an et 10 ans (gain réel)'
+  sources_a_trouver:
+  - Banque de France / arrêté taux Livret A en vigueur
+  - INSEE inflation sur 12 mois
+- slug: pea-impots-gains
+  category: argent
+  hook_type: chiffre-choc
+  angle: 'PEA : sur 1 000 € de gains, combien te reste-t-il avant et après 5 ans (prélèvements
+    sociaux, impôt) — purement explicatif, aucun conseil'
+  sources_a_trouver:
+  - service-public.fr fiche PEA
+  - impots.gouv taux en vigueur
+- slug: scpi-frais-entree
+  category: argent
+  hook_type: chiffre-choc
+  angle: 'SCPI : sur 10 000 € placés, combien travaillent vraiment le premier jour
+    (frais de souscription), risques rappelés'
+  sources_a_trouver:
+  - AMF fiche SCPI
+  - ASPIM données de marché
+- slug: assurance-vie-frais
+  category: argent
+  hook_type: comparaison
+  angle: 'Assurance-vie : ce que 1 % de frais par an coûte sur 20 ans (calcul illustratif,
+    risques rappelés)'
+  sources_a_trouver:
+  - AMF / ACPR fiche assurance-vie
+  - Fédération France Assureurs
+- slug: credit-immo-interets
+  category: argent
+  hook_type: chiffre-choc
+  angle: 'Crédit immo de 200 000 € sur 25 ans : le vrai prix payé en intérêts et assurance'
+  sources_a_trouver:
+  - Banque de France taux moyens des crédits immobiliers
+  - Observatoire Crédit Logement/CSA
+- n: 3
+  slug: maison-neuve-100m2
+  category: logement
+  hook_type: chiffre-choc
+  angle: 'Maison neuve de 100 m² : gros œuvre, second œuvre, terrain, frais de notaire,
+    TVA 20 %, taxe d''aménagement'
+  sources_a_trouver:
+  - INSEE indice du coût de la construction
+  - barème taxe d'aménagement 2026 (service-public.fr)
+  - notaires.fr frais d'acquisition
+- n: 4
+  slug: voiture-occasion-10000
+  category: auto
+  hook_type: chiffre-choc
+  angle: 'Voiture d''occasion à 10 000 € chez un pro : achat, reconditionnement, garantie,
+    TVA sur la marge, carte grise'
+  sources_a_trouver:
+  - impots.gouv régime TVA sur marge
+  - barème carte grise par région (service-public.fr)
+- n: 8
+  slug: place-de-cinema
+  category: loisirs
+  hook_type: question
+  note: '03/12/2026 : PDF du bilan CNC 2025 non lisibles par l''outil de lecture (prix
+    moyen, taux de location) — réessayer'
+  angle: 'Place de ciné : exploitant, distributeur, producteur, TSA/CNC, TVA'
+  sources_a_trouver:
+  - CNC bilan annuel
+  - CNC taxe sur les entrées en salle
+- n: 9
+  slug: smartphone-1000
+  category: tech
+  hook_type: comparaison
+  angle: 'Smartphone à 1 000 € : composants, marque, distribution, TVA, copie privée'
+  sources_a_trouver:
+  - barème rémunération copie privée
+  - rapports de démontage publiés (coût composants)
+- n: 10
+  slug: billet-tgv
+  category: transport
+  hook_type: question
+  angle: 'Billet de TGV : péages ferroviaires SNCF Réseau, énergie, personnel, TVA
+    10 %'
+  sources_a_trouver:
+  - ART (Autorité de régulation des transports) bilan ferroviaire
+  - SNCF Réseau document de référence du réseau
+- n: 11
+  slug: cafe-terrasse
+  category: alimentation
+  hook_type: chiffre-choc
+  angle: 'Café en terrasse à 2,50 € : le grain coûte quelques centimes, où va le reste
+    ?'
+  sources_a_trouver:
+  - INSEE prix café au comptoir
+  - cotation arabica ICE convertie
+  - TVA 10 % restauration
+- n: 2
+  slug: baguette
+  category: alimentation
+  hook_type: question
+  note: '01/12/2026 : pas de décomposition récente trouvée (PDF OFPM 2026 redirigé,
+    articles 2022-2023) — réessayer avec le rapport OFPM 2026'
+  angle: 'Baguette à ~1 € : farine, salaire du boulanger, énergie, loyer, TVA 5,5
+    %'
+  sources_a_trouver:
+  - INSEE prix moyen baguette
+  - Observatoire de la formation des prix et des marges
+  - Confédération nationale de la boulangerie
+- n: 13
+  slug: peage-autoroute
+  category: transport
+  hook_type: chiffre-choc
+  angle: 'Péage Paris-Lyon : entretien, remboursement, impôts (TAT, redevance domaniale),
+    TVA, bénéfice du concessionnaire'
+  sources_a_trouver:
+  - ART rapport économie des concessions autoroutières
+  - tarifs péage 2026 concessionnaire
+- n: 14
+  slug: plein-sp95-e10
+  category: energie
+  hook_type: comparaison
+  note: '02/12/2026 : accise E10 incertaine (67,02 c€/L selon Selectra vs 67,50 €/hL
+    dans le guide fiscalité DGEC) — trancher avec le guide officiel ; notes DGEC NPG
+    non lisibles par l''outil de lecture'
+  angle: 'Plein de SP95-E10 vs plein de diesel : cotation, marge, accise, TVA — pourquoi
+    l''essence coûte moins cher que le gazole'
+  sources_a_trouver:
+  - note hebdomadaire DGEC (prix, cotation, marge)
+  - Guide 2026 sur la fiscalité des énergies (ecologie.gouv.fr)
+- n: 15
+  slug: timbre-lettre
+  category: quotidien
+  hook_type: question
+  angle: 'Timbre à ~1,50 € : coût de la distribution, mission de service public, compensation
+    de l''État à La Poste'
+  sources_a_trouver:
+  - tarifs La Poste 2026
+  - Arcep rapport service universel postal
+  - contrat d'entreprise État-La Poste
+- n: 16
+  slug: facture-gaz-annuelle
+  category: energie
+  hook_type: chiffre-choc
+  angle: 'Facture annuelle de gaz (logement chauffé, consommation de référence CRE)
+    : abonnement, gaz, accise fixe, TVA sur l''accise'
+  note: trancher le taux d'accise 2026 (16,66 ou 16,39 €/MWh selon JeChange) avec
+    le guide fiscalité DGEC
+  sources_a_trouver:
+  - CRE prix repère et consommation de référence
+  - Guide 2026 fiscalité des énergies (ecologie.gouv.fr)
