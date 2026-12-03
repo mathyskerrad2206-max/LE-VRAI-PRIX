@@ -112,7 +112,7 @@ scenes:
     duration: 5.0
     narration: "Tu trouves ça cher ou pas cher ? Dis-le en commentaire. Et abonne-toi pour ne pas rater le prochain prix."
     question: "Cher ou\npas cher ?"
-    next: "Prochain épisode :\nun nouveau prix décortiqué"
+    next: "Prochain épisode :\nle vrai prix du gaz"
 
 segments:   # parts de la jauge, de bas en haut
   - {label: "Les voyageurs", fact: prix, color: green}

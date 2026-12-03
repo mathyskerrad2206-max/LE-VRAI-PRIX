@@ -7,6 +7,7 @@
    angle: "Voiture d'occasion à 10 000 € chez un pro : achat, reconditionnement, garantie, TVA sur la marge, carte grise",
    sources_a_trouver: ["impots.gouv régime TVA sur marge", "barème carte grise par région (service-public.fr)"]}
 - {n: 8, slug: place-de-cinema, category: loisirs, hook_type: question,
+   note: "03/12/2026 : PDF du bilan CNC 2025 non lisibles par l'outil de lecture (prix moyen, taux de location) — réessayer",
    angle: "Place de ciné : exploitant, distributeur, producteur, TSA/CNC, TVA",
    sources_a_trouver: ["CNC bilan annuel", "CNC taxe sur les entrées en salle"]}
 - {n: 9, slug: smartphone-1000, category: tech, hook_type: comparaison,
@@ -33,3 +34,7 @@
 - {n: 15, slug: timbre-lettre, category: quotidien, hook_type: question,
    angle: "Timbre à ~1,50 € : coût de la distribution, mission de service public, compensation de l'État à La Poste",
    sources_a_trouver: ["tarifs La Poste 2026", "Arcep rapport service universel postal", "contrat d'entreprise État-La Poste"]}
+- {n: 16, slug: facture-gaz-annuelle, category: energie, hook_type: chiffre-choc,
+   angle: "Facture annuelle de gaz (logement chauffé, consommation de référence CRE) : abonnement, gaz, accise fixe, TVA sur l'accise",
+   note: "trancher le taux d'accise 2026 (16,66 ou 16,39 €/MWh selon JeChange) avec le guide fiscalité DGEC",
+   sources_a_trouver: ["CRE prix repère et consommation de référence", "Guide 2026 fiscalité des énergies (ecologie.gouv.fr)"]}

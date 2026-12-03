@@ -1,0 +1,128 @@
+# Le Vrai Prix — épisode 6
+id: ep006
+slug: prix-gaz-decembre
+series: Le Vrai Prix
+episode_number: 6
+category: energie
+hook_type: comparaison        # sert au test A/B des accroches
+title: "Prix du gaz 2026 : +35 % depuis juin, le MWh passe à 206,26 € en décembre"
+description: |
+  Le prix repère du gaz de la CRE est passé de 152,86 € le MWh en juin à 206,26 € au 1er décembre 2026 : +35 % en six mois.
+  D'où vient la hausse, combien elle coûte sur ta facture de décembre et sur l'année : on décortique.
+  Chiffres de la Commission de régulation de l'énergie (CRE).
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#gaz", "#energie", "#prix", "#facture", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • CRE, communiqué du 10/06/2026 (prix repère de vente de gaz de juillet) : 164,21 €/MWh TTC en juillet contre 152,86 €/MWh TTC en juin : https://www.cre.fr/fileadmin/Documents/Communiques_de_presse/2026/260610_CP_CRE_PRVG_juillet_2026.pdf
+  • AFP / Connaissance des Énergies (09/11/2026), chiffres de la CRE : 206,26 €/MWh TTC au 1er décembre contre 194,90 au 1er novembre (+5,8 %), +16 € TTC sur la facture de décembre, facture annuelle +11,8 % par rapport à 2025, soit 143 € TTC : https://www.connaissancedesenergies.org/afp/france-le-prix-de-reference-du-gaz-augmentera-de-58-en-decembre-regulateur-261109
+  • Selectra (11/11/2026) : seule la part approvisionnement bouge, acheminement et taxes identiques : https://selectra.info/energie/actualites/marche/facture-gaz-decembre-16-euros-qui-paie
+  • LexisVeille (09/11/2026) : la hausse provient uniquement de la composante d'approvisionnement : https://www.lexisveille.fr/gaz-le-prix-repere-augmente-de-58-au-1er-decembre-2026
+  Calculs : 206,26 − 152,86 = 53,40 € par MWh, soit +34,9 % depuis juin.
+  Hausse de juin à novembre : 194,90 − 152,86 = 42,04 € ; hausse de décembre : 206,26 − 194,90 = 11,36 €.
+
+total_label: "prix repère CRE, 1 MWh en décembre :"
+summary_title: "Ton gaz en 2026"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [1, 2026]
+
+sources:
+  cre_juillet:
+    publisher: "Commission de régulation de l'énergie (CRE)"
+    title: "Communiqué : prix repère de vente de gaz au 1er juillet 2026"
+    url: "https://www.cre.fr/fileadmin/Documents/Communiques_de_presse/2026/260610_CP_CRE_PRVG_juillet_2026.pdf"
+    accessed: "2026-12-03"
+    excerpts: ["164,21", "152,86"]
+  afp:
+    publisher: "AFP, publié par Connaissance des Énergies (chiffres de la CRE)"
+    title: "France : le prix de référence du gaz augmentera de 5,8 % en décembre (régulateur)"
+    url: "https://www.connaissancedesenergies.org/afp/france-le-prix-de-reference-du-gaz-augmentera-de-58-en-decembre-regulateur-261109"
+    accessed: "2026-12-03"
+    excerpts: ["206,26", "194,90", "5,8", "16 euros", "11,8", "143 euros"]
+  selectra:
+    publisher: "Selectra (reprend le communiqué de la CRE)"
+    title: "Facture de gaz en décembre : 16 € de plus, qui paie ?"
+    url: "https://selectra.info/energie/actualites/marche/facture-gaz-decembre-16-euros-qui-paie"
+    accessed: "2026-12-03"
+    excerpts: ["206,26", "194,90", "5,8", "approvisionnement"]
+  lexis:
+    publisher: "LexisVeille (reprend le communiqué de la CRE)"
+    title: "Gaz : le prix repère augmente de 5,8 % au 1er décembre 2026"
+    url: "https://www.lexisveille.fr/gaz-le-prix-repere-augmente-de-58-au-1er-decembre-2026"
+    accessed: "2026-12-03"
+    excerpts: ["206,26", "194,90", "provient uniquement de la composante"]
+
+facts:
+  - {id: juin, value: 152.86, unit: "€", sources: [cre_juillet], claim: "Prix repère CRE du gaz en juin 2026, par MWh TTC"}
+  - {id: juillet, value: 164.21, unit: "€", sources: [cre_juillet], claim: "Prix repère CRE en juillet 2026, par MWh TTC"}
+  - {id: novembre, value: 194.90, unit: "€", sources: [afp, selectra, lexis], claim: "Prix repère CRE au 1er novembre 2026, par MWh TTC"}
+  - {id: total, value: 206.26, unit: "€", sources: [afp, selectra, lexis], claim: "Prix repère CRE au 1er décembre 2026, par MWh TTC"}
+  - {id: hausse_dec_pct, value: 5.8, unit: "%", sources: [afp, selectra, lexis], derived: "100 * (total - novembre) / novembre", claim: "Hausse au 1er décembre"}
+  - {id: facture_dec, value: 16, unit: "€", sources: [afp], claim: "Effet moyen sur la facture de décembre (CRE)"}
+  - {id: facture_an_pct, value: 11.8, unit: "%", sources: [afp], claim: "Hausse de la facture annuelle 2026 par rapport à 2025 (CRE)"}
+  - {id: facture_an, value: 143, unit: "€", sources: [afp], claim: "Surcoût annuel TTC pour un consommateur moyen (CRE)"}
+  - {id: hausse_ete, value: 42.04, unit: "€", derived: "novembre - juin", claim: "Hausse de juin à novembre"}
+  - {id: hausse_decembre, value: 11.36, unit: "€", derived: "total - novembre", claim: "Hausse de décembre"}
+  - {id: hausse_mwh, value: 53.40, unit: "€", derived: "total - juin"}
+  - {id: hausse_pct, value: 35, unit: "%", derived: "100 * (total - juin) / juin", claim: "Hausse depuis juin"}
+
+checks:
+  - {name: "juin + hausses = décembre", parts: [juin, hausse_ete, hausse_decembre], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.2
+    narration: "Ton gaz a pris trente-cinq pour cent depuis juin. Et ce mois-ci, ça continue."
+    lines:
+      - {t: 0.0, text: "Prix du gaz depuis juin", size: 80}
+      - {t: 0.0, text: "+35 %", size: 190, color: red}
+      - {t: 0.0, counter: {from: 200, to: 206.26, dur: 0.5}, size: 120, color: white}
+      - {t: 0.0, text: "le MWh en décembre", size: 66}
+  - type: stack
+    duration: 4.6
+    reveal: 0
+    narration: "En juin, le prix repère du régulateur, c'était cent cinquante-trois euros le mégawattheure."
+    note: "prix repère CRE\nen juin 2026"
+  - type: stack
+    duration: 4.8
+    reveal: 1
+    narration: "Puis l'été et l'automne : quarante-deux euros de plus. Mois après mois."
+    note: "juillet : 164,21 €\nnovembre : 194,90 €"
+  - type: stack
+    duration: 5.2
+    reveal: 2
+    narration: "Et là, attention : au premier décembre, encore onze euros. Plus cinq virgule huit pour cent, en plein hiver."
+    note: "+5,8 % au\n1er décembre"
+  - type: hook
+    duration: 5.2
+    narration: "Pourquoi ? Pas les taxes, pas le réseau. Uniquement le prix du gaz acheté sur les marchés."
+    lines:
+      - {t: 0.0, text: "Pourquoi ?", size: 110, color: amber}
+      - {t: 0.7, text: "Taxes : identiques", size: 74}
+      - {t: 1.4, text: "Réseau : identique", size: 74}
+      - {t: 2.4, text: "Le gaz acheté", size: 96, color: red}
+      - {t: 2.4, text: "sur les marchés", size: 96, color: red}
+  - type: summary
+    duration: 5.6
+    narration: "Résultat : seize euros de plus sur ta facture de décembre. Et cent quarante-trois euros de plus sur l'année."
+    rows:
+      - {label: "Facture de décembre", value: "+16 €", color: amber}
+      - {label: "Sur l'année 2026", value: "+143 €", color: red, sub: "+11,8 %"}
+  - type: outro
+    duration: 4.6
+    narration: "Tu as un contrat à prix fixe ou indexé ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Prix fixe\nou indexé ?"
+    next: "Abonne-toi pour\nle prochain prix"
+
+segments:   # parts de la jauge, de bas en haut
+  - {label: "Prix de juin", fact: juin, color: teal}
+  - {label: "Hausse juillet → novembre", fact: hausse_ete, color: amber}
+  - {label: "Hausse de décembre", fact: hausse_decembre, color: red}
