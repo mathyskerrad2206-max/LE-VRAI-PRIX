@@ -1,0 +1,111 @@
+# Le Vrai Prix — épisode 8 (thématique argent : pédagogique, aucun conseil)
+id: ep008
+slug: pea-impots-gains
+series: Le Vrai Prix
+episode_number: 8
+category: argent
+hook_type: chiffre-choc        # sert au test A/B des accroches
+title: "PEA 2026 : sur 1 000 € de gains, l'État peut en prendre 314 € (avant ou après 5 ans ?)"
+description: |
+  Sur 1 000 € de gains dans un PEA, combien te reste-t-il en 2026 ? 686 € si tu retires avant 5 ans, 814 € après.
+  Prélèvements sociaux passés à 18,6 % en 2026, impôt de 12,8 % avant 5 ans : on décortique, chiffres d'impots.gouv.fr.
+  Contenu purement pédagogique, ce n'est pas un conseil en placement. Les actions comportent un risque de perte en capital.
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#pea", "#impots", "#bourse", "#argent", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • impots.gouv.fr (mise à jour 17/07/2026) : avant 5 ans, PFU de 31,4 % = impôt sur le revenu 12,8 % + prélèvements sociaux 18,6 % ; après 5 ans, gains exonérés d'impôt sur le revenu mais 18,6 % de prélèvements sociaux : https://www.impots.gouv.fr/particulier/questions/jai-un-plan-depargne-en-actions-pea-les-retraits-sont-ils-imposables
+  • service-public.fr (vérifié le 22/05/2026) : exonération d'impôt sur le revenu après la 5e année, plafond de versement de 150 000 € : https://www.service-public.gouv.fr/particuliers/vosdroits/F2385
+  • La finance pour tous (19/01/2026) : prélèvements sociaux à 18,6 % depuis le 1er janvier 2026 contre 17,2 % auparavant : https://www.lafinancepourtous.com/pratique/placements/pea/la-fiscalite-applicable-au-pea
+  Calculs sur 1 000 € de gains : prélèvements sociaux 1 000 × 18,6 % = 186 € ; impôt avant 5 ans 1 000 × 12,8 % = 128 €.
+  Avant 5 ans : 1 000 − 186 − 128 = 686 € gardés (314 € prélevés). Après 5 ans : 1 000 − 186 = 814 € gardés.
+  Avant 5 ans, tu peux opter pour le barème de l'impôt sur le revenu au lieu des 12,8 %. Les gains ne sont jamais garantis : un PEA investi en actions peut perdre de la valeur.
+  Aucun conseil en placement : chaque situation est différente.
+
+total_label: "sur 1 000 € de gains :"
+summary_title: "Sur 1 000 € de gains"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [1000, 5, 2026]
+
+sources:
+  impots:
+    publisher: "impots.gouv.fr (DGFiP)"
+    title: "J'ai un Plan d'Épargne en Actions (PEA), les retraits sont-ils imposables ?"
+    url: "https://www.impots.gouv.fr/particulier/questions/jai-un-plan-depargne-en-actions-pea-les-retraits-sont-ils-imposables"
+    accessed: "2026-12-04"
+    excerpts: ["31,4", "12,8", "18,6", "prélèvements sociaux"]
+  service_public:
+    publisher: "service-public.fr (Direction de l'information légale et administrative)"
+    title: "Plan d'épargne en actions (PEA)"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385"
+    accessed: "2026-12-04"
+    excerpts: ["exonérés", "prélèvements sociaux"]
+  lfpt:
+    publisher: "La finance pour tous (IEFP)"
+    title: "La fiscalité applicable au PEA"
+    url: "https://www.lafinancepourtous.com/pratique/placements/pea/la-fiscalite-applicable-au-pea"
+    accessed: "2026-12-04"
+    excerpts: ["18,6", "17,2", "12,8"]
+
+facts:
+  - {id: ps_taux, value: 18.6, unit: "%", sources: [impots, lfpt], claim: "Prélèvements sociaux sur les gains du PEA en 2026"}
+  - {id: ir_taux, value: 12.8, unit: "%", sources: [impots, lfpt], claim: "Impôt sur le revenu (PFU) sur les gains retirés avant 5 ans"}
+  - {id: pfu_taux, value: 31.4, unit: "%", sources: [impots], derived: "ps_taux + ir_taux", claim: "Prélèvement forfaitaire unique total avant 5 ans"}
+  - {id: ps_ancien, value: 17.2, unit: "%", sources: [lfpt], claim: "Prélèvements sociaux avant 2026"}
+  - {id: total, value: 1000, unit: "€", derived: "1000", claim: "Gains de l'exemple (illustration)"}
+  - {id: ps, value: 186, unit: "€", derived: "total * ps_taux / 100", claim: "Prélèvements sociaux sur 1 000 € de gains"}
+  - {id: ir, value: 128, unit: "€", derived: "total * ir_taux / 100", claim: "Impôt sur 1 000 € de gains avant 5 ans"}
+  - {id: preleve_avant, value: 314, unit: "€", derived: "ps + ir", claim: "Total prélevé avant 5 ans"}
+  - {id: garde_avant, value: 686, unit: "€", derived: "total - ps - ir", claim: "Ce qui reste avant 5 ans"}
+  - {id: garde_apres, value: 814, unit: "€", derived: "total - ps", claim: "Ce qui reste après 5 ans"}
+
+checks:
+  - {name: "gardé + prélèvements sociaux + impôt = gains", parts: [garde_avant, ps, ir], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.0
+    narration: "Mille euros de gains en Bourse. L'État peut en prendre trois cent quatorze."
+    lines:
+      - {t: 0.0, text: "PEA : 1 000 € de gains", size: 76}
+      - {t: 0.0, text: "−314 €", size: 190, color: red}
+      - {t: 0.0, text: "pour l'État", size: 80}
+  - type: stack
+    duration: 5.2
+    reveal: 0
+    narration: "Prends mille euros de gains dans ton PEA. Si tu retires avant cinq ans, tu n'en gardes que six cent quatre-vingt-six. Voilà pourquoi."
+    note: "ce que tu gardes\navant 5 ans"
+  - type: stack
+    duration: 5.8
+    reveal: 1
+    narration: "D'abord, les prélèvements sociaux : dix-huit virgule six pour cent. Ils ont augmenté en deux mille vingt-six. Cent quatre-vingt-six euros."
+    note: "18,6 % en 2026\ncontre 17,2 % avant"
+  - type: stack
+    duration: 5.6
+    reveal: 2
+    narration: "Et là, attention : si tu retires avant cinq ans, il y a l'impôt. Douze virgule huit pour cent. Encore cent vingt-huit euros."
+    note: "impôt de 12,8 %\navant 5 ans"
+  - type: summary
+    duration: 6.0
+    narration: "Résultat : six cent quatre-vingt-six euros avant cinq ans. Huit cent quatorze après. Et rappel : en Bourse, les gains ne sont jamais garantis."
+    rows:
+      - {label: "Retrait avant 5 ans", value: "686 €", color: amber, sub: "−314 €"}
+      - {label: "Retrait après 5 ans", value: "814 €", color: green, sub: "−186 €"}
+  - type: outro
+    duration: 5.0
+    narration: "Tu savais que ces prélèvements avaient augmenté ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Tu le\nsavais ?"
+    next: "Abonne-toi pour\nle prochain prix"
+
+segments:   # parts de la jauge, de bas en haut (total = 1 000 € de gains)
+  - {label: "Ce que tu gardes", fact: garde_avant, color: green}
+  - {label: "Prélèvements sociaux", fact: ps, color: violet}
+  - {label: "Impôt (avant 5 ans)", fact: ir, color: red}

@@ -1,19 +1,3 @@
-- slug: livret-a-vs-inflation
-  category: argent
-  hook_type: question
-  angle: 'Livret A : ton argent gagne-t-il vraiment de l''argent ? Taux du Livret
-    A vs inflation sur 1 an et 10 ans (gain réel)'
-  sources_a_trouver:
-  - Banque de France / arrêté taux Livret A en vigueur
-  - INSEE inflation sur 12 mois
-- slug: pea-impots-gains
-  category: argent
-  hook_type: chiffre-choc
-  angle: 'PEA : sur 1 000 € de gains, combien te reste-t-il avant et après 5 ans (prélèvements
-    sociaux, impôt) — purement explicatif, aucun conseil'
-  sources_a_trouver:
-  - service-public.fr fiche PEA
-  - impots.gouv taux en vigueur
 - slug: scpi-frais-entree
   category: argent
   hook_type: chiffre-choc
@@ -147,3 +131,17 @@
   sources_a_trouver:
   - CRE prix repère et consommation de référence
   - Guide 2026 fiscalité des énergies (ecologie.gouv.fr)
+- slug: abonnement-salle-de-sport
+  category: quotidien
+  hook_type: question
+  angle: "Abonnement de salle de sport à ~30 €/mois : loyer, personnel, machines, TVA 20 % — et combien d'inscrits ne viennent jamais"
+  sources_a_trouver:
+  - INSEE / Xerfi données du secteur fitness
+  - impots.gouv taux de TVA applicable
+- slug: ticket-de-metro-province
+  category: transport
+  hook_type: comparaison
+  angle: "Ticket de bus ou de tram à ~1,80 € : ce que paie vraiment l'usager, l'entreprise via le versement mobilité et la collectivité"
+  sources_a_trouver:
+  - GART / Cerema chiffres clés du transport public urbain
+  - URSSAF versement mobilité taux

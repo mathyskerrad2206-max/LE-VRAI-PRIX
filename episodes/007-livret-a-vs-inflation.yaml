@@ -1,0 +1,129 @@
+# Le Vrai Prix — épisode 7 (thématique argent : pédagogique, aucun conseil)
+id: ep007
+slug: livret-a-vs-inflation
+series: Le Vrai Prix
+episode_number: 7
+category: argent
+hook_type: question        # sert au test A/B des accroches
+title: "Livret A 2026 : 1,7 % contre 2,9 % d'inflation, ton épargne gagne-t-elle vraiment ?"
+description: |
+  Le Livret A rapporte 1,7 % depuis le 1er août 2026. Les prix, eux, ont augmenté de 2,9 % sur un an en novembre (estimation provisoire de l'Insee).
+  Sur 10 000 € : 170 € d'intérêts, mais 290 € de hausse des prix à ce rythme. Ton capital est garanti, ton pouvoir d'achat recule.
+  Contenu purement pédagogique, ce n'est pas un conseil en placement.
+  Sources détaillées dans le commentaire épinglé.
+hashtags: ["#livreta", "#epargne", "#inflation", "#argent", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Banque de France, communiqué du 15/07/2026 : taux du Livret A proposé à 1,7 % (contre 1,5 %), LEP maintenu à 2,5 % : https://www.banque-france.fr/system/files/2026-07/CP-Livret-A-LEP-Juillet-2026.pdf
+  • La finance pour tous (15/07/2026) : Livret A à 1,7 % à compter du 1er août 2026, LEP à 2,5 % : https://www.lafinancepourtous.com/2026/07/15/livret-a-un-taux-de-17-au-1er-aout-2026/
+  • Inflation de novembre 2026, estimation provisoire de l'Insee du 27/11/2026 : 2,9 % sur un an (après 3,4 % en octobre), reprise par Euronews, Économie Matin et Médiaterranée :
+    https://fr.euronews.com/2026/11/27/france-linflation-ralentit-a-29-en-novembre-grace-a-la-forte-baisse-des-prix-de-lenergie
+    https://www.economiematin.fr/?p=244848
+    https://www.mediaterranee.com/2752026-linflation-retomberait-29-en-novembre-apres-34-en-octobre.html
+  Calculs (illustration, si les prix gardaient ce rythme pendant un an et à taux inchangé) :
+  10 000 € × 1,7 % = 170 € d'intérêts (nets d'impôt et de prélèvements sociaux pour le Livret A).
+  10 000 € × 2,9 % = 290 € de hausse des prix. 290 − 170 = 120 € de pouvoir d'achat en moins.
+  Écart de taux : 2,9 − 1,7 = 1,2 point. Le taux du Livret A est révisé deux fois par an (février et août).
+  Aucun conseil en placement : chaque situation est différente.
+
+total_label: "hausse des prix sur 10 000 € :"
+summary_title: "10 000 € sur un an"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [1, 10000, 2026]
+
+sources:
+  bdf:
+    publisher: "Banque de France"
+    title: "Communiqué : le Gouverneur propose de relever le taux du Livret A à 1,7 % et de maintenir celui du LEP à 2,5 %"
+    url: "https://www.banque-france.fr/system/files/2026-07/CP-Livret-A-LEP-Juillet-2026.pdf"
+    accessed: "2026-12-04"
+    excerpts: ["1,7", "2,5", "1,5"]
+  lfpt:
+    publisher: "La finance pour tous (IEFP)"
+    title: "Livret A : un taux de 1,7 % au 1er août 2026"
+    url: "https://www.lafinancepourtous.com/2026/07/15/livret-a-un-taux-de-17-au-1er-aout-2026/"
+    accessed: "2026-12-04"
+    excerpts: ["1,7", "2,5", "taux du Livret A"]
+  euronews:
+    publisher: "Euronews (chiffres de l'Insee)"
+    title: "France : l'inflation ralentit à +2,9 % en novembre grâce à la forte baisse des prix de l'énergie"
+    url: "https://fr.euronews.com/2026/11/27/france-linflation-ralentit-a-29-en-novembre-grace-a-la-forte-baisse-des-prix-de-lenergie"
+    accessed: "2026-12-04"
+    excerpts: ["2,9"]
+  economiematin:
+    publisher: "Économie Matin (première estimation de l'Insee)"
+    title: "Inflation : à 2,9 % en novembre, la hausse des prix marque enfin le pas"
+    url: "https://www.economiematin.fr/?p=244848"
+    accessed: "2026-12-04"
+    excerpts: ["2,9", "3,4"]
+  mediaterranee:
+    publisher: "Médiaterranée (estimation provisoire de l'Insee)"
+    title: "L'inflation retomberait à 2,9 % en novembre, après 3,4 % en octobre"
+    url: "https://www.mediaterranee.com/2752026-linflation-retomberait-29-en-novembre-apres-34-en-octobre.html"
+    accessed: "2026-12-04"
+    excerpts: ["2,9", "3,4", "provisoire"]
+
+facts:
+  - {id: taux, value: 1.7, unit: "%", sources: [bdf, lfpt], claim: "Taux du Livret A depuis le 1er août 2026"}
+  - {id: taux_lep, value: 2.5, unit: "%", sources: [bdf, lfpt], claim: "Taux du LEP en 2026"}
+  - {id: inflation, value: 2.9, unit: "%", sources: [euronews, economiematin, mediaterranee], claim: "Hausse des prix sur un an en novembre 2026 (estimation provisoire Insee)"}
+  - {id: inflation_oct, value: 3.4, unit: "%", sources: [economiematin, mediaterranee], claim: "Hausse des prix sur un an en octobre 2026"}
+  - {id: interets, value: 170, unit: "€", derived: "10000 * taux / 100", claim: "Intérêts sur 10 000 € en un an"}
+  - {id: total, value: 290, unit: "€", derived: "10000 * inflation / 100", claim: "Hausse des prix sur 10 000 € à ce rythme"}
+  - {id: perte, value: 120, unit: "€", derived: "total - interets", claim: "Pouvoir d'achat perdu"}
+  - {id: ecart, value: 1.2, unit: "pt", derived: "inflation - taux", claim: "Écart entre inflation et taux du Livret A"}
+
+checks:
+  - {name: "intérêts + manque = hausse des prix", parts: [interets, perte], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.0
+    narration: "Ton Livret A t'enrichit vraiment ? Spoiler : non."
+    lines:
+      - {t: 0.0, text: "Ton Livret A", size: 80}
+      - {t: 0.0, text: "1,7 %", size: 170, color: green}
+      - {t: 0.0, text: "Les prix", size: 80}
+      - {t: 0.0, text: "+2,9 %", size: 170, color: red}
+  - type: stack
+    duration: 5.4
+    reveal: 0
+    narration: "Mets dix mille euros sur ton Livret A. À un virgule sept pour cent, il te rapporte cent soixante-dix euros en un an. Sans impôt."
+    note: "taux de 1,7 %\ndepuis août 2026"
+  - type: stack
+    duration: 6.0
+    reveal: 1
+    narration: "Et là, attention : les prix ont pris deux virgule neuf pour cent sur un an. À ce rythme, sur dix mille euros, c'est deux cent quatre-vingt-dix euros. Il t'en manque cent vingt."
+    note: "inflation sur un an :\n2,9 % en novembre"
+  - type: hook
+    duration: 4.6
+    narration: "Et le LEP ? Deux virgule cinq pour cent. Mieux, mais encore sous l'inflation."
+    lines:
+      - {t: 0.0, text: "Et le LEP ?", size: 110, color: amber}
+      - {t: 0.8, text: "2,5 %", size: 170, color: teal}
+      - {t: 1.6, text: "encore sous", size: 80}
+      - {t: 1.6, text: "les 2,9 %", size: 110, color: red}
+  - type: summary
+    duration: 5.4
+    narration: "Bilan : ton capital est garanti. Mais ton pouvoir d'achat, lui, recule de cent vingt euros."
+    rows:
+      - {label: "Intérêts du Livret A", value: "+170 €", color: green}
+      - {label: "Hausse des prix", value: "+290 €", color: amber}
+      - {label: "Pouvoir d'achat", value: "−120 €", color: red}
+  - type: outro
+    duration: 5.4
+    narration: "Et toi, ton épargne dort où ? Dis-le en commentaire. Prochain épisode : les impôts sur le PEA. Abonne-toi pour ne pas le rater."
+    question: "Ton épargne\ndort où ?"
+    next: "Prochain épisode :\nles impôts du PEA"
+
+segments:   # parts de la jauge, de bas en haut (total = hausse des prix sur 10 000 €)
+  - {label: "Intérêts du Livret A", fact: interets, color: green}
+  - {label: "Ce qui te manque", fact: perte, color: red}
