@@ -94,10 +94,33 @@ def synth(text: str, out_wav: str, cfg: dict) -> str | None:
     return out_wav
 
 
-def caption_chunks(text: str, start: float, dur: float, max_words: int = 4):
-    """Découpe la narration en blocs de quelques mots, répartis au prorata du nombre de caractères."""
-    words = text.split()
-    chunks = [" ".join(words[i:i + max_words]) for i in range(0, len(words), max_words)]
+def caption_chunks(text: str, start: float, dur: float, max_words: int = 6):
+    """Sous-titres par morceaux de phrase : on coupe d'abord à la ponctuation, puis les morceaux trop longs
+    en parts égales — jamais un sous-titre qui finit sur « À » ou coupe un nombre en deux."""
+    import re
+
+    clauses = [c.strip() for c in re.split(r"(?<=[.,!?:;…])\s+", text) if c.strip()]
+    chunks = []
+    nums = set("zéro un une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize "
+               "vingt vingts trente quarante cinquante soixante cent cents mille million millions milliard et "
+               "euro euros centime centimes pour pourcent virgule".split())
+
+    def tokens(c):  # regroupe les nombres écrits en lettres (« trois cent cinquante-huit euros ») en un seul bloc
+        out = []
+        for word in c.split():
+            core = word.lower().strip(".,!?:;…").split("-")
+            is_num = all(x in nums for x in core if x)
+            if out and is_num and out[-1][1]:
+                out[-1] = (out[-1][0] + " " + word, True)
+            else:
+                out.append((word, is_num))
+        return [t for t, _ in out]
+
+    for c in clauses:
+        w = tokens(c)
+        n = max(1, -(-len(w) // max_words))  # nombre de parts
+        size = -(-len(w) // n)
+        chunks += [" ".join(w[i:i + size]) for i in range(0, len(w), size)]
     total = sum(len(c) for c in chunks) or 1
     t, out = start, []
     for c in chunks:
