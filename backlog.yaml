@@ -25,21 +25,15 @@
   slug: maison-neuve-100m2
   category: logement
   hook_type: chiffre-choc
+  note: '05/12/2026 : valeur forfaitaire 2026 de la taxe d''aménagement introuvable
+    en texte officiel lisible (economie.gouv.fr encore en 2024, service-public A15416
+    non lu) — réessayer avec l''arrêté 2026 ou BOFiP'
   angle: 'Maison neuve de 100 m² : gros œuvre, second œuvre, terrain, frais de notaire,
     TVA 20 %, taxe d''aménagement'
   sources_a_trouver:
   - INSEE indice du coût de la construction
   - barème taxe d'aménagement 2026 (service-public.fr)
   - notaires.fr frais d'acquisition
-- n: 4
-  slug: voiture-occasion-10000
-  category: auto
-  hook_type: chiffre-choc
-  angle: 'Voiture d''occasion à 10 000 € chez un pro : achat, reconditionnement, garantie,
-    TVA sur la marge, carte grise'
-  sources_a_trouver:
-  - impots.gouv régime TVA sur marge
-  - barème carte grise par région (service-public.fr)
 - n: 8
   slug: place-de-cinema
   category: loisirs
@@ -145,3 +139,10 @@
   sources_a_trouver:
   - GART / Cerema chiffres clés du transport public urbain
   - URSSAF versement mobilité taux
+- slug: voiture-occasion-marge-pro
+  category: auto
+  hook_type: chiffre-choc
+  angle: "Voiture d'occasion à 10 000 € chez un pro : prix de reprise, reconditionnement, garantie, TVA sur la marge (la carte grise a été traitée à l'ép. 9)"
+  sources_a_trouver:
+  - impots.gouv / BOFiP régime de TVA sur la marge des biens d'occasion
+  - service-public.fr garantie légale de conformité chez un professionnel
