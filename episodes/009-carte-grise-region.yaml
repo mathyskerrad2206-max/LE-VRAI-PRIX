@@ -56,7 +56,7 @@ sources:
 facts:
   - {id: cv_idf, value: 68.95, unit: "€", sources: [sp_2026, selectra], claim: "Cheval fiscal en Île-de-France en 2026, majoration transports comprise"}
   - {id: majoration, value: 14, unit: "€", sources: [sp_2026, selectra], claim: "Majoration par cheval fiscal pour les transports franciliens depuis le 1er mars 2026"}
-  - {id: cv_idf_region, value: 54.95, unit: "€", sources: [quechoisir, selectra], derived: "cv_idf - majoration", claim: "Tarif du cheval fiscal voté par la Région Île-de-France"}
+  - {id: cv_idf_region, value: 54.95, unit: "€", sources: [sp_2026, quechoisir, selectra], derived: "cv_idf - majoration", claim: "Tarif du cheval fiscal voté par la Région Île-de-France"}
   - {id: cv_aura, value: 43, unit: "€", sources: [sp_2026, quechoisir], claim: "Cheval fiscal en Auvergne-Rhône-Alpes en 2026"}
   - {id: taxe_fixe, value: 11, unit: "€", sources: [sp_cout, quechoisir], claim: "Taxe fixe sur le certificat d'immatriculation"}
   - {id: acheminement, value: 2.76, unit: "€", sources: [sp_cout, quechoisir], claim: "Redevance d'acheminement du certificat"}
