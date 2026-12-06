@@ -1,5 +1,6 @@
 - slug: scpi-frais-entree
   category: argent
+  note: '06/12/2026 : sauté — frais de souscription propres à chaque SCPI, pas de chiffre officiel unique (AMF) ; chercher une donnée ASPIM/AMF agrégée'
   hook_type: chiffre-choc
   angle: 'SCPI : sur 10 000 € placés, combien travaillent vraiment le premier jour
     (frais de souscription), risques rappelés'
@@ -14,13 +15,6 @@
   sources_a_trouver:
   - AMF / ACPR fiche assurance-vie
   - Fédération France Assureurs
-- slug: credit-immo-interets
-  category: argent
-  hook_type: chiffre-choc
-  angle: 'Crédit immo de 200 000 € sur 25 ans : le vrai prix payé en intérêts et assurance'
-  sources_a_trouver:
-  - Banque de France taux moyens des crédits immobiliers
-  - Observatoire Crédit Logement/CSA
 - n: 3
   slug: maison-neuve-100m2
   category: logement
@@ -104,16 +98,6 @@
   sources_a_trouver:
   - note hebdomadaire DGEC (prix, cotation, marge)
   - Guide 2026 sur la fiscalité des énergies (ecologie.gouv.fr)
-- n: 15
-  slug: timbre-lettre
-  category: quotidien
-  hook_type: question
-  angle: 'Timbre à ~1,50 € : coût de la distribution, mission de service public, compensation
-    de l''État à La Poste'
-  sources_a_trouver:
-  - tarifs La Poste 2026
-  - Arcep rapport service universel postal
-  - contrat d'entreprise État-La Poste
 - n: 16
   slug: facture-gaz-annuelle
   category: energie
@@ -146,3 +130,17 @@
   sources_a_trouver:
   - impots.gouv / BOFiP régime de TVA sur la marge des biens d'occasion
   - service-public.fr garantie légale de conformité chez un professionnel
+- slug: assurance-emprunteur
+  category: argent
+  hook_type: question
+  angle: "Assurance emprunteur sur un crédit de 200 000 € : ce qu'elle ajoute au coût total, et le droit de la changer à tout moment (loi Lemoine) — suite de l'ép. 10, pédagogique"
+  sources_a_trouver:
+  - service-public.fr assurance emprunteur résiliation
+  - Banque de France / CCSF bilan loi Lemoine
+- slug: colis-noel
+  category: quotidien
+  hook_type: chiffre-choc
+  angle: "Envoyer un colis de 2 kg à Noël : Colissimo 2027 vs points relais, ce qui compose le prix"
+  sources_a_trouver:
+  - service-public.fr nouveaux tarifs colis 2027
+  - laposte.fr tarifs Colissimo

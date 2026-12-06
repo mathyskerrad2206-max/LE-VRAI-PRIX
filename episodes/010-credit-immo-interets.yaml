@@ -1,0 +1,95 @@
+# Le Vrai Prix — épisode 10 (crédit immobilier de 200 000 € sur 25 ans : le vrai prix en intérêts)
+id: ep010
+slug: credit-immo-interets
+series: Le Vrai Prix
+episode_number: 10
+category: argent
+hook_type: chiffre-choc       # sert au test A/B des accroches
+title: "Crédit immo 2026 : tu empruntes 200 000 € sur 25 ans, tu rembourses 294 612 €"
+description: |
+  Tu empruntes 200 000 € sur 25 ans au taux moyen de septembre 2026 (3,32 %, Banque de France) : 982,04 € par mois, et 94 612 € d'intérêts au total.
+  Sur 20 ans, au même taux, les intérêts tombent à 73 962,40 €. On décortique, chiffres officiels de la Banque de France.
+  Calcul illustratif à taux fixe, hors assurance emprunteur, frais de dossier et garantie. Contenu pédagogique, pas un conseil. Sources dans le commentaire épinglé.
+hashtags: ["#creditimmobilier", "#immobilier", "#argent", "#taux", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Banque de France, Stat Info « Crédits aux particuliers – septembre 2026 » (5 novembre 2026) : taux moyen des nouveaux crédits à l'habitat hors renégociations, 3,32 % : https://www.banque-france.fr/fr/statistiques/credit/credits-aux-particuliers-2026-09
+  • PDF de la même publication : https://www.banque-france.fr/system/files/webstats/Credit_particuliers_202609_20261105/FR_Stat_info_Credits_aux_particuliers_202609.pdf
+  Calcul (prêt amortissable à mensualités constantes, taux fixe 3,32 %) : mensualité = 200 000 × t / (1 − (1 + t)^−n), avec t = 3,32 % / 12.
+  25 ans (300 mois) : 982,04 €/mois → 300 × 982,04 = 294 612 € remboursés, dont 94 612 € d'intérêts.
+  20 ans (240 mois) : 1 141,51 €/mois → 240 × 1 141,51 = 273 962,40 €, dont 73 962,40 € d'intérêts.
+  Le 3,32 % est un taux moyen toutes durées : ton taux réel dépend de ta banque, de ta durée et de ton dossier. Hors assurance emprunteur, frais de dossier et garantie. Contenu pédagogique, pas un conseil financier.
+
+total_label: "remboursé au total :"
+summary_title: "Même prêt, 3,32 %"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [25, 20, 2026, 300, 240, 12]
+
+sources:
+  bdf_html:
+    publisher: "Banque de France"
+    title: "Crédits aux particuliers - 2026-09"
+    url: "https://www.banque-france.fr/fr/statistiques/credit/credits-aux-particuliers-2026-09"
+    accessed: "2026-12-06"
+    excerpts: ["3,32"]
+  bdf_pdf:
+    publisher: "Banque de France"
+    title: "Stat Info — Crédits aux particuliers, septembre 2026 (publié le 5 novembre 2026)"
+    url: "https://www.banque-france.fr/system/files/webstats/Credit_particuliers_202609_20261105/FR_Stat_info_Credits_aux_particuliers_202609.pdf"
+    accessed: "2026-12-06"
+    excerpts: ["3,32", "hors renégociations"]
+
+facts:
+  - {id: taux, value: 3.32, unit: "%", sources: [bdf_html, bdf_pdf], claim: "Taux moyen des nouveaux crédits à l'habitat hors renégociations, septembre 2026"}
+  - {id: capital, value: 200000, unit: "€", derived: "200000", claim: "Montant emprunté (exemple)"}
+  - {id: mensualite, value: 982.04, unit: "€", derived: "capital * (taux / 1200) / (1 - (1 + taux / 1200) ** -300)", claim: "Mensualité sur 25 ans à 3,32 %, hors assurance"}
+  - {id: total, value: 294612, unit: "€", derived: "300 * mensualite", claim: "Total remboursé sur 25 ans"}
+  - {id: interets, value: 94612, unit: "€", derived: "total - capital", claim: "Intérêts payés sur 25 ans"}
+  - {id: mensualite_20, value: 1141.51, unit: "€", derived: "capital * (taux / 1200) / (1 - (1 + taux / 1200) ** -240)", claim: "Mensualité sur 20 ans à 3,32 %"}
+  - {id: total_20, value: 273962.40, unit: "€", derived: "240 * mensualite_20", claim: "Total remboursé sur 20 ans"}
+  - {id: interets_20, value: 73962.40, unit: "€", derived: "total_20 - capital", claim: "Intérêts payés sur 20 ans"}
+
+checks:
+  - {name: "capital + intérêts = total remboursé", parts: [capital, interets], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.6
+    narration: "Tu empruntes deux cent mille euros. Tu en rembourses presque trois cent mille."
+    lines:
+      - {t: 0.0, text: "Tu rembourses", size: 80}
+      - {t: 0.0, text: "294 612 €", size: 170, color: red}
+      - {t: 1.2, text: "pour 200 000 € empruntés", size: 64}
+  - type: stack
+    duration: 5.6
+    reveal: 0
+    narration: "Prends le taux moyen de septembre : trois virgule trente-deux pour cent, selon la Banque de France. Sur vingt-cinq ans."
+    note: "taux moyen\n3,32 % · 25 ans"
+  - type: stack
+    duration: 6.0
+    reveal: 1
+    narration: "Ta mensualité : neuf cent quatre-vingt-deux euros. Et là, attention : quatre-vingt-quatorze mille six cents euros partent en intérêts."
+    note: "982,04 € par mois\npendant 300 mois"
+  - type: summary
+    duration: 6.6
+    narration: "Sur vingt ans, au même taux, tu paies plus par mois, mais plus de vingt mille euros d'intérêts en moins."
+    rows:
+      - {label: "Intérêts sur 25 ans", value: "94 612 €", color: red}
+      - {label: "Intérêts sur 20 ans", value: "73 962,40 €", color: green}
+  - type: outro
+    duration: 5.4
+    narration: "Hors assurance, et ce n'est pas un conseil. Et toi, ton crédit, c'est vingt ou vingt-cinq ans ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Ton crédit,\n20 ou 25 ans ?"
+    next: "Abonne-toi pour\nle prochain prix"
+
+segments:   # parts de la jauge, de bas en haut (total = remboursé sur 25 ans)
+  - {label: "Capital emprunté", fact: capital, color: teal}
+  - {label: "Intérêts", fact: interets, color: red}

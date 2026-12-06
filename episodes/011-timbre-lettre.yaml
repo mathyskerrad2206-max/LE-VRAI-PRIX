@@ -1,0 +1,106 @@
+# Le Vrai Prix — épisode 11 (le timbre Lettre verte passe à 1,67 € au 1er janvier 2027)
+id: ep011
+slug: timbre-lettre
+series: Le Vrai Prix
+episode_number: 11
+category: quotidien
+hook_type: question           # sert au test A/B des accroches
+title: "Prix du timbre 2027 : la Lettre verte passe à 1,67 €, +20 % en deux ans"
+description: |
+  Au 1er janvier 2027, ton timbre Lettre verte (20 g) passe de 1,52 € à 1,67 €. Il coûtait 1,39 € en 2025 : +20 % en deux ans.
+  Tes 10 cartes de vœux : 16,70 € de timbres, contre 13,90 € en 2025. La lettre recommandée passe à 6,47 €.
+  Chiffres de La Poste, service-public.fr et de l'Arcep. Sources détaillées dans le commentaire épinglé.
+hashtags: ["#timbre", "#laposte", "#prix", "#argent", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • service-public.fr (28/07/2026), « Nouveaux tarifs pour les timbres et les colis » : Lettre verte 20 g 1,52 € en 2026, 1,67 € en 2027 ; lettre recommandée 6,11 € → 6,47 € ; hausse moyenne de 6,73 % au 1er janvier 2027 : https://www.service-public.gouv.fr/particuliers/actualites/A16283
+  • La Poste, tarif Lettre verte : https://www.laposte.fr/tarif-lettre-verte
+  • Arcep, avis n° 2025-1354 : la première tranche (0-20 g) passe de 1,39 € à 1,52 € en 2026 : https://www.arcep.fr/uploads/tx_gsavis/25-1354.pdf
+  Calculs : 1,67 − 1,52 = 0,15 € ; 1,67 / 1,39 − 1 = +20,1 % en deux ans ; 10 timbres : 10 × 1,67 = 16,70 € contre 10 × 1,39 = 13,90 € ; recommandée : 6,47 − 6,11 = 0,36 €.
+
+summary_title: "Lettre verte, 20 g"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [1, 2, 10, 2025, 2026, 2027]
+
+sources:
+  sp_2027:
+    publisher: "service-public.fr (Direction de l'information légale et administrative)"
+    title: "Nouveaux tarifs pour les timbres et les colis"
+    url: "https://www.service-public.gouv.fr/particuliers/actualites/A16283"
+    accessed: "2026-12-06"
+    excerpts: ["1,52", "1,67", "6,47", "6,73"]
+  laposte:
+    publisher: "La Poste"
+    title: "Tarif Lettre verte 2026"
+    url: "https://www.laposte.fr/tarif-lettre-verte"
+    accessed: "2026-12-06"
+    excerpts: ["1,52", "1,67"]
+  arcep:
+    publisher: "Arcep"
+    title: "Avis n° 2025-1354 sur les tarifs du service universel postal 2026"
+    url: "https://www.arcep.fr/uploads/tx_gsavis/25-1354.pdf"
+    accessed: "2026-12-06"
+    excerpts: ["1,39", "1,52"]
+
+facts:
+  - {id: p2025, value: 1.39, unit: "€", sources: [arcep], claim: "Lettre verte 20 g en 2025"}
+  - {id: p2026, value: 1.52, unit: "€", sources: [sp_2027, laposte, arcep], claim: "Lettre verte 20 g en 2026"}
+  - {id: total, value: 1.67, unit: "€", sources: [sp_2027, laposte], claim: "Lettre verte 20 g au 1er janvier 2027"}
+  - {id: reco_2026, value: 6.11, unit: "€", sources: [sp_2027], claim: "Lettre recommandée 20 g en 2026"}
+  - {id: reco_2027, value: 6.47, unit: "€", sources: [sp_2027], claim: "Lettre recommandée 20 g en 2027"}
+  - {id: hausse_2027, value: 0.15, unit: "€", derived: "total - p2026", claim: "Hausse de la Lettre verte au 1er janvier 2027"}
+  - {id: hausse_2ans, value: 20, unit: "%", derived: "(total / p2025 - 1) * 100", claim: "Hausse de la Lettre verte entre 2025 et 2027 (20,1 %)"}
+  - {id: cartes_2027, value: 16.70, unit: "€", derived: "10 * total", claim: "10 timbres Lettre verte en 2027"}
+  - {id: cartes_2025, value: 13.90, unit: "€", derived: "10 * p2025", claim: "10 timbres Lettre verte en 2025"}
+  - {id: hausse_reco, value: 0.36, unit: "€", derived: "reco_2027 - reco_2026", claim: "Hausse de la lettre recommandée en 2027"}
+
+checks:
+  - {name: "prix 2026 + hausse = prix 2027", parts: [p2026, hausse_2027], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.4
+    narration: "Dans moins d'un mois, ton timbre passe à un euro soixante-sept. Tu savais ?"
+    lines:
+      - {t: 0.0, text: "Ton timbre au 1er janvier", size: 76}
+      - {t: 0.0, text: "1,67 €", size: 200, color: red}
+  - type: summary
+    duration: 7.0
+    narration: "En deux mille vingt-cinq, il coûtait un euro trente-neuf. Cette année, un euro cinquante-deux. Et en janvier, quinze centimes de plus."
+    rows:
+      - {label: "2025", value: "1,39 €", color: green}
+      - {label: "2026", value: "1,52 €", color: amber}
+      - {label: "2027", value: "1,67 €", color: red, sub: "+0,15 €"}
+  - type: hook
+    duration: 4.2
+    narration: "Et là, attention : ça fait plus vingt pour cent en deux ans."
+    lines:
+      - {t: 0.1, text: "+20 %", size: 200, color: red}
+      - {t: 0.5, text: "en 2 ans", size: 80}
+  - type: hook
+    duration: 6.0
+    narration: "Tes dix cartes de vœux de janvier ? Seize euros soixante-dix de timbres, contre treize euros quatre-vingt-dix en deux mille vingt-cinq."
+    lines:
+      - {t: 0.0, text: "Tes 10 cartes de vœux", size: 76}
+      - {t: 0.6, text: "16,70 €", size: 170, color: red}
+      - {t: 2.6, text: "contre 13,90 € en 2025", size: 64}
+  - type: hook
+    duration: 5.4
+    narration: "Et la lettre recommandée passe à six euros quarante-sept. Trente-six centimes de plus, d'un coup."
+    lines:
+      - {t: 0.0, text: "Lettre recommandée", size: 76}
+      - {t: 0.4, text: "6,47 €", size: 170, color: red}
+      - {t: 1.6, text: "+0,36 €", size: 80}
+  - type: outro
+    duration: 5.2
+    narration: "Et toi, tu envoies encore des lettres ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Encore des\nlettres, toi ?"
+    next: "Abonne-toi pour\nle prochain prix"

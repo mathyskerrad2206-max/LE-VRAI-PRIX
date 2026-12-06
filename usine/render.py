@@ -212,7 +212,8 @@ def scene_stack(d, sc, t, ctx):
         d.rounded_rectangle([x, y + 12, x + 26, y + 38], 6, fill=col(sg["color"], a))
         lbl_size = fit_size(d, sg["label"], "bold", 50 if cur else 42, maxw - 44)
         text_left(d, x + 44, y, sg["label"], lbl_size, "bold", "white", a)
-        val_size = 108 if cur else 58
+        # taille calée sur la valeur finale (pas de saut pendant le compteur) et jamais hors cadre
+        val_size = fit_size(d, fr_number(ctx.facts[sg["fact"]]) + " €", "black", 108 if cur else 58, maxw)
         text_left(d, x, y + lbl_size * 1.3, fr_number(v) + " €", val_size, "black", sg["color"], a)
         y += int(lbl_size * 1.3 + val_size * 1.25 + 26)
         if cur:
