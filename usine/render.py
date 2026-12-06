@@ -275,6 +275,21 @@ def draw_frame(sc, t, ctx: Ctx, caption: str | None = None) -> Image.Image:
         d = ImageDraw.Draw(layer)
     if caption:  # sous-titres de la voix off (mode voix)
         cs = fit_size(d, caption, "black", 58, SAFE_X1 - SAFE_X0 - 60)
+        if "\n" not in caption and d.textlength(caption, font=font("black", cs)) > SAFE_X1 - SAFE_X0 - 60:
+            # trop long même en petit : on passe sur deux lignes, coupées à l'espace le plus proche du milieu
+            sp = [i for i, ch in enumerate(caption) if ch == " "]
+            nums = set("un une deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze "
+                       "seize vingt vingts trente quarante cinquante soixante cent cents mille et virgule".split())
+
+            def in_number(i):  # ne jamais couper un nombre écrit en lettres entre deux lignes
+                left = caption[:i].split()[-1].lower().strip(".,!?:;…").split("-")
+                right = caption[i + 1:].split()[0].lower().strip(".,!?:;…").split("-")
+                return all(x in nums for x in left if x) and all(x in nums | {"euro", "euros"} for x in right if x)
+            sp = [i for i in sp if not in_number(i)] or sp
+            if sp:
+                i = min(sp, key=lambda k: abs(k - len(caption) / 2))
+                caption = caption[:i] + "\n" + caption[i + 1:]
+                cs = fit_size(d, caption, "black", 58, SAFE_X1 - SAFE_X0 - 60)
         tw = max(d.textlength(l, font=font("black", cs)) for l in caption.split("\n"))
         cx = (SAFE_X0 + SAFE_X1) / 2
         nl = caption.count("\n") + 1
