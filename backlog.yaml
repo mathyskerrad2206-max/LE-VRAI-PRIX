@@ -86,18 +86,6 @@
   sources_a_trouver:
   - ART rapport économie des concessions autoroutières
   - tarifs péage 2026 concessionnaire
-- n: 14
-  slug: plein-sp95-e10
-  category: energie
-  hook_type: comparaison
-  note: '02/12/2026 : accise E10 incertaine (67,02 c€/L selon Selectra vs 67,50 €/hL
-    dans le guide fiscalité DGEC) — trancher avec le guide officiel ; notes DGEC NPG
-    non lisibles par l''outil de lecture'
-  angle: 'Plein de SP95-E10 vs plein de diesel : cotation, marge, accise, TVA — pourquoi
-    l''essence coûte moins cher que le gazole'
-  sources_a_trouver:
-  - note hebdomadaire DGEC (prix, cotation, marge)
-  - Guide 2026 sur la fiscalité des énergies (ecologie.gouv.fr)
 - n: 16
   slug: facture-gaz-annuelle
   category: energie
@@ -139,8 +127,16 @@
   - Banque de France / CCSF bilan loi Lemoine
 - slug: colis-noel
   category: quotidien
+  note: '07/12/2026 : sauté — seule la hausse moyenne Colissimo 2027 (+4,1 %) est publiée (service-public A16283, CP La Poste) ; pas de prix au poids lisible (laposte.fr/tarif-colissimo refuse la lecture)'
   hook_type: chiffre-choc
   angle: "Envoyer un colis de 2 kg à Noël : Colissimo 2027 vs points relais, ce qui compose le prix"
   sources_a_trouver:
   - service-public.fr nouveaux tarifs colis 2027
   - laposte.fr tarifs Colissimo
+- slug: chauffage-fioul-plein-cuve
+  category: energie
+  hook_type: chiffre-choc
+  angle: "Plein de cuve de fioul de 1 000 L cet hiver : produit, accise, TVA 20 % — combien pour l'État"
+  sources_a_trouver:
+  - note hebdomadaire DGEC (prix du fioul domestique)
+  - Guide 2026 fiscalité des énergies (ecologie.gouv.fr)

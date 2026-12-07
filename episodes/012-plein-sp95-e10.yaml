@@ -1,0 +1,116 @@
+# Le Vrai Prix — épisode 12 (plein de SP95-E10 : l'État touche plus que le carburant lui-même)
+id: ep012
+slug: plein-sp95-e10
+series: Le Vrai Prix
+episode_number: 12
+category: energie
+hook_type: comparaison        # sert au test A/B des accroches
+title: "Plein d'essence 2026 : sur 98,85 € de SP95-E10, l'État touche 49,99 €"
+description: |
+  Un plein de 50 L de SP95-E10 au prix moyen du 18 novembre 2026 (1,977 €/L) : 98,85 €.
+  Accise 33,51 € + TVA 16,48 € = 49,99 € pour l'État, contre 48,87 € pour le carburant, le transport et la station réunis.
+  Et la TVA se calcule aussi sur l'accise : 6,70 € de taxe sur la taxe. Sources dans le commentaire épinglé.
+hashtags: ["#essence", "#carburant", "#prix", "#taxes", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Prix moyen du SP95-E10 relevé le 18/11/2026 (1,977 €/L, données des stations françaises) — Selectra : https://selectra.info/energie/actualites/marche/sp95-plus-cher-que-e10-liste-voitures-compatibles
+  • Accise 2026 sur le SP95-E10 : 67,02 c€/L en métropole hors Corse (bulletin officiel des douanes, repris par Selectra) : https://selectra.info/finance/actualites/marche/taxes-plein-carburant-2026-regle-or-tva-accise
+  • Même taux (0,6702 €/L) et même méthode de calcul chez JeChange : https://www.jechange.fr/banques/news/plein-essence-detail-taxes-ticpe-tva
+  Calculs (plein de 50 L) : 50 × 1,977 = 98,85 € TTC. TVA 20 % = 98,85 / 6 = 16,48 €. Accise = 50 × 0,6702 = 33,51 €.
+  État = 33,51 + 16,48 = 49,99 € (51 % du plein). Reste pour le carburant, le raffinage, le transport et la station : 98,85 − 49,99 = 48,87 € (arrondi).
+  TVA sur l'accise : 20 % × 33,51 = 6,70 €. Un plein par semaine : 52 × 49,99 = 2 599,48 € de taxes par an.
+  Le prix réel varie selon la station ; calcul sur le prix moyen.
+
+summary_title: "Plein de 50 L d'E10"
+total_label: "sur un plein de"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [50, 52, 1, 18, 20, 2026]
+
+sources:
+  selectra_prix:
+    publisher: "Selectra (prix relevés dans les stations, données publiques prix-carburants)"
+    title: "SP95 plus cher que l'E10 : liste des voitures compatibles"
+    url: "https://selectra.info/energie/actualites/marche/sp95-plus-cher-que-e10-liste-voitures-compatibles"
+    accessed: "2026-12-07"
+    excerpts: ["1,977"]
+  selectra_accise:
+    publisher: "Selectra (cite le bulletin officiel des douanes)"
+    title: "Taxes sur un plein de carburant en 2026 : règle d'or, TVA et accise"
+    url: "https://selectra.info/finance/actualites/marche/taxes-plein-carburant-2026-regle-or-tva-accise"
+    accessed: "2026-12-07"
+    excerpts: ["67,02 centimes"]
+  jechange:
+    publisher: "JeChange"
+    title: "Les 108,50 € d'un plein de 50 litres, ligne par ligne"
+    url: "https://www.jechange.fr/banques/news/plein-essence-detail-taxes-ticpe-tva"
+    accessed: "2026-12-07"
+    excerpts: ["0,6702"]
+
+facts:
+  - {id: prix_l, value: 1.977, unit: "€/L", sources: [selectra_prix], claim: "Prix moyen du SP95-E10 le 18 novembre 2026"}
+  - {id: accise_l, value: 67.02, unit: "c€/L", sources: [selectra_accise, jechange], claim: "Accise 2026 sur le SP95-E10, métropole hors Corse"}
+  - {id: total, value: 98.85, unit: "€", derived: "50 * prix_l", claim: "Plein de 50 L"}
+  - {id: accise, value: 33.51, unit: "€", derived: "accise_l * 50 / 100", claim: "Accise sur le plein"}
+  - {id: tva, value: 16.48, unit: "€", derived: "total / 6", claim: "TVA 20 % incluse dans le plein"}
+  - {id: carburant, value: 48.87, unit: "€", derived: "total * 5 / 6 - accise", claim: "Carburant, raffinage, transport, distribution et marge (hors taxes)"}
+  - {id: etat, value: 49.99, unit: "€", derived: "accise + tva", claim: "Taxes (accise + TVA) sur le plein"}
+  - {id: etat_pct, value: 51, unit: "%", derived: "100 * etat / total", claim: "Part des taxes dans le plein"}
+  - {id: tva_sur_accise, value: 6.70, unit: "€", derived: "accise * 0.2", claim: "TVA payée sur l'accise"}
+  - {id: etat_an, value: 2599.48, unit: "€", derived: "52 * etat", claim: "Taxes sur 52 pleins"}
+
+checks:
+  - {name: "somme des parts = plein", parts: [carburant, accise, tva], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.4
+    narration: "Ton plein d'essence ? L'État en garde quarante-neuf euros quatre-vingt-dix-neuf."
+    lines:
+      - {t: 0.0, text: "Sur ton plein, l'État garde", size: 72}
+      - {t: 0.0, text: "49,99 €", size: 190, color: red}
+  - type: stack
+    duration: 6.4
+    reveal: 0
+    narration: "Cinquante litres d'E10, au prix moyen du dix-huit novembre : quatre-vingt-dix-huit euros quatre-vingt-cinq. Le carburant, transport et station compris : quarante-huit euros quatre-vingt-sept."
+    note: "carburant, transport\net station compris"
+  - type: stack
+    duration: 5.0
+    reveal: 1
+    narration: "Ensuite, l'accise : trente-trois euros cinquante et un. Une taxe fixe de soixante-sept centimes par litre."
+    note: "taxe fixe :\n67,02 cts par litre"
+  - type: stack
+    duration: 5.4
+    reveal: 2
+    narration: "Et là, attention : seize euros quarante-huit de TVA… calculée aussi sur l'accise. De la taxe sur la taxe."
+    note: "dont 6,70 €\nde TVA sur l'accise"
+  - type: summary
+    duration: 5.4
+    narration: "Résultat : l'État touche plus que le carburant lui-même. Cinquante et un pour cent du plein."
+    rows:
+      - {label: "État (accise + TVA)", value: "49,99 €", color: red, sub: "51 % du plein"}
+      - {label: "Carburant + station", value: "48,87 €", color: amber}
+  - type: hook
+    duration: 4.8
+    narration: "Un plein par semaine ? Presque deux mille six cents euros de taxes par an."
+    lines:
+      - {t: 0.0, text: "1 plein par semaine", size: 80}
+      - {t: 0.3, counter: {from: 2400, to: 2599.48, dur: 0.8, fmt: "{:.2f} €"}, size: 150, color: red}
+      - {t: 1.4, text: "de taxes par an", size: 70}
+  - type: outro
+    duration: 5.2
+    narration: "Et toi, tu fais le plein tous les combien ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Ton plein,\ntous les combien ?"
+    next: "Abonne-toi pour\nle prochain prix"
+
+segments:   # parts du réservoir, dans l'ordre de remplissage (bas → haut)
+  - {label: "Carburant + station", fact: carburant, color: amber}
+  - {label: "Accise", fact: accise, color: red}
+  - {label: "TVA 20 %", fact: tva, color: violet}
