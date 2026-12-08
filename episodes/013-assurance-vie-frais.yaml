@@ -71,7 +71,7 @@ voice: true
 scenes:
   - type: hook
     duration: 4.6
-    narration: "Ton assurance-vie ? En vingt ans, les frais te prennent deux mille cent quatre-vingt-huit euros."
+    narration: "Ton assurance-vie ? En vingt ans, les frais te prennent… deux mille cent quatre-vingt-huit euros."
     lines:
       - {t: 0.0, text: "En 20 ans, les frais te prennent", size: 66}
       - {t: 0.0, text: "2 188,28 €", size: 170, color: red}
@@ -79,7 +79,7 @@ scenes:
   - type: stack
     duration: 6.0
     reveal: 0
-    narration: "Tu places dix mille euros sur un fonds en euros. Rendement moyen en deux mille vingt-cinq : deux virgule soixante-trois pour cent, selon l'ACPR."
+    narration: "Tu places dix mille euros sur un fonds en euros. Rendement moyen en deux mille vingt-cinq… deux virgule soixante-trois pour cent, selon l'ACPR."
     note: "2,63 % par an\nnet de frais (ACPR)"
   - type: stack
     duration: 5.0
@@ -89,11 +89,11 @@ scenes:
   - type: stack
     duration: 6.0
     reveal: 2
-    narration: "Et là, attention : zéro virgule soixante-trois pour cent de frais par an, en moyenne. Sans eux, tu aurais deux mille cent quatre-vingt-huit euros de plus."
+    narration: "Et là, attention : zéro virgule soixante-trois pour cent de frais par an, en moyenne. Sans eux, tu gagnerais en plus… deux mille cent quatre-vingt-huit euros."
     note: "0,63 % de frais\npar an en moyenne"
   - type: summary
     duration: 5.0
-    narration: "Résultat : les frais avalent presque un quart de ce que ton argent aurait rapporté."
+    narration: "Résultat : presque un quart de tes gains, avalé par les frais."
     rows:
       - {label: "Sans frais", value: "18 995,14 €", color: green}
       - {label: "Avec frais : 24 % de gains en moins", value: "16 806,86 €", color: red}
