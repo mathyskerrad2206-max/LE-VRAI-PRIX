@@ -1,0 +1,109 @@
+# Le Vrai Prix — épisode 13 (assurance-vie : ce que 0,63 % de frais par an coûtent sur 20 ans)
+id: ep013
+slug: assurance-vie-frais
+series: Le Vrai Prix
+episode_number: 13
+category: argent
+hook_type: comparaison        # sert au test A/B des accroches (avec frais / sans frais)
+title: "Assurance-vie : 0,63 % de frais par an, et 2 188,28 € de moins sur 20 ans pour 10 000 €"
+description: |
+  10 000 € placés 20 ans au rendement moyen 2025 des fonds en euros (2,63 % net de frais, ACPR) : 16 806,86 €.
+  Sans les 0,63 % de frais de gestion moyens par an : 18 995,14 €. Les frais prennent 2 188,28 €, soit 24 % des gains.
+  Calcul illustratif et pédagogique, pas un conseil. Sources dans le commentaire épinglé.
+hashtags: ["#assurancevie", "#epargne", "#argent", "#frais", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • ACPR (Banque de France), « Revalorisation 2025 des contrats d'assurance-vie et de capitalisation » (n° 180, juin 2026) : rendement moyen des fonds en euros 2,63 % net de frais de gestion (contrats individuels), taux de chargement moyen 0,63 % : https://acpr.banque-france.fr/system/files/2026-06/20260630_AS180_revalorisation_2025.pdf
+  • Mêmes chiffres repris par France Transactions : https://www.francetransactions.com/actus/assurancevie/ecart-rendement-fonds-euros-meme-assureur.html
+  • Taux moyen 2,63 % net de frais, Meilleurtaux : https://placement.meilleurtaux.com/assurance-vie/actualites/2026-juillet/fonds-euros-confirment-stabilite-taux-moyen-2-63.html
+  Calculs (hypothèse : le rendement de 2025 se répète 20 ans, versement unique de 10 000 €, sans prélèvements sociaux ni impôts) :
+  Avec frais : 10 000 × 1,0263^20 = 16 806,86 €. Sans frais (2,63 + 0,63 = 3,26 %) : 10 000 × 1,0326^20 = 18 995,14 €.
+  Coût des frais : 18 995,14 − 16 806,86 = 2 188,28 €, soit 24 % des gains sans frais (8 995,14 €).
+  Les rendements passés ne préjugent pas des rendements futurs. Fonds en euros : capital garanti (parfois hors frais de gestion, selon le contrat). Unités de compte : le capital n'est pas garanti (AMF). Ce n'est pas un conseil en investissement.
+
+summary_title: "10 000 € sur 20 ans"
+total_label: "sans frais, au bout de 20 ans :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [20, 2025, 2026]
+
+sources:
+  acpr:
+    publisher: "ACPR (Autorité de contrôle prudentiel et de résolution, Banque de France)"
+    title: "Revalorisation 2025 des contrats d'assurance-vie et de capitalisation (Analyses et synthèses n° 180)"
+    url: "https://acpr.banque-france.fr/system/files/2026-06/20260630_AS180_revalorisation_2025.pdf"
+    accessed: "2026-12-08"
+    excerpts: ["2,63", "0,63"]
+  francetransactions:
+    publisher: "France Transactions (reprend l'étude ACPR)"
+    title: "Assurance vie : l'ACPR souligne ces écarts de rendement sur les fonds euros auprès d'un même assureur"
+    url: "https://www.francetransactions.com/actus/assurancevie/ecart-rendement-fonds-euros-meme-assureur.html"
+    accessed: "2026-12-08"
+    excerpts: ["2,63", "0,63"]
+  meilleurtaux:
+    publisher: "Meilleurtaux Placement (reprend l'étude ACPR)"
+    title: "Les fonds en euros confirment leur stabilité avec un taux moyen de 2,63 %"
+    url: "https://placement.meilleurtaux.com/assurance-vie/actualites/2026-juillet/fonds-euros-confirment-stabilite-taux-moyen-2-63.html"
+    accessed: "2026-12-08"
+    excerpts: ["2,63"]
+
+facts:
+  - {id: taux, value: 2.63, unit: "%", sources: [acpr, francetransactions, meilleurtaux], claim: "Rendement moyen 2025 des fonds en euros, net de frais de gestion (contrats individuels)"}
+  - {id: frais, value: 0.63, unit: "%", sources: [acpr, francetransactions], claim: "Frais de gestion (taux de chargement) moyens 2025, contrats individuels"}
+  - {id: capital, value: 10000, unit: "€", derived: "10000", claim: "Versement de départ (exemple)"}
+  - {id: taux_brut, value: 3.26, unit: "%", derived: "taux + frais", claim: "Rendement sans les frais de gestion (approximation)"}
+  - {id: avec_frais, value: 16806.86, unit: "€", derived: "capital * (1 + taux / 100) ** 20", claim: "Capital après 20 ans, avec frais"}
+  - {id: total, value: 18995.14, unit: "€", derived: "capital * (1 + taux_brut / 100) ** 20", claim: "Capital après 20 ans, sans frais"}
+  - {id: gains, value: 6806.86, unit: "€", derived: "avec_frais - capital", claim: "Gains nets de frais sur 20 ans"}
+  - {id: cout_frais, value: 2188.28, unit: "€", derived: "total - avec_frais", claim: "Coût des frais de gestion sur 20 ans"}
+  - {id: part_gains, value: 24, unit: "%", derived: "100 * cout_frais / (total - capital)", claim: "Part des gains sans frais absorbée par les frais"}
+
+checks:
+  - {name: "versement + gains + frais = capital sans frais", parts: [capital, gains, cout_frais], total: total, tolerance: 0.011}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.6
+    narration: "Ton assurance-vie ? En vingt ans, les frais te prennent deux mille cent quatre-vingt-huit euros."
+    lines:
+      - {t: 0.0, text: "En 20 ans, les frais te prennent", size: 66}
+      - {t: 0.0, text: "2 188,28 €", size: 170, color: red}
+      - {t: 1.6, text: "sur 10 000 € placés", size: 64}
+  - type: stack
+    duration: 6.0
+    reveal: 0
+    narration: "Tu places dix mille euros sur un fonds en euros. Rendement moyen en deux mille vingt-cinq : deux virgule soixante-trois pour cent, selon l'ACPR."
+    note: "2,63 % par an\nnet de frais (ACPR)"
+  - type: stack
+    duration: 5.0
+    reveal: 1
+    narration: "Si ça dure vingt ans, tu gagnes six mille huit cent six euros. Pas mal ?"
+    note: "si le taux reste\nle même 20 ans"
+  - type: stack
+    duration: 6.0
+    reveal: 2
+    narration: "Et là, attention : zéro virgule soixante-trois pour cent de frais par an, en moyenne. Sans eux, tu aurais deux mille cent quatre-vingt-huit euros de plus."
+    note: "0,63 % de frais\npar an en moyenne"
+  - type: summary
+    duration: 5.0
+    narration: "Résultat : les frais avalent presque un quart de ce que ton argent aurait rapporté."
+    rows:
+      - {label: "Sans frais", value: "18 995,14 €", color: green}
+      - {label: "Avec frais : 24 % de gains en moins", value: "16 806,86 €", color: red}
+  - type: outro
+    duration: 6.6
+    narration: "Calcul pour comprendre, pas un conseil. Et toi, tu connais les frais de ton contrat ? Dis-le en commentaire. Et abonne-toi pour le prochain prix."
+    question: "Tes frais,\ntu les connais ?"
+    next: "Abonne-toi pour\nle prochain prix"
+
+segments:   # parts de la jauge, de bas en haut (total = capital au bout de 20 ans sans frais)
+  - {label: "Tes 10 000 €", fact: capital, color: teal}
+  - {label: "Tes gains", fact: gains, color: green}
+  - {label: "Les frais", fact: cout_frais, color: red}

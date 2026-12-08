@@ -7,14 +7,6 @@
   sources_a_trouver:
   - AMF fiche SCPI
   - ASPIM données de marché
-- slug: assurance-vie-frais
-  category: argent
-  hook_type: comparaison
-  angle: 'Assurance-vie : ce que 1 % de frais par an coûte sur 20 ans (calcul illustratif,
-    risques rappelés)'
-  sources_a_trouver:
-  - AMF / ACPR fiche assurance-vie
-  - Fédération France Assureurs
 - n: 3
   slug: maison-neuve-100m2
   category: logement
@@ -140,3 +132,10 @@
   sources_a_trouver:
   - note hebdomadaire DGEC (prix du fioul domestique)
   - Guide 2026 fiscalité des énergies (ecologie.gouv.fr)
+- slug: frais-bancaires-annuels
+  category: argent
+  hook_type: chiffre-choc
+  angle: "Ce que ta banque te prélève en un an (carte, tenue de compte, incidents) : l'extrait standard des tarifs, et les plafonds légaux des frais d'incident"
+  sources_a_trouver:
+  - CCSF / Observatoire des tarifs bancaires (rapport annuel)
+  - service-public.fr plafonds des frais bancaires (commissions d'intervention)
