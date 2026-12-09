@@ -1,0 +1,115 @@
+# Le Vrai Prix — épisode 14 (un mois dans le rouge : jusqu'où ta banque peut facturer, plafonds légaux)
+id: ep014
+slug: frais-incidents-bancaires
+series: Le Vrai Prix
+episode_number: 14
+category: argent
+hook_type: question            # sert au test A/B des accroches
+title: "Un mois dans le rouge : 170 € de frais bancaires possibles, ou 25 € si tu es client fragile"
+description: |
+  Un mois difficile : 10 paiements passés à découvert, 2 prélèvements rejetés, 1 chèque de 60 € rejeté.
+  Aux plafonds légaux, ta banque peut te facturer 80 € + 40 € + 50 € = 170 € de frais d'incident (hors agios).
+  Pour un client détecté fragile, tous ces frais sont plafonnés à 25 € par mois. Sources : Banque de France, La finance pour tous.
+hashtags: ["#banque", "#fraisbancaires", "#argent", "#budget", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Banque de France, « Généralités sur les frais facturés aux clients particuliers » : commissions d'intervention plafonnées à 8 euros par opération et 80 euros par mois ; rejet de prélèvement ou de virement plafonné à 20 euros par opération rejetée (et jamais plus que son montant) ; rejet de chèque : 30 euros jusqu'à 50 euros, 50 euros au-delà ; 25 euros par mois pour les clients détectés fragiles : https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/les-frais-bancaires
+  • Banque de France, « Le plafonnement des frais bancaires et l'offre clientèle fragile » : plafond automatique de 25 euros par mois, commissions d'intervention comprises : https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/le-plafonnement-des-frais-bancaires-et-loffre-clientele-fragile
+  • La finance pour tous (IEFP), « Incidents de paiement : combien ça coûte ? » : https://www.lafinancepourtous.com/pratique/banque/le-compte-bancaire/ce-que-coute-un-compte/incidents-de-paiement-combien-ca-coute/
+  Calcul (exemple d'un mois, plafonds légaux) : 10 commissions d'intervention × 8 € = 80 € (plafond mensuel atteint) ; 2 prélèvements rejetés × 20 € = 40 € ; 1 chèque de 60 € rejeté = 50 €. Total : 170 €, hors agios (non plafonnés) et frais de saisie.
+  Client détecté fragile par sa banque : tous ces frais d'incident limités à 25 € par mois. Un prélèvement ou un chèque représenté puis rejeté à nouveau ne doit pas être facturé une deuxième fois (Banque de France). Ta banque peut appliquer moins que ces plafonds : vérifie sa plaquette tarifaire.
+
+summary_title: "Le même mois"
+total_label: "frais d'incident du mois :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [10, 2, 1, 60]
+
+sources:
+  bdf_frais:
+    publisher: "Banque de France"
+    title: "Généralités sur les frais facturés aux clients particuliers"
+    url: "https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/les-frais-bancaires"
+    accessed: "2026-12-09"
+    excerpts: ["8 euros par opération et 80 euros par mois", "20 euros", "50 euros", "25 euros par mois"]
+  bdf_fragile:
+    publisher: "Banque de France"
+    title: "Le plafonnement des frais bancaires et l'offre clientèle fragile"
+    url: "https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/le-plafonnement-des-frais-bancaires-et-loffre-clientele-fragile"
+    accessed: "2026-12-09"
+    excerpts: ["8 euros par opération et 80 euros par mois", "25 euros par mois"]
+  financepourtous:
+    publisher: "La finance pour tous (Institut pour l'éducation financière du public)"
+    title: "Incidents de paiement : combien ça coûte ?"
+    url: "https://www.lafinancepourtous.com/pratique/banque/le-compte-bancaire/ce-que-coute-un-compte/incidents-de-paiement-combien-ca-coute/"
+    accessed: "2026-12-09"
+    excerpts: ["80 euros par mois", "ne dépassera jamais 20 €", "jusqu’à 50 €", "25 euros par mois"]
+
+facts:
+  - {id: ci_op, value: 8, unit: "€", sources: [bdf_frais, bdf_fragile], claim: "Plafond d'une commission d'intervention, par opération"}
+  - {id: ci_mois, value: 80, unit: "€", sources: [bdf_frais, bdf_fragile, financepourtous], claim: "Plafond mensuel des commissions d'intervention"}
+  - {id: rejet_prel, value: 20, unit: "€", sources: [bdf_frais, financepourtous], claim: "Plafond des frais de rejet d'un prélèvement ou d'un virement"}
+  - {id: rejet_cheque, value: 50, unit: "€", sources: [bdf_frais, financepourtous], claim: "Plafond des frais de rejet d'un chèque de plus de 50 €"}
+  - {id: fragile, value: 25, unit: "€", sources: [bdf_frais, bdf_fragile, financepourtous], claim: "Plafond mensuel de tous les frais d'incident pour un client détecté fragile"}
+  - {id: ci, value: 80, unit: "€", derived: "ci_op * 10", claim: "10 commissions d'intervention dans le mois (= plafond mensuel)"}
+  - {id: prelev, value: 40, unit: "€", derived: "rejet_prel * 2", claim: "2 prélèvements rejetés"}
+  - {id: cheque, value: 50, unit: "€", derived: "rejet_cheque * 1", claim: "1 chèque de 60 € rejeté"}
+  - {id: total, value: 170, unit: "€", derived: "ci + prelev + cheque", claim: "Frais d'incident du mois aux plafonds légaux (hors agios)"}
+  - {id: ecart, value: 145, unit: "€", derived: "total - fragile", claim: "Différence avec le plafond client fragile"}
+
+checks:
+  - {name: "commissions + prélèvements + chèque = total", parts: [ci, prelev, cheque], total: total, tolerance: 0.01}
+  - {name: "commissions = plafond mensuel", parts: [ci], total: ci_mois, tolerance: 0.01}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.8
+    narration: "Un mois dans le rouge… combien ta banque peut-elle te prendre ? Jusqu'à cent soixante-dix euros. Légalement."
+    lines:
+      - {t: 0.0, text: "Un mois dans le rouge ?", size: 72}
+      - {t: 0.0, text: "170 €", size: 170, color: red}
+      - {t: 1.6, text: "de frais, en toute légalité", size: 62}
+  - type: intro
+    duration: 4.0
+    narration: "Imagine. Ton compte passe à découvert, et tout s'enchaîne. On regarde la facture."
+    title: "Le mois difficile"
+    subtitle: "Frais d'incident\naux plafonds légaux"
+    source: "Source : Banque de France"
+  - type: stack
+    duration: 6.0
+    reveal: 0
+    narration: "Dix paiements passent quand même. Pour chacun, une commission d'intervention : huit euros. Plafond du mois… quatre-vingts euros."
+    note: "8 € par opération\nplafond : 80 €/mois"
+  - type: stack
+    duration: 5.0
+    reveal: 1
+    narration: "Deux prélèvements rejetés ? Jusqu'à vingt euros chacun. Quarante euros."
+    note: "20 € max\npar rejet"
+  - type: stack
+    duration: 5.6
+    reveal: 2
+    narration: "Et là, attention : un chèque de soixante euros rejeté. Au-dessus de cinquante euros, c'est jusqu'à cinquante euros de frais."
+    note: "chèque de 60 € :\njusqu'à 50 €"
+  - type: summary
+    duration: 6.0
+    narration: "Total : cent soixante-dix euros, sans compter les agios. Mais si ta banque te détecte comme client fragile, tout ça est plafonné à vingt-cinq euros par mois."
+    rows:
+      - {label: "Client classique", value: "170 €", color: red}
+      - {label: "Client fragile : plafond", value: "25 €", color: green}
+  - type: outro
+    duration: 6.6
+    narration: "Et toi, ta banque t'a déjà facturé ça ? Dis-le en commentaire. Et abonne-toi : chaque jour, je décortique un nouveau prix."
+    question: "Ta banque t'a\ndéjà fait le coup ?"
+    next: "Abonne-toi : chaque jour\nun nouveau prix"
+
+segments:   # parts de la jauge, de bas en haut (total = frais d'incident du mois)
+  - {label: "10 paiements à découvert", fact: ci, color: amber}
+  - {label: "2 prélèvements rejetés", fact: prelev, color: violet}
+  - {label: "1 chèque rejeté", fact: cheque, color: red}

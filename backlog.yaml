@@ -25,7 +25,9 @@
   category: loisirs
   hook_type: question
   note: '03/12/2026 : PDF du bilan CNC 2025 non lisibles par l''outil de lecture (prix
-    moyen, taux de location) — réessayer'
+    moyen, taux de location) — réessayer. 09/12/2026 : toujours rien de lisible (vie-publique
+    exige JS, communiqué CNC sans recette moyenne) ; chercher la page CNC « TSA » et le
+    bilan 2025 en HTML'
   angle: 'Place de ciné : exploitant, distributeur, producteur, TSA/CNC, TVA'
   sources_a_trouver:
   - CNC bilan annuel
@@ -132,10 +134,10 @@
   sources_a_trouver:
   - note hebdomadaire DGEC (prix du fioul domestique)
   - Guide 2026 fiscalité des énergies (ecologie.gouv.fr)
-- slug: frais-bancaires-annuels
-  category: argent
-  hook_type: chiffre-choc
-  angle: "Ce que ta banque te prélève en un an (carte, tenue de compte, incidents) : l'extrait standard des tarifs, et les plafonds légaux des frais d'incident"
+- slug: forfait-mobile-5g
+  category: tech
+  hook_type: comparaison
+  angle: "Forfait mobile à ~15 €/mois : réseau, fréquences payées à l'État, TVA 20 % — et le prix moyen réel payé par les Français"
   sources_a_trouver:
-  - CCSF / Observatoire des tarifs bancaires (rapport annuel)
-  - service-public.fr plafonds des frais bancaires (commissions d'intervention)
+  - Arcep observatoire des marchés (revenu moyen par client)
+  - Arcep / economie.gouv redevances d'utilisation des fréquences
