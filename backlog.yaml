@@ -7,19 +7,6 @@
   sources_a_trouver:
   - AMF fiche SCPI
   - ASPIM données de marché
-- n: 3
-  slug: maison-neuve-100m2
-  category: logement
-  hook_type: chiffre-choc
-  note: '05/12/2026 : valeur forfaitaire 2026 de la taxe d''aménagement introuvable
-    en texte officiel lisible (economie.gouv.fr encore en 2024, service-public A15416
-    non lu) — réessayer avec l''arrêté 2026 ou BOFiP'
-  angle: 'Maison neuve de 100 m² : gros œuvre, second œuvre, terrain, frais de notaire,
-    TVA 20 %, taxe d''aménagement'
-  sources_a_trouver:
-  - INSEE indice du coût de la construction
-  - barème taxe d'aménagement 2026 (service-public.fr)
-  - notaires.fr frais d'acquisition
 - n: 8
   slug: place-de-cinema
   category: loisirs
@@ -141,3 +128,10 @@
   sources_a_trouver:
   - Arcep observatoire des marchés (revenu moyen par client)
   - Arcep / economie.gouv redevances d'utilisation des fréquences
+- slug: frais-de-notaire-ancien
+  category: logement
+  hook_type: chiffre-choc
+  angle: "Achat d'un appartement ancien à 200 000 € : droits de mutation (part département, commune, État), émoluments du notaire, débours — ce qui va vraiment au notaire"
+  sources_a_trouver:
+  - service-public.fr frais de notaire / droits de mutation à titre onéreux
+  - notaires.fr barème des émoluments

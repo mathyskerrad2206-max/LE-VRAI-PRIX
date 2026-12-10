@@ -9,13 +9,15 @@ title: "Un mois dans le rouge : 170 € de frais bancaires possibles, ou 25 € 
 description: |
   Un mois difficile : 10 paiements passés à découvert, 2 prélèvements rejetés, 1 chèque de 60 € rejeté.
   Aux plafonds légaux, ta banque peut te facturer 80 € + 40 € + 50 € = 170 € de frais d'incident (hors agios).
-  Pour un client détecté fragile, tous ces frais sont plafonnés à 25 € par mois. Sources : Banque de France, La finance pour tous.
+  Pour un client détecté fragile, tous ces frais sont plafonnés à 25 € par mois. Sources : Banque de France, La finance pour tous, INC.
 hashtags: ["#banque", "#fraisbancaires", "#argent", "#budget", "#levraiprix"]
 pinned_comment: |
   Sources :
   • Banque de France, « Généralités sur les frais facturés aux clients particuliers » : commissions d'intervention plafonnées à 8 euros par opération et 80 euros par mois ; rejet de prélèvement ou de virement plafonné à 20 euros par opération rejetée (et jamais plus que son montant) ; rejet de chèque : 30 euros jusqu'à 50 euros, 50 euros au-delà ; 25 euros par mois pour les clients détectés fragiles : https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/les-frais-bancaires
   • Banque de France, « Le plafonnement des frais bancaires et l'offre clientèle fragile » : plafond automatique de 25 euros par mois, commissions d'intervention comprises : https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/compte-frais/le-plafonnement-des-frais-bancaires-et-loffre-clientele-fragile
   • La finance pour tous (IEFP), « Incidents de paiement : combien ça coûte ? » : https://www.lafinancepourtous.com/pratique/banque/le-compte-bancaire/ce-que-coute-un-compte/incidents-de-paiement-combien-ca-coute/
+  • La finance pour tous, « Plafonnement des frais bancaires pour incidents de paiement » : https://www.lafinancepourtous.com/pratique/banque/le-compte-bancaire/ce-que-coute-un-compte/plafonnement-des-frais-bancaires-pour-incidents-de-paiement/
+  • Institut national de la consommation, « La tarification bancaire en cas d'incidents de paiement » : https://www.inc-conso.fr/content/la-tarification-bancaire-en-cas-dincidents-de-paiement
   Calcul (exemple d'un mois, plafonds légaux) : 10 commissions d'intervention × 8 € = 80 € (plafond mensuel atteint) ; 2 prélèvements rejetés × 20 € = 40 € ; 1 chèque de 60 € rejeté = 50 €. Total : 170 €, hors agios (non plafonnés) et frais de saisie.
   Client détecté fragile par sa banque : tous ces frais d'incident limités à 25 € par mois. Un prélèvement ou un chèque représenté puis rejeté à nouveau ne doit pas être facturé une deuxième fois (Banque de France). Ta banque peut appliquer moins que ces plafonds : vérifie sa plaquette tarifaire.
 
@@ -43,14 +45,26 @@ sources:
     title: "Incidents de paiement : combien ça coûte ?"
     url: "https://www.lafinancepourtous.com/pratique/banque/le-compte-bancaire/ce-que-coute-un-compte/incidents-de-paiement-combien-ca-coute/"
     accessed: "2026-12-09"
-    excerpts: ["80 euros par mois", "ne dépassera jamais 20 €", "jusqu’à 50 €", "25 euros par mois"]
+    excerpts: ["8 euros de commission", "80 euros par mois", "ne dépassera jamais 20 €", "50 euros ou moins", "25 euros par mois"]
+  fpt_plafonds:
+    publisher: "La finance pour tous (Institut pour l'éducation financière du public)"
+    title: "Plafonnement des frais bancaires pour incidents de paiement"
+    url: "https://www.lafinancepourtous.com/pratique/banque/le-compte-bancaire/ce-que-coute-un-compte/plafonnement-des-frais-bancaires-pour-incidents-de-paiement/"
+    accessed: "2026-12-10"
+    excerpts: ["8 € par opération et 80 € par mois", "50 € pour le rejet", "25 €/mois"]
+  inc:
+    publisher: "Institut national de la consommation (INC)"
+    title: "La tarification bancaire en cas d'incidents de paiement"
+    url: "https://www.inc-conso.fr/content/la-tarification-bancaire-en-cas-dincidents-de-paiement"
+    accessed: "2026-12-10"
+    excerpts: ["8 euros par opération et 80 euros par mois", "plafonné à 20 euros", "50 euros en cas de chèque rejeté", "25 €/mois"]
 
 facts:
-  - {id: ci_op, value: 8, unit: "€", sources: [bdf_frais, bdf_fragile], claim: "Plafond d'une commission d'intervention, par opération"}
-  - {id: ci_mois, value: 80, unit: "€", sources: [bdf_frais, bdf_fragile, financepourtous], claim: "Plafond mensuel des commissions d'intervention"}
-  - {id: rejet_prel, value: 20, unit: "€", sources: [bdf_frais, financepourtous], claim: "Plafond des frais de rejet d'un prélèvement ou d'un virement"}
-  - {id: rejet_cheque, value: 50, unit: "€", sources: [bdf_frais, financepourtous], claim: "Plafond des frais de rejet d'un chèque de plus de 50 €"}
-  - {id: fragile, value: 25, unit: "€", sources: [bdf_frais, bdf_fragile, financepourtous], claim: "Plafond mensuel de tous les frais d'incident pour un client détecté fragile"}
+  - {id: ci_op, value: 8, unit: "€", sources: [bdf_frais, bdf_fragile, financepourtous, fpt_plafonds, inc], claim: "Plafond d'une commission d'intervention, par opération"}
+  - {id: ci_mois, value: 80, unit: "€", sources: [bdf_frais, bdf_fragile, financepourtous, fpt_plafonds, inc], claim: "Plafond mensuel des commissions d'intervention"}
+  - {id: rejet_prel, value: 20, unit: "€", sources: [bdf_frais, financepourtous, inc], claim: "Plafond des frais de rejet d'un prélèvement ou d'un virement"}
+  - {id: rejet_cheque, value: 50, unit: "€", sources: [bdf_frais, fpt_plafonds, inc], claim: "Plafond des frais de rejet d'un chèque de plus de 50 €"}
+  - {id: fragile, value: 25, unit: "€", sources: [bdf_frais, bdf_fragile, financepourtous, fpt_plafonds, inc], claim: "Plafond mensuel de tous les frais d'incident pour un client détecté fragile"}
   - {id: ci, value: 80, unit: "€", derived: "ci_op * 10", claim: "10 commissions d'intervention dans le mois (= plafond mensuel)"}
   - {id: prelev, value: 40, unit: "€", derived: "rejet_prel * 2", claim: "2 prélèvements rejetés"}
   - {id: cheque, value: 50, unit: "€", derived: "rejet_cheque * 1", claim: "1 chèque de 60 € rejeté"}

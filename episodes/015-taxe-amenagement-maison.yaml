@@ -1,0 +1,119 @@
+# Le Vrai Prix — épisode 15 (maison neuve de 100 m² : la taxe d'aménagement 2026, jusqu'à 3 345 € hors Île-de-France)
+id: ep015
+slug: taxe-amenagement-maison
+series: Le Vrai Prix
+episode_number: 15
+category: logement
+hook_type: chiffre-choc        # sert au test A/B des accroches
+title: "Maison neuve de 100 m² en 2026 : jusqu'à 3 345 € de taxe d'aménagement avant d'emménager"
+description: |
+  Tu fais construire ta résidence principale de 100 m² (hors Île-de-France) en 2026 : valeur forfaitaire 892 €/m², abattement de 50 % sur les 100 premiers m².
+  Base taxable : 44 600 €. Part communale de 1 % à 5 % (446 € à 2 230 €), part départementale jusqu'à 2,5 % (1 115 €).
+  Total : de 1 561 € à 3 345 € selon ta commune. Sources : BOFiP (impots.gouv.fr), economie.gouv.fr.
+hashtags: ["#maison", "#immobilier", "#impots", "#construction", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • BOFiP-Impôts, BOI-IF-TU-10-30-10 (26/08/2026) : « Pour 2026, la valeur par mètre carré de la surface taxable de la construction est fixée à 892 € pour les communes situées hors de la région Île-de-France » (1 011 € en Île-de-France) : https://bofip.impots.gouv.fr/bofip/14042-PGP.html/identifiant=BOI-IF-TU-10-30-10-20260826
+  • economie.gouv.fr, « Taxe d'aménagement » : abattement de 50 % sur les 100 premiers m² d'une habitation principale ; part communale de 1 % à 5 % ; part départementale 2,5 % au maximum : https://www.economie.gouv.fr/particuliers/taxe-amenagement
+  • Repris par Selectra (09/09/2026) : https://selectra.info/finance/actualites/marche/taxe-amenagement-abri-jardin-piscine-90-jours
+  • Repris par Pretto (26/10/2026) : https://www.pretto.fr/proprietaire/taxes-proprietaire/taxe-amenagement/
+  Calcul (résidence principale de 100 m² de surface taxable, hors Île-de-France, 2026) : 100 × 892 € = 89 200 € ; abattement de 50 % → base 44 600 €.
+  Part communale : 44 600 × 1 % = 446 € à 44 600 × 5 % = 2 230 €. Part départementale (taux maximum 2,5 %) : 1 115 €.
+  Total : 1 561 € (commune à 1 %) à 3 345 € (commune à 5 %). Hors redevance d'archéologie préventive, hors garage, piscine et places de stationnement extérieures, hors secteurs où le taux communal est relevé. Le taux exact est voté par ta commune et ton département.
+
+summary_title: "Ta maison de 100 m²"
+total_label: "taxe d'aménagement :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [100, 2026]
+
+sources:
+  bofip:
+    publisher: "BOFiP-Impôts (Direction générale des finances publiques)"
+    title: "IF - Taxe d'aménagement - Base d'imposition (BOI-IF-TU-10-30-10)"
+    url: "https://bofip.impots.gouv.fr/bofip/14042-PGP.html/identifiant=BOI-IF-TU-10-30-10-20260826"
+    accessed: "2026-12-10"
+    excerpts: ["Pour 2026", "892"]
+  economie:
+    publisher: "Ministère de l'Économie (economie.gouv.fr)"
+    title: "Taxe d'aménagement"
+    url: "https://www.economie.gouv.fr/particuliers/taxe-amenagement"
+    accessed: "2026-12-10"
+    excerpts: ["abattement de 50", "peut varier de 1", "2,5"]
+  selectra:
+    publisher: "Selectra (reprend les valeurs officielles 2026)"
+    title: "Taxe d'aménagement : abri de jardin, piscine, les 90 jours"
+    url: "https://selectra.info/finance/actualites/marche/taxe-amenagement-abri-jardin-piscine-90-jours"
+    accessed: "2026-12-10"
+    excerpts: ["892", "abattement de 50", "100 premiers mètres carrés", "La part communale va de 1", "2,5"]
+  pretto:
+    publisher: "Pretto (reprend service-public.gouv.fr)"
+    title: "Taxe d'aménagement 2026 : montants et exonérations"
+    url: "https://www.pretto.fr/proprietaire/taxes-proprietaire/taxe-amenagement/"
+    accessed: "2026-12-10"
+    excerpts: ["892", "abattement de 50", "maximum 2,5"]
+
+facts:
+  - {id: vf, value: 892, unit: "€", sources: [bofip, selectra, pretto], claim: "Valeur forfaitaire 2026 par m² de surface taxable, hors Île-de-France"}
+  - {id: abatt, value: 50, unit: "%", sources: [economie, selectra, pretto], claim: "Abattement sur les 100 premiers m² d'une résidence principale"}
+  - {id: tc_min, value: 1, unit: "%", sources: [economie, selectra], claim: "Taux minimum de la part communale"}
+  - {id: tc_max, value: 5, unit: "%", sources: [economie, selectra], claim: "Taux maximum de la part communale (hors secteurs relevés)"}
+  - {id: td, value: 2.5, unit: "%", sources: [economie, selectra, pretto], claim: "Taux maximum de la part départementale"}
+  - {id: valeur, value: 89200, unit: "€", derived: "100 * vf", claim: "100 m² × valeur forfaitaire"}
+  - {id: base, value: 44600, unit: "€", derived: "valeur * (100 - abatt) / 100", claim: "Base taxable après abattement"}
+  - {id: commune, value: 2230, unit: "€", derived: "base * tc_max / 100", claim: "Part communale au taux de 5 %"}
+  - {id: commune_min, value: 446, unit: "€", derived: "base * tc_min / 100", claim: "Part communale au taux de 1 %"}
+  - {id: dep, value: 1115, unit: "€", derived: "base * td / 100", claim: "Part départementale au taux de 2,5 %"}
+  - {id: total, value: 3345, unit: "€", derived: "commune + dep", claim: "Taxe d'aménagement, commune à 5 %"}
+  - {id: total_min, value: 1561, unit: "€", derived: "commune_min + dep", claim: "Taxe d'aménagement, commune à 1 %"}
+
+checks:
+  - {name: "commune + département = total", parts: [commune, dep], total: total, tolerance: 0.01}
+  - {name: "commune (1 %) + département = total bas", parts: [commune_min, dep], total: total_min, tolerance: 0.01}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.6
+    narration: "Ta maison neuve de cent mètres carrés ? Avant d'emménager, jusqu'à trois mille trois cent quarante-cinq euros de taxe."
+    lines:
+      - {t: 0.0, text: "Ta maison neuve de 100 m²", size: 70}
+      - {t: 0.0, text: "3 345 €", size: 180, color: red}
+      - {t: 1.6, text: "de taxe, avant d'emménager", size: 62}
+  - type: intro
+    duration: 4.0
+    narration: "Son nom : la taxe d'aménagement. Et elle se calcule au mètre carré."
+    title: "Son nom ?"
+    subtitle: "La taxe d'aménagement\nrésidence principale, hors IDF"
+    source: "Source : impots.gouv.fr"
+  - type: stack
+    duration: 6.2
+    reveal: 0
+    narration: "En deux mille vingt-six, l'État fixe la valeur : huit cent quatre-vingt-douze euros le mètre carré. Moitié moins sur les cent premiers. Ta commune prend jusqu'à cinq pour cent : deux mille deux cent trente euros."
+    note: "892 €/m², moitié moins\nsur les 100 premiers"
+  - type: stack
+    duration: 5.4
+    reveal: 1
+    narration: "Et là, attention : le département ajoute jusqu'à deux virgule cinq pour cent. Mille cent quinze euros de plus."
+    note: "département :\njusqu'à 2,5 %"
+  - type: summary
+    duration: 5.6
+    narration: "Tout dépend de ta commune : à un pour cent, mille cinq cent soixante et un euros. À cinq pour cent, trois mille trois cent quarante-cinq."
+    rows:
+      - {label: "Commune à 1 %", value: "1 561 €", color: green}
+      - {label: "Commune à 5 %", value: "3 345 €", color: red}
+  - type: outro
+    duration: 6.4
+    narration: "Et toi, tu savais que cette taxe existait ? Dis-le en commentaire. Et abonne-toi : chaque jour, je décortique un nouveau prix."
+    question: "Tu connaissais\ncette taxe ?"
+    next: "Abonne-toi : chaque jour\nun nouveau prix"
+
+segments:   # parts de la jauge, de bas en haut (total = taxe d'aménagement, commune à 5 %)
+  - {label: "Part de la commune (5 %)", fact: commune, color: amber}
+  - {label: "Part du département (2,5 %)", fact: dep, color: violet}
