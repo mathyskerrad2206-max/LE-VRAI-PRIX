@@ -114,13 +114,6 @@
   sources_a_trouver:
   - service-public.fr nouveaux tarifs colis 2027
   - laposte.fr tarifs Colissimo
-- slug: chauffage-fioul-plein-cuve
-  category: energie
-  hook_type: chiffre-choc
-  angle: "Plein de cuve de fioul de 1 000 L cet hiver : produit, accise, TVA 20 % — combien pour l'État"
-  sources_a_trouver:
-  - note hebdomadaire DGEC (prix du fioul domestique)
-  - Guide 2026 fiscalité des énergies (ecologie.gouv.fr)
 - slug: forfait-mobile-5g
   category: tech
   hook_type: comparaison
@@ -128,10 +121,17 @@
   sources_a_trouver:
   - Arcep observatoire des marchés (revenu moyen par client)
   - Arcep / economie.gouv redevances d'utilisation des fréquences
-- slug: frais-de-notaire-ancien
+- slug: taxe-fonciere-appartement
   category: logement
   hook_type: chiffre-choc
-  angle: "Achat d'un appartement ancien à 200 000 € : droits de mutation (part département, commune, État), émoluments du notaire, débours — ce qui va vraiment au notaire"
+  angle: "Taxe foncière d'un appartement : valeur locative cadastrale, revalorisation forfaitaire annuelle, taux communal et départemental — combien de mois de loyer théorique part en impôt"
   sources_a_trouver:
-  - service-public.fr frais de notaire / droits de mutation à titre onéreux
-  - notaires.fr barème des émoluments
+  - impots.gouv.fr calcul de la taxe foncière et revalorisation des valeurs locatives
+  - DGFiP / collectivites-locales.gouv.fr taux moyens votés
+- slug: amende-stationnement-fps
+  category: auto
+  hook_type: question
+  angle: "Forfait post-stationnement : de quelques euros de ticket à 35 € ou plus de FPS selon la ville, et où va l'argent (commune, ANTAI)"
+  sources_a_trouver:
+  - service-public.fr forfait post-stationnement
+  - ANTAI rapport d'activité

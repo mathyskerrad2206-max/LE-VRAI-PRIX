@@ -1,0 +1,133 @@
+# Le Vrai Prix — épisode 16 (appartement ancien à 200 000 € : 15 231 € de « frais de notaire », dont 2 394 € pour le notaire)
+id: ep016
+slug: frais-de-notaire-ancien
+series: Le Vrai Prix
+episode_number: 16
+category: logement
+hook_type: question        # sert au test A/B des accroches
+title: "Frais de notaire 2026 : appart à 200 000 €, 15 231 € de frais, le notaire garde 2 394,30 €"
+description: |
+  Achat d'un appartement ancien à 200 000 € en 2026, dans un département qui a relevé son taux à 5 % (la majorité) :
+  droits de mutation 6,3185 % = 12 637 € d'impôts (département, commune, État), émoluments du notaire 1 995,25 € HT soit 2 394,30 € TTC, contribution de sécurité immobilière 200 €.
+  Total : 15 231,30 € hors débours et frais de formalités. Primo-accédant : la hausse ne s'applique pas (11 613,30 € de droits). Sources : notaires.fr, service-public.fr, impots.gouv.fr.
+hashtags: ["#immobilier", "#fraisdenotaire", "#achatimmobilier", "#impots", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • notaires.fr (Conseil supérieur du notariat, « Frais d'acquisition », mis à jour le 11/02/2026) : droit départemental relevable à 5 % pour les actes du 1er avril 2025 au 31 mars 2028, taxe communale 1,20 %, frais d'assiette 2,37 % du droit départemental, total 6,3185 % (contre 5,80665 % avec 4,50 %), contribution de sécurité immobilière 0,10 % ; taux de 5 % non applicable aux primo-accédants : https://www.notaires.fr/fr/immobilier-fiscalite/financement/les-frais-dacquisition
+  • service-public.fr F17701 (vérifié le 05/08/2026) : barème des émoluments (3,870 % / 1,596 % / 1,064 % / 0,799 %), exemple à 200 000 € = 1995,25 € HT, TVA 20 % : https://www.service-public.gouv.fr/particuliers/vosdroits/F17701
+  • impots.gouv.fr « Achat dans l'ancien » : taxe communale 1,20 %, frais d'assiette 2,37 %, contribution de sécurité immobilière 0,10 % : https://www.impots.gouv.fr/particulier/achat-dans-lancien
+  • JeChange (21/09/2026) : 88 départements et collectivités à 5 % au 1er juin 2026, 10 restés à 4,50 % : https://www.jechange.fr/credit/news/frais-notaire-dmto-departements-hausse-achat-300000-euros
+  Calculs (appartement ancien à 200 000 €) : droits = 200 000 × (5 % + 1,20 % + 5 % × 2,37 %) = 200 000 × 6,3185 % = 12 637 €.
+  Émoluments = 6 500 × 3,870 % + 10 500 × 1,596 % + 43 000 × 1,064 % + 140 000 × 0,799 % = 1 995,25 € HT, soit 2 394,30 € TTC. Sécurité immobilière : 200 €.
+  Total : 15 231,30 €, hors débours et émoluments de formalités (non réglementés au pourcentage). Le notaire peut accorder une remise sur ses émoluments au-delà de certains montants.
+  Primo-accédant (résidence principale) ou département resté à 4,50 % : 200 000 × 5,80665 % = 11 613,30 € de droits. Ce n'est pas un conseil : le montant exact dépend de ton département et de ton dossier.
+
+summary_title: "Ton appart à 200 000 €"
+total_label: "frais de notaire :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [200000, 2026, 20]
+
+sources:
+  notaires:
+    publisher: "Conseil supérieur du notariat (notaires.fr)"
+    title: "Frais de notaire : frais d'achat immobilier (frais d'acquisition)"
+    url: "https://www.notaires.fr/fr/immobilier-fiscalite/financement/les-frais-dacquisition"
+    accessed: "2026-12-11"
+    excerpts: ["6,3185", "5,80665", "1,20", "2,37", "0,799", "1,064", "1,596", "3,870"]
+  servicepublic:
+    publisher: "service-public.gouv.fr (Direction de l'information légale et administrative)"
+    title: "Frais de notaire : de quoi s'agit-il ? (F17701)"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F17701"
+    accessed: "2026-12-11"
+    excerpts: ["3,870", "1,596", "1,064", "0,799", "1995,25", "20 %"]
+  impots:
+    publisher: "impots.gouv.fr (DGFiP)"
+    title: "Achat dans l'ancien"
+    url: "https://www.impots.gouv.fr/particulier/achat-dans-lancien"
+    accessed: "2026-12-11"
+    excerpts: ["1,20", "2,37", "4,50", "0,10"]
+  jechange:
+    publisher: "JeChange (reprend les délibérations des départements)"
+    title: "Frais de notaire : la hausse des droits de mutation département par département"
+    url: "https://www.jechange.fr/credit/news/frais-notaire-dmto-departements-hausse-achat-300000-euros"
+    accessed: "2026-12-11"
+    excerpts: ["4,50 à 5", "3,870", "0,799"]
+
+facts:
+  - {id: dep, value: 5, unit: "%", sources: [notaires, jechange], claim: "Droit départemental relevé à 5 % (actes du 1er avril 2025 au 31 mars 2028), la majorité des départements"}
+  - {id: dep_primo, value: 4.5, unit: "%", sources: [notaires, impots, jechange], claim: "Droit départemental à 4,50 % (primo-accédants, départements non relevés)"}
+  - {id: com, value: 1.2, unit: "%", sources: [notaires, impots], claim: "Taxe communale additionnelle"}
+  - {id: frais, value: 2.37, unit: "%", sources: [notaires, impots], claim: "Frais d'assiette et de recouvrement de l'État, en % du droit départemental"}
+  - {id: csi_taux, value: 0.1, unit: "%", sources: [notaires, impots], claim: "Contribution de sécurité immobilière"}
+  - {id: t1, value: 3.87, unit: "%", sources: [servicepublic, notaires, jechange], claim: "Émoluments de 0 à 6 500 €"}
+  - {id: t2, value: 1.596, unit: "%", sources: [servicepublic, notaires], claim: "Émoluments de 6 500 à 17 000 €"}
+  - {id: t3, value: 1.064, unit: "%", sources: [servicepublic, notaires], claim: "Émoluments de 17 000 à 60 000 €"}
+  - {id: t4, value: 0.799, unit: "%", sources: [servicepublic, notaires, jechange], claim: "Émoluments au-delà de 60 000 €"}
+  - {id: taux, value: 6.3185, unit: "taux", derived: "dep + com + dep * frais / 100", claim: "Taux global des droits de mutation"}
+  - {id: dmto, value: 12637, unit: "€", derived: "200000 * taux / 100", claim: "Droits de mutation sur 200 000 €"}
+  - {id: emol_ht, value: 1995.25, unit: "€", derived: "(6500 * t1 + 10500 * t2 + 43000 * t3 + 140000 * t4) / 100", claim: "Émoluments du notaire HT sur 200 000 €"}
+  - {id: emol, value: 2394.30, unit: "€", derived: "emol_ht * 1.2", claim: "Émoluments du notaire TTC (TVA 20 %)"}
+  - {id: csi, value: 200, unit: "€", derived: "200000 * csi_taux / 100", claim: "Contribution de sécurité immobilière"}
+  - {id: total, value: 15231.30, unit: "€", derived: "dmto + emol + csi", claim: "Frais d'acquisition hors débours et formalités"}
+  - {id: total_arr, value: 15231, unit: "€", derived: "total", claim: "Total arrondi à l'euro"}
+  - {id: taux_primo, value: 5.80665, unit: "taux", derived: "dep_primo + com + dep_primo * frais / 100", claim: "Taux global à 4,50 %"}
+  - {id: dmto_primo, value: 11613.30, unit: "€", derived: "200000 * taux_primo / 100", claim: "Droits de mutation pour un primo-accédant"}
+  - {id: dmto_primo_arr, value: 11613, unit: "€", derived: "dmto_primo", claim: "Droits primo-accédant arrondis à l'euro"}
+
+checks:
+  - {name: "impôts + notaire + sécurité immobilière = total", parts: [dmto, emol, csi], total: total, tolerance: 0.01}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.8
+    narration: "Ton appart à deux cent mille euros ? Quinze mille deux cent trente et un euros de frais de notaire. Devine combien pour le notaire."
+    lines:
+      - {t: 0.0, text: "Ton appart à 200 000 €", size: 70}
+      - {t: 0.0, text: "15 231 €", size: 170, color: red}
+      - {t: 1.8, text: "de frais de notaire", size: 62}
+  - type: intro
+    duration: 3.8
+    narration: "Indice : presque rien. Le gros morceau, ce sont des impôts."
+    title: "Pour le notaire ?"
+    subtitle: "Presque rien.\nLogement ancien, 2026"
+    source: "Sources : notaires.fr, service-public.fr"
+  - type: stack
+    duration: 6.4
+    reveal: 0
+    narration: "Le département prend cinq pour cent, la commune un virgule deux, l'État ses frais. Total : douze mille six cent trente-sept euros d'impôts."
+    note: "département 5 %\n+ commune 1,2 %"
+  - type: stack
+    duration: 5.6
+    reveal: 1
+    narration: "Et là, attention : le notaire, lui, touche deux mille trois cent quatre-vingt-quatorze euros, TVA comprise. Un barème fixé par l'État."
+    note: "barème fixé\npar l'État"
+  - type: stack
+    duration: 3.6
+    reveal: 2
+    narration: "Plus deux cents euros pour le fichier immobilier."
+    note: "+ sécurité\nimmobilière"
+  - type: summary
+    duration: 6.0
+    narration: "Premier achat pour y habiter ? La hausse du département ne s'applique pas : onze mille six cent treize euros d'impôts."
+    rows:
+      - {label: "Impôts", value: "12 637 €", color: red}
+      - {label: "Notaire (TTC)", value: "2 394,30 €", color: amber}
+      - {label: "Si premier achat", value: "11 613 €", color: green}
+  - type: outro
+    duration: 6.4
+    narration: "Et toi, tu pensais que tout allait au notaire ? Dis-le en commentaire. Et abonne-toi : chaque jour, je décortique un nouveau prix."
+    question: "Tout pour\nle notaire ?"
+    next: "Abonne-toi : chaque jour\nun nouveau prix"
+
+segments:   # parts de la jauge, de bas en haut (total = frais d'acquisition hors débours)
+  - {label: "Impôts (dép., commune, État)", fact: dmto, color: red}
+  - {label: "Notaire (TTC)", fact: emol, color: amber}
+  - {label: "Sécurité immobilière", fact: csi, color: violet}

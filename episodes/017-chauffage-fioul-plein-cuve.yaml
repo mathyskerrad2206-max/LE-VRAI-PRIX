@@ -1,0 +1,124 @@
+# Le Vrai Prix — épisode 17 (cuve de fioul de 2 000 L : 3 124,40 €, dont 854 € de taxes, et 3 904 € fin octobre)
+id: ep017
+slug: chauffage-fioul-plein-cuve
+series: Le Vrai Prix
+episode_number: 17
+category: energie
+hook_type: comparaison        # sert au test A/B des accroches
+title: "Prix du fioul 2026 : ta cuve de 2 000 L coûte 3 124,40 €, dont 854 € de taxes"
+description: |
+  Fioul domestique au relevé officiel du 27 novembre 2026 : 1,5622 € TTC le litre (livraisons de 2 000 à 4 999 L). Une cuve de 2 000 litres : 3 124,40 €.
+  Accise 16,66 € par 100 L = 333,20 €, TVA 20 % = 520,73 € (dont 66,64 € calculés sur l'accise) : 853,93 € de taxes.
+  Au pic du 23 octobre (1 952 € les 1 000 L), la même cuve coûtait 3 904 €. Sources : ministère de la Transition écologique (DGEC) via Selectra, JeChange, Connaissance des Énergies.
+hashtags: ["#fioul", "#chauffage", "#energie", "#prix", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Selectra (04/12/2026), « Commande de 2 000 litres de fioul : 854 € de taxes » : prix moyen 1,5622 € TTC le litre au relevé du 27 novembre 2026 (série officielle du ministère de la Transition écologique, livraisons de 2 000 à 4 999 L), accise 16,66 € par 100 litres depuis le 1er août 2026 (guide 2026 de la fiscalité des énergies), TVA 20 % : https://selectra.info/energie/actualites/marche/fioul-2000-litres-taxes-854-euros-tva-accise
+  • Selectra (07/12/2026), même relevé du 27 novembre : https://selectra.info/energie/actualites/marche/fioul-releve-4-decembre-prix-litre-gel-lundi
+  • JeChange (02/12/2026), d'après la DGEC : 1 562 € les 1 000 litres le 27 novembre, pic à 1 952 € le 23 octobre 2026 : https://www.jechange.fr/energie/gaz/news/fioul-1562-euros-1000-litres-fin-novembre-record-octobre-livraisons-500-litres
+  • Connaissance des Énergies (01/12/2026), d'après la DGEC : https://www.connaissancedesenergies.org/fioul-domestique-ou-en-est-on-a-lapproche-de-lhiver
+  Calculs (2 000 L, métropole continentale) : 2 000 × 1,5622 = 3 124,40 € TTC. TVA 20 % = 3 124,40 / 6 = 520,73 €. Accise = 20 × 16,66 = 333,20 €.
+  Taxes = 333,20 + 520,73 = 853,93 €. Fioul, transport, livraison et marges : 3 124,40 − 853,93 = 2 270,47 €. TVA payée sur l'accise : 20 % × 333,20 = 66,64 €.
+  Pic du 23 octobre : 2 × 1 952 = 3 904 €. Prix moyen national : ton devis varie selon ta région, la quantité et le livreur (les petites livraisons coûtent plus cher au litre).
+
+summary_title: "Ta cuve de 2 000 L"
+total_label: "cuve de 2 000 L :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [2000, 2026, 20, 27, 100]
+
+sources:
+  selectra_taxes:
+    publisher: "Selectra (série officielle du ministère de la Transition écologique ; guide 2026 de la fiscalité des énergies)"
+    title: "Commande de 2 000 litres de fioul : 854 € de taxes, dont 67 € de TVA calculée sur une autre taxe"
+    url: "https://selectra.info/energie/actualites/marche/fioul-2000-litres-taxes-854-euros-tva-accise"
+    accessed: "2026-12-11"
+    excerpts: ["1,5622", "16,66", "854"]
+  selectra_releve:
+    publisher: "Selectra (série officielle du ministère de la Transition écologique)"
+    title: "2 000 litres ou 500 litres de fioul : le prix officiel du litre publié lundi ne vaut pas pour les deux"
+    url: "https://selectra.info/energie/actualites/marche/fioul-releve-4-decembre-prix-litre-gel-lundi"
+    accessed: "2026-12-11"
+    excerpts: ["1,5622"]
+  jechange:
+    publisher: "JeChange (d'après la DGEC)"
+    title: "Fioul : 1 562 € les 1 000 litres fin novembre après le record d'octobre"
+    url: "https://www.jechange.fr/energie/gaz/news/fioul-1562-euros-1000-litres-fin-novembre-record-octobre-livraisons-500-litres"
+    accessed: "2026-12-11"
+    excerpts: ["952", "27 novembre 2026"]
+  cde:
+    publisher: "Connaissance des Énergies (d'après la DGEC)"
+    title: "Fioul domestique : où en est-on à l'approche de l'hiver ?"
+    url: "https://www.connaissancedesenergies.org/fioul-domestique-ou-en-est-on-a-lapproche-de-lhiver"
+    accessed: "2026-12-11"
+    excerpts: ["952"]
+
+facts:
+  - {id: prix_l, value: 1.5622, unit: "€/L", sources: [selectra_taxes, selectra_releve], claim: "Prix moyen TTC du fioul domestique au relevé du 27 novembre 2026 (livraisons de 2 000 à 4 999 L)"}
+  - {id: accise_hl, value: 16.66, unit: "€/100 L", sources: [selectra_taxes], claim: "Accise sur le fioul domestique depuis le 1er août 2026"}
+  - {id: pic_1000, value: 1952, unit: "€", sources: [jechange, cde], claim: "Prix des 1 000 litres au pic du 23 octobre 2026"}
+  - {id: total, value: 3124.40, unit: "€", derived: "2000 * prix_l", claim: "Cuve de 2 000 L TTC"}
+  - {id: tva, value: 520.73, unit: "€", derived: "total / 6", claim: "TVA 20 % incluse"}
+  - {id: accise, value: 333.20, unit: "€", derived: "20 * accise_hl", claim: "Accise sur 2 000 L"}
+  - {id: produit, value: 2270.47, unit: "€", derived: "total - accise - tva", claim: "Fioul, transport, livraison et marges (hors taxes)"}
+  - {id: etat, value: 853.93, unit: "€", derived: "accise + tva", claim: "Taxes sur la cuve"}
+  - {id: etat_arr, value: 854, unit: "€", derived: "etat", claim: "Taxes arrondies à l'euro"}
+  - {id: tva_sur_accise, value: 66.64, unit: "€", derived: "accise * 0.2", claim: "TVA payée sur l'accise"}
+  - {id: pic, value: 3904, unit: "€", derived: "2 * pic_1000", claim: "Même cuve au pic du 23 octobre"}
+
+checks:
+  - {name: "produit + accise + TVA = total", parts: [produit, accise, tva], total: total, tolerance: 0.01}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.8
+    narration: "Remplir ta cuve de fioul ? Trois mille cent vingt-quatre euros. Et l'État en garde huit cent cinquante-quatre."
+    lines:
+      - {t: 0.0, text: "Ta cuve de fioul, 2 000 L", size: 66}
+      - {t: 0.0, text: "3 124,40 €", size: 160, color: red}
+      - {t: 1.8, text: "dont 854 € pour l'État", size: 62}
+  - type: intro
+    duration: 3.8
+    narration: "C'est le prix officiel du vingt-sept novembre. Décortiquons."
+    title: "Prix du 27 novembre"
+    subtitle: "Fioul domestique\nmoyenne France, 2026"
+    source: "Source : ministère de la Transition écologique"
+  - type: stack
+    duration: 5.0
+    reveal: 0
+    narration: "Le fioul lui-même, le transport et le livreur : deux mille deux cent soixante-dix euros."
+    note: "fioul, transport\net livraison"
+  - type: stack
+    duration: 5.0
+    reveal: 1
+    narration: "Puis l'accise : seize euros soixante-six par cent litres. Trois cent trente-trois euros."
+    note: "16,66 € par\n100 litres"
+  - type: stack
+    duration: 5.8
+    reveal: 2
+    narration: "Et là, attention : la TVA, cinq cent vingt euros. Elle se calcule aussi sur l'accise : soixante-six euros de taxe sur la taxe."
+    note: "dont 66,64 €\nde taxe sur la taxe"
+  - type: summary
+    duration: 5.6
+    narration: "Bonne nouvelle quand même : fin octobre, la même cuve coûtait trois mille neuf cent quatre euros."
+    rows:
+      - {label: "Fin octobre", value: "3 904 €", color: red}
+      - {label: "27 novembre", value: "3 124,40 €", color: amber}
+      - {label: "dont taxes", value: "854 €", color: violet}
+  - type: outro
+    duration: 6.4
+    narration: "Et toi, tu te chauffes au fioul ? Dis-le en commentaire. Et abonne-toi : chaque jour, je décortique un nouveau prix."
+    question: "Tu te chauffes\nau fioul ?"
+    next: "Abonne-toi : chaque jour\nun nouveau prix"
+
+segments:   # parts de la jauge, de bas en haut (total = cuve de 2 000 L TTC)
+  - {label: "Fioul, transport, livraison", fact: produit, color: amber}
+  - {label: "Accise", fact: accise, color: red}
+  - {label: "TVA 20 %", fact: tva, color: violet}
