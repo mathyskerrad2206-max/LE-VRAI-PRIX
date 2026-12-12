@@ -1,0 +1,123 @@
+# Le Vrai Prix — épisode 18 (stationnement non payé à Paris : FPS de 75 €, 52,50 € sous 9 jours, 125 € avec la majoration)
+id: ep018
+slug: forfait-post-stationnement-paris
+series: Le Vrai Prix
+episode_number: 18
+category: auto
+hook_type: question        # sert au test A/B des accroches
+title: "Stationnement à Paris 2026 : ticket oublié, ton FPS peut monter à 125 €"
+description: |
+  Stationnement non payé à Paris : ce n'est plus une amende de 17 €, c'est un forfait post-stationnement (FPS) fixé par la commune.
+  Voiture en zone 1 : 75 € (le prix de 6 heures de stationnement), 52,50 € si tu paies sous 9 jours (- 30 %), 125 € si tu ne paies pas en 3 mois (majoration de 50 €).
+  Voiture thermique de plus de 1,6 tonne : 225 €. Sources : Ville de Paris, service-public.fr.
+hashtags: ["#stationnement", "#paris", "#voiture", "#prix", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Ville de Paris, « Le forfait post-stationnement (FPS) et le RAPO à Paris » (mis à jour le 12/10/2026) : FPS = tarif de 6 heures de stationnement, véhicule léger 75 € en zone 1 et 50 € en zone 2, 2-roues 37,50 € / 25 €, véhicule lourd (+ de 1,6 tonne en thermique, 2 tonnes en basse émission) 225 € / 150 €, tarif minoré (- 30 %) dans les 9 jours suivant l'envoi de l'avis, 3 mois pour payer, puis majoration de 50 € : https://www.paris.fr/pages/forfait-post-stationnement-et-recours-administratif-prealable-obligatoire-5260
+  • service-public.fr F34440 (vérifié le 29/10/2026) : le FPS remplace l'amende de 17 €, montant fixé par la commune, plafonné au prix de la durée maximale autorisée, 3 mois pour payer, majoration de 20 % du FPS impayé sans pouvoir être inférieure à 50 € : https://www.service-public.gouv.fr/particuliers/vosdroits/F34440
+  • Roole (24/05/2026) : montants et tarifs minorés à Paris (52,50 € en zone 1, 157,50 € pour un véhicule lourd) : https://media.roole.fr/quotidien/au-volant/stationnement-a-paris-combien-coute-un-fps-et-comment-payer-moins-cher-lavis-de-paiement
+  • Onepark : 75 € en zone 1, 52,50 € sous 9 jours, majoration de 50 € : https://www.onepark.co/be-fr/wiki/120-tout-sur-les-parkings/1324-fps-a-paris-forfait-post-stationnement-montants-delais-et-contestation
+  Calculs (voiture légère, zone 1 = arrondissements 1 à 11) : minoré 75 × (1 − 30 %) = 52,50 €. Non payé en 3 mois : 75 + 50 = 125 €. Véhicule lourd : 225 € = 3 × 75 €.
+  Zone 2 (12e au 20e) : 50 €, 35 € minoré. Le tarif minoré se paie en ligne ; la majoration est réduite de 20 % si tu paies dans le mois qui suit l'avertissement. Ailleurs en France, chaque commune fixe son propre montant.
+
+summary_title: "Ton FPS en zone 1"
+total_label: "si tu oublies :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [2026, 1.6, 1]
+
+sources:
+  paris:
+    publisher: "Ville de Paris (paris.fr)"
+    title: "Le forfait post-stationnement (FPS) et le recours administratif préalable obligatoire (RAPO) à Paris"
+    url: "https://www.paris.fr/pages/forfait-post-stationnement-et-recours-administratif-prealable-obligatoire-5260"
+    accessed: "2026-12-12"
+    excerpts: ["37,50", "225", "tarif minoré", "majoration de 50"]
+  servicepublic:
+    publisher: "service-public.gouv.fr (Direction de l'information légale et administrative)"
+    title: "Forfait post-stationnement en cas de stationnement non payé (F34440)"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34440"
+    accessed: "2026-12-12"
+    excerpts: ["sans pouvoir être inférieur à 50", "fixé par la commune", "amende de 17"]
+  roole:
+    publisher: "Roole (d'après la Ville de Paris)"
+    title: "Stationnement à Paris : combien coûte un FPS et comment payer moins cher l'avis de paiement"
+    url: "https://media.roole.fr/quotidien/au-volant/stationnement-a-paris-combien-coute-un-fps-et-comment-payer-moins-cher-lavis-de-paiement"
+    accessed: "2026-12-12"
+    excerpts: ["52,50", "157,50", "37,50"]
+  onepark:
+    publisher: "Onepark"
+    title: "FPS à Paris (Forfait Post-Stationnement) : montants, délais et contestation"
+    url: "https://www.onepark.co/be-fr/wiki/120-tout-sur-les-parkings/1324-fps-a-paris-forfait-post-stationnement-montants-delais-et-contestation"
+    accessed: "2026-12-12"
+    excerpts: ["52,50", "Zone 1"]
+
+facts:
+  - {id: fps_z1, value: 75, unit: "€", sources: [paris, roole, onepark], claim: "FPS d'un véhicule léger en zone 1 à Paris"}
+  - {id: fps_lourd, value: 225, unit: "€", sources: [paris, roole], claim: "FPS d'un véhicule lourd (thermique de plus de 1,6 tonne) en zone 1"}
+  - {id: heures, value: 6, unit: "h", sources: [paris, roole], claim: "Le FPS correspond au tarif de 6 heures de stationnement"}
+  - {id: reduc, value: 30, unit: "%", sources: [paris, roole], claim: "Réduction du FPS minoré"}
+  - {id: jours, value: 9, unit: "jours", sources: [paris, roole, onepark], claim: "Délai pour payer le FPS minoré"}
+  - {id: mois, value: 3, unit: "mois", sources: [paris, servicepublic, roole], claim: "Délai pour payer le FPS avant majoration"}
+  - {id: majoration, value: 50, unit: "€", sources: [paris, servicepublic, roole, onepark], claim: "Majoration du FPS impayé"}
+  - {id: ancienne, value: 17, unit: "€", sources: [servicepublic], claim: "Ancienne amende remplacée par le FPS"}
+  - {id: minore, value: 52.50, unit: "€", derived: "fps_z1 * 0.7", claim: "FPS minoré en zone 1"}
+  - {id: total, value: 125, unit: "€", derived: "fps_z1 + majoration", claim: "FPS de zone 1 non payé en 3 mois"}
+
+checks:
+  - {name: "FPS + majoration = total", parts: [fps_z1, majoration], total: total, tolerance: 0.01}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.6
+    narration: "Un ticket de stationnement oublié à Paris ? Ça peut te coûter cent vingt-cinq euros."
+    lines:
+      - {t: 0.0, text: "Ticket oublié à Paris ?", size: 70}
+      - {t: 0.0, text: "125 €", size: 170, color: red}
+      - {t: 1.8, text: "si tu laisses traîner", size: 62}
+  - type: intro
+    duration: 4.4
+    narration: "Ce n'est plus une amende de dix-sept euros : c'est un forfait, fixé par la ville. Décortiquons."
+    title: "Le forfait FPS"
+    subtitle: "fixé par la commune\nfini l'amende à 17 €"
+    source: "Sources : Ville de Paris, service-public.fr"
+  - type: stack
+    duration: 5.8
+    reveal: 0
+    narration: "D'abord le forfait : soixante-quinze euros dans les onze premiers arrondissements. C'est le prix de six heures de stationnement."
+    note: "le prix de 6 heures\nde stationnement"
+  - type: stack
+    duration: 5.6
+    reveal: 1
+    narration: "Et là, attention : pas payé en trois mois ? Le fisc ajoute cinquante euros de majoration."
+    note: "+ 50 € après\n3 mois"
+  - type: summary
+    duration: 6.0
+    narration: "À l'inverse, paie sous neuf jours : moins trente pour cent. Cinquante-deux euros cinquante."
+    rows:
+      - {label: "Sous 9 jours", value: "52,50 €", color: green}
+      - {label: "Sous 3 mois", value: "75 €", color: amber}
+      - {label: "Après 3 mois", value: "125 €", color: red}
+  - type: hook
+    duration: 5.2
+    narration: "Et si ta voiture thermique pèse plus d'une tonne six ? Ton forfait triple : deux cent vingt-cinq euros."
+    lines:
+      - {t: 0.0, text: "Thermique + de 1,6 tonne", size: 66}
+      - {t: 0.8, text: "225 €", size: 160, color: red}
+      - {t: 1.8, text: "le forfait triple", size: 62}
+  - type: outro
+    duration: 6.4
+    narration: "Et toi, tu t'es déjà pris un FPS ? Dis-le en commentaire. Et abonne-toi : chaque jour, je décortique un nouveau prix."
+    question: "Déjà pris\nun FPS ?"
+    next: "Abonne-toi : chaque jour\nun nouveau prix"
+
+segments:   # parts de la jauge, de bas en haut (total = FPS non payé en 3 mois, zone 1)
+  - {label: "Forfait zone 1", fact: fps_z1, color: amber}
+  - {label: "Majoration", fact: majoration, color: red}

@@ -1,0 +1,116 @@
+# Le Vrai Prix — épisode 19 (forfait mobile moyen : 15 € HT = 18 € TTC par mois, 216 € par an, environ 1 € le Go)
+id: ep019
+slug: forfait-mobile
+series: Le Vrai Prix
+episode_number: 19
+category: tech
+hook_type: comparaison        # sert au test A/B des accroches
+title: "Prix du forfait mobile : 18 € par mois en moyenne, soit 216 € par an et 1 € le Go"
+description: |
+  En 2025, un client a dépensé en moyenne 15 € HT par mois pour son forfait mobile (Arcep). Avec la TVA à 20 % : 18 € TTC par mois, 216 € par an, dont 36 € de TVA.
+  Pour 18 Go de données consommées par mois en moyenne, ça fait environ 1 € le Go. Au 2e trimestre 2026 : 19,3 Go par mois, et 44 % des cartes SIM actives en 5G.
+  Sources : Arcep (observatoire des marchés), economie.gouv.fr.
+hashtags: ["#forfaitmobile", "#telephone", "#5G", "#prix", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • Arcep, « Marché des communications électroniques en France, année 2025 (résultats provisoires) », mis à jour le 28/05/2026 : un client a dépensé en moyenne 15 euros HT par mois pour un forfait mobile en 2025 ; les clients actifs consomment 18 Go par mois en moyenne : https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/observatoire-des-marches-des-communications-electroniques-en-france/marche-communications-electroniques-france-2025-resultats-provisoires.html
+  • Arcep, « Les chiffres au 2e trimestre 2026 » (08/10/2026) : 19,3 Go par mois et par client, 44 % des cartes SIM actives en 5G : https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/observatoire-des-marches-des-communications-electroniques-en-france/marche-des-communications-electroniques-en-france-les-chiffres-au-2eme-trimestre-2026.html
+  • economie.gouv.fr, « TVA : quels sont les taux de votre quotidien ? » : taux normal de 20 % sur la plupart des biens et services : https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien
+  Calculs : 15 € HT × 1,20 = 18 € TTC par mois. Par an : 18 × 12 = 216 €, dont 180 € HT pour l'opérateur et 36 € de TVA. Prix du Go : 18 € / 18 Go = 1 € (moyenne 2025).
+  C'est une moyenne nationale : ton forfait peut coûter bien moins (offres d'entrée de gamme) ou bien plus (téléphone inclus, gros forfaits).
+
+summary_title: "Ton forfait moyen"
+total_label: "par an :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [2025, 2026, 5]
+
+sources:
+  arcep2025:
+    publisher: "Arcep (Autorité de régulation des communications électroniques)"
+    title: "Marché des communications électroniques en France — année 2025, résultats provisoires"
+    url: "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/observatoire-des-marches-des-communications-electroniques-en-france/marche-communications-electroniques-france-2025-resultats-provisoires.html"
+    accessed: "2026-12-12"
+    excerpts: ["dépensé en moyenne 15", "pour un forfait mobile", "consomment ainsi 18"]
+  arcep_t2:
+    publisher: "Arcep (Autorité de régulation des communications électroniques)"
+    title: "Marché des communications électroniques en France — les chiffres au 2e trimestre 2026"
+    url: "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/observatoire-des-marches-des-communications-electroniques-en-france/marche-des-communications-electroniques-en-france-les-chiffres-au-2eme-trimestre-2026.html"
+    accessed: "2026-12-12"
+    excerpts: ["en moyenne 19,3", "ce qui représente 44"]
+  economie:
+    publisher: "economie.gouv.fr (ministère de l'Économie)"
+    title: "TVA : quels sont les taux de votre quotidien ?"
+    url: "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien"
+    accessed: "2026-12-12"
+    excerpts: ["Le taux normal est fixé à", "la plupart des ventes de biens et des prestations de services"]
+
+facts:
+  - {id: ht_mois, value: 15, unit: "€", sources: [arcep2025], claim: "Dépense moyenne HT par mois et par client pour un forfait mobile en 2025"}
+  - {id: tva_taux, value: 20, unit: "%", sources: [economie], claim: "Taux normal de TVA"}
+  - {id: go_mois, value: 18, unit: "Go", sources: [arcep2025], claim: "Données consommées par mois par client actif en 2025"}
+  - {id: go_2026, value: 19.3, unit: "Go", sources: [arcep_t2], claim: "Données consommées par mois et par client au 2e trimestre 2026"}
+  - {id: cinq_g, value: 44, unit: "%", sources: [arcep_t2], claim: "Part des cartes SIM actives en 5G au 2e trimestre 2026"}
+  - {id: ttc_mois, value: 18, unit: "€", derived: "ht_mois * 1.2", claim: "Forfait moyen TTC par mois"}
+  - {id: total, value: 216, unit: "€", derived: "ttc_mois * 12", claim: "Forfait moyen TTC par an"}
+  - {id: ht_an, value: 180, unit: "€", derived: "ht_mois * 12", claim: "Part HT de l'opérateur sur un an"}
+  - {id: tva_an, value: 36, unit: "€", derived: "total - ht_an", claim: "TVA sur un an"}
+  - {id: prix_go, value: 1, unit: "€", derived: "ttc_mois / go_mois", claim: "Prix moyen du Go TTC (2025)"}
+
+checks:
+  - {name: "HT + TVA = total annuel", parts: [ht_an, tva_an], total: total, tolerance: 0.01}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.8
+    narration: "Ton forfait mobile ? Dix-huit euros par mois en moyenne. Et chaque giga te coûte… un euro."
+    lines:
+      - {t: 0.0, text: "Ton forfait mobile", size: 70}
+      - {t: 0.0, text: "18 € / mois", size: 150, color: red}
+      - {t: 1.8, text: "= 1 € le Go", size: 90, color: amber}
+  - type: intro
+    duration: 4.4
+    narration: "C'est la dépense moyenne mesurée par l'Arcep, le gendarme des télécoms. Décortiquons."
+    title: "Le forfait moyen"
+    subtitle: "15 € HT par mois\npar client, en 2025"
+    source: "Source : Arcep, résultats 2025"
+  - type: stack
+    duration: 5.0
+    reveal: 0
+    narration: "Sur un an, ton opérateur encaisse cent quatre-vingts euros hors taxes."
+    note: "15 € HT\nchaque mois"
+  - type: stack
+    duration: 5.0
+    reveal: 1
+    narration: "Et là, attention : la TVA à vingt pour cent ajoute trente-six euros. Pour l'État."
+    note: "TVA 20 %"
+  - type: summary
+    duration: 6.2
+    narration: "Total : deux cent seize euros par an, pour dix-huit gigas par mois en moyenne. Soit un euro le giga."
+    rows:
+      - {label: "Par an", value: "216 €", color: red}
+      - {label: "Données", value: "18 Go / mois", color: teal}
+      - {label: "Le Go", value: "1 €", color: green}
+  - type: hook
+    duration: 5.6
+    narration: "Et ça grimpe : en deux mille vingt-six, dix-neuf virgule trois gigas par mois. Et quarante-quatre pour cent des cartes SIM sont déjà en cinq G."
+    lines:
+      - {t: 0.0, text: "2026 : 19,3 Go par mois", size: 66}
+      - {t: 1.2, text: "44 %", size: 160, color: teal}
+      - {t: 2.0, text: "des cartes SIM en 5G", size: 62}
+  - type: outro
+    duration: 6.4
+    narration: "Et toi, tu paies combien ton forfait ? Dis-le en commentaire. Et abonne-toi : chaque jour, je décortique un nouveau prix."
+    question: "Ton forfait,\ncombien ?"
+    next: "Abonne-toi : chaque jour\nun nouveau prix"
+
+segments:   # parts de la jauge, de bas en haut (total = forfait moyen TTC sur un an)
+  - {label: "Opérateur (HT)", fact: ht_an, color: amber}
+  - {label: "TVA 20 %", fact: tva_an, color: violet}
