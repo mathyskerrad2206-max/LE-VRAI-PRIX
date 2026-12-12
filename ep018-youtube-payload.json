@@ -1,0 +1,25 @@
+{
+  "would_publish": true,
+  "blockers": [],
+  "metadata": {
+    "snippet": {
+      "title": "Stationnement à Paris 2026 : ticket oublié, ton FPS peut monter à 125 €",
+      "description": "Stationnement non payé à Paris : ce n'est plus une amende de 17 €, c'est un forfait post-stationnement (FPS) fixé par la commune.\nVoiture en zone 1 : 75 € (le prix de 6 heures de stationnement), 52,50 € si tu paies sous 9 jours (- 30 %), 125 € si tu ne paies pas en 3 mois (majoration de 50 €).\nVoiture thermique de plus de 1,6 tonne : 225 €. Sources : Ville de Paris, service-public.fr.\n\nSources :\n• Ville de Paris, « Le forfait post-stationnement (FPS) et le RAPO à Paris » (mis à jour le 12/10/2026) : FPS = tarif de 6 heures de stationnement, véhicule léger 75 € en zone 1 et 50 € en zone 2, 2-roues 37,50 € / 25 €, véhicule lourd (+ de 1,6 tonne en thermique, 2 tonnes en basse émission) 225 € / 150 €, tarif minoré (- 30 %) dans les 9 jours suivant l'envoi de l'avis, 3 mois pour payer, puis majoration de 50 € : https://www.paris.fr/pages/forfait-post-stationnement-et-recours-administratif-prealable-obligatoire-5260\n• service-public.fr F34440 (vérifié le 29/10/2026) : le FPS remplace l'amende de 17 €, montant fixé par la commune, plafonné au prix de la durée maximale autorisée, 3 mois pour payer, majoration de 20 % du FPS impayé sans pouvoir être inférieure à 50 € : https://www.service-public.gouv.fr/particuliers/vosdroits/F34440\n• Roole (24/05/2026) : montants et tarifs minorés à Paris (52,50 € en zone 1, 157,50 € pour un véhicule lourd) : https://media.roole.fr/quotidien/au-volant/stationnement-a-paris-combien-coute-un-fps-et-comment-payer-moins-cher-lavis-de-paiement\n• Onepark : 75 € en zone 1, 52,50 € sous 9 jours, majoration de 50 € : https://www.onepark.co/be-fr/wiki/120-tout-sur-les-parkings/1324-fps-a-paris-forfait-post-stationnement-montants-delais-et-contestation\nCalculs (voiture légère, zone 1 = arrondissements 1 à 11) : minoré 75 × (1 − 30 %) = 52,50 €. Non payé en 3 mois : 75 + 50 = 125 €. Véhicule lourd : 225 € = 3 × 75 €.\nZone 2 (12e au 20e) : 50 €, 35 € minoré. Le tarif minoré se paie en ligne ; la majoration est réduite de 20 % si tu paies dans le mois qui suit l'avertissement. Ailleurs en France, chaque commune fixe son propre montant.\n\n#stationnement #paris #voiture #prix #levraiprix",
+      "categoryId": "27",
+      "defaultLanguage": "fr",
+      "defaultAudioLanguage": "fr",
+      "tags": [
+        "stationnement",
+        "paris",
+        "voiture",
+        "prix",
+        "levraiprix"
+      ]
+    },
+    "status": {
+      "privacyStatus": "public",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": false
+    }
+  }
+}
