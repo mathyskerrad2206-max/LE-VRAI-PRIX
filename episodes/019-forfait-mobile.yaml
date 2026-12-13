@@ -16,6 +16,7 @@ pinned_comment: |
   • Arcep, « Marché des communications électroniques en France, année 2025 (résultats provisoires) », mis à jour le 28/05/2026 : un client a dépensé en moyenne 15 euros HT par mois pour un forfait mobile en 2025 ; les clients actifs consomment 18 Go par mois en moyenne : https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/observatoire-des-marches-des-communications-electroniques-en-france/marche-communications-electroniques-france-2025-resultats-provisoires.html
   • Arcep, « Les chiffres au 2e trimestre 2026 » (08/10/2026) : 19,3 Go par mois et par client, 44 % des cartes SIM actives en 5G : https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/observatoire-des-marches-des-communications-electroniques-en-france/marche-des-communications-electroniques-en-france-les-chiffres-au-2eme-trimestre-2026.html
   • economie.gouv.fr, « TVA : quels sont les taux de votre quotidien ? » : taux normal de 20 % sur la plupart des biens et services : https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien
+  • BOFiP-Impôts, BOI-TVA-LIQ-10 (doctrine fiscale) : coefficient « 0,833 pour un taux de TVA fixé à 20 % » : https://bofip.impots.gouv.fr/bofip/1380-PGP.html/identifiant=BOI-TVA-LIQ-10-20240821
   Calculs : 15 € HT × 1,20 = 18 € TTC par mois. Par an : 18 × 12 = 216 €, dont 180 € HT pour l'opérateur et 36 € de TVA. Prix du Go : 18 € / 18 Go = 1 € (moyenne 2025).
   C'est une moyenne nationale : ton forfait peut coûter bien moins (offres d'entrée de gamme) ou bien plus (téléphone inclus, gros forfaits).
 
@@ -44,10 +45,16 @@ sources:
     url: "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien"
     accessed: "2026-12-12"
     excerpts: ["Le taux normal est fixé à", "la plupart des ventes de biens et des prestations de services"]
+  bofip:
+    publisher: "BOFiP-Impôts (Direction générale des Finances publiques)"
+    title: "TVA - Liquidation - Taux - Généralités (BOI-TVA-LIQ-10)"
+    url: "https://bofip.impots.gouv.fr/bofip/1380-PGP.html/identifiant=BOI-TVA-LIQ-10-20240821"
+    accessed: "2026-12-13"
+    excerpts: ["pour un taux de TVA fixé à 20", "Le taux normal est applicable aux opérations portant sur des biens"]
 
 facts:
   - {id: ht_mois, value: 15, unit: "€", sources: [arcep2025], claim: "Dépense moyenne HT par mois et par client pour un forfait mobile en 2025"}
-  - {id: tva_taux, value: 20, unit: "%", sources: [economie], claim: "Taux normal de TVA"}
+  - {id: tva_taux, value: 20, unit: "%", sources: [economie, bofip], claim: "Taux normal de TVA"}
   - {id: go_mois, value: 18, unit: "Go", sources: [arcep2025], claim: "Données consommées par mois par client actif en 2025"}
   - {id: go_2026, value: 19.3, unit: "Go", sources: [arcep_t2], claim: "Données consommées par mois et par client au 2e trimestre 2026"}
   - {id: cinq_g, value: 44, unit: "%", sources: [arcep_t2], claim: "Part des cartes SIM actives en 5G au 2e trimestre 2026"}

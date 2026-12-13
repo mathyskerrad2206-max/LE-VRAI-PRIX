@@ -121,13 +121,6 @@
   sources_a_trouver:
   - impots.gouv.fr calcul de la taxe foncière et revalorisation des valeurs locatives
   - DGFiP / collectivites-locales.gouv.fr taux moyens votés
-- slug: permis-de-conduire-cout
-  category: auto
-  hook_type: chiffre-choc
-  angle: "Passer le permis B : heures de conduite (20 minimum), redevance d’examen, prix moyen de l'heure — et ce que couvre le CPF"
-  sources_a_trouver:
-  - service-public.fr permis B coût et heures minimales
-  - securite-routiere.gouv.fr / ministère de l'Intérieur données auto-écoles
 - slug: box-internet
   category: tech
   hook_type: question
@@ -135,3 +128,18 @@
   sources_a_trouver:
   - Arcep observatoire des marchés (facture moyenne fixe)
   - economie.gouv.fr taux de TVA
+- slug: cheque-energie
+  category: energie
+  hook_type: question
+  angle: "Chèque énergie : montant selon tes revenus (barème à vérifier) et ton foyer — barème officiel, qui le reçoit, comment il est versé (pédagogique)"
+  sources_a_trouver:
+  - service-public.fr chèque énergie (montants et conditions)
+  - chequeenergie.gouv.fr barème
+- slug: cout-reel-du-permis
+  category: auto
+  hook_type: chiffre-choc
+  note: '13/12/2026 : le prêt « permis à 1 € par jour » a été traité (ép. 20) ; reste le coût total moyen (heure de conduite, nombre d''heures moyen) — aucun chiffre officiel trouvé sur service-public / INC, chercher une source ministère de l''Intérieur ou DGCCRF'
+  angle: "Coût total du permis B : 20 h minimum, prix de l'heure, code à 30 €, présentation à l'examen"
+  sources_a_trouver:
+  - ministère de l'Intérieur / Sécurité routière bilan du permis de conduire
+  - DGCCRF enquête auto-écoles

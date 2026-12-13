@@ -1,0 +1,116 @@
+# Le Vrai Prix — épisode 20 (permis à 1 € par jour : prêt de 600 à 1 200 €, 30 € par mois, jusqu'à 40 mois, + 300 € si échec)
+id: ep020
+slug: permis-un-euro-par-jour
+series: Le Vrai Prix
+episode_number: 20
+category: argent
+hook_type: chiffre-choc        # sert au test A/B des accroches
+title: "Permis à 1 € par jour 2026 : jusqu'à 1 200 € à rembourser, 30 € par mois pendant 40 mois"
+description: |
+  Le « permis à 1 € par jour », c'est un prêt à taux zéro pour les 15-25 ans : 600, 800, 1 000 ou 1 200 € pour la formation, les intérêts étant payés par l'État.
+  Tu rembourses 30 € par mois : 1 200 € = 40 mois. Si tu rates l'épreuve pratique, un prêt complémentaire de 300 € est possible. Et l'inscription au code coûte 30 €, à repayer en cas d'échec.
+  Contenu pédagogique, pas un conseil. Sources : France Travail (aide de l'État), service-public.fr, INC.
+hashtags: ["#permis", "#permisdeconduire", "#argent", "#prix", "#levraiprix"]
+pinned_comment: |
+  Sources :
+  • France Travail, « Permis à 1 € par jour » (aide proposée par l'État, mise à jour le 22/06/2026) : jeunes de 15 à 25 ans révolus, quatre niveaux de prêts (600, 800, 1 000 ou 1 200 €), prêt complémentaire de 300 € après un échec à l'épreuve pratique, remboursement sur la base de 30 € par mois, 20 à 40 mois selon le montant emprunté, intérêts pris en charge par l'État : https://mes-aides.francetravail.fr/etat/permis-a-1par-jour
+  • justice.fr / service-public (mis à jour le 01/04/2026) : prêt à taux zéro, mensualités de 30 € maximum, 300 € en cas d'échec à l'épreuve pratique : https://www.justice.fr/fiche/payer-permis-conduire-permis-euro-apprenti-chomeur
+  • service-public.fr F2828 « Permis B » (vérifié le 26/05/2025) : l'inscription au code coûte 30 €, à repayer en cas d'échec ; 20 heures de conduite au minimum : https://www.service-public.gouv.fr/particuliers/vosdroits/F2828
+  • INC (vérifié le 27/03/2026) : 30 € TTC quel que soit l'endroit où tu passes le code : https://www.inc-conso.fr/content/auto-ecole-quel-age-passer-le-permis-quel-cout-quelles-aides-financieres
+  Calculs : 1 200 € / 30 € par mois = 40 mois ; 600 € / 30 € = 20 mois. Montant maximal empruntable avec le prêt complémentaire : 1 200 + 300 = 1 500 €.
+  Le prêt passe par une banque partenaire et une auto-école agréée ; il reste un crédit : vérifie que tu peux rembourser avant de t'engager. Contenu pédagogique, pas un conseil.
+
+summary_title: "Ton prêt permis"
+total_label: "au maximum :"
+
+# Chaque chiffre affiché à l'écran doit venir d'un fait sourcé ci-dessous ou d'une constante déclarée.
+constants: [1, 2026]
+
+sources:
+  francetravail:
+    publisher: "France Travail — aide proposée par l'État"
+    title: "Permis à 1 € par jour"
+    url: "https://mes-aides.francetravail.fr/etat/permis-a-1par-jour"
+    accessed: "2026-12-13"
+    excerpts: ["quatre niveaux de prêts sont proposés", "ou 1 200", "un seul niveau de prêt est proposé", "Le remboursement se fait sur la base de 30", "20 à 40 mois selon le montant emprunté", "15 à 25 ans"]
+  justice:
+    publisher: "justice.fr (fiche service-public.fr F13609)"
+    title: "Payer son permis de conduire : permis à 1 euro, apprenti, chômeur"
+    url: "https://www.justice.fr/fiche/payer-permis-conduire-permis-euro-apprenti-chomeur"
+    accessed: "2026-12-13"
+    excerpts: ["Vous remboursez le prêt par mensualités de 30", "ou 1 200", "Formation complémentaire en cas d", "taux zéro"]
+  sp_permis:
+    publisher: "service-public.gouv.fr (Direction de l'information légale et administrative)"
+    title: "Permis B : voiture ou camionnette (F2828)"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2828"
+    accessed: "2026-12-13"
+    excerpts: ["inscription au code coûte 30", "vous devez repayer cette somme", "20 heures au minimum"]
+  inc:
+    publisher: "Institut national de la consommation (INC)"
+    title: "Auto-école : à quel âge passer le permis ? Quel coût ? Quelles aides financières ?"
+    url: "https://www.inc-conso.fr/content/auto-ecole-quel-age-passer-le-permis-quel-cout-quelles-aides-financieres"
+    accessed: "2026-12-13"
+    excerpts: ["Il est de 30", "4 niveaux de prêts sont proposés"]
+
+facts:
+  - {id: pret_min, value: 600, unit: "€", sources: [francetravail, justice, inc], claim: "Plus petit niveau de prêt permis à 1 € par jour"}
+  - {id: pret_max, value: 1200, unit: "€", sources: [francetravail, justice, inc], claim: "Plus haut niveau de prêt pour la formation initiale"}
+  - {id: pret_comp, value: 300, unit: "€", sources: [francetravail, justice, inc], claim: "Prêt complémentaire après un échec à l'épreuve pratique"}
+  - {id: mensualite, value: 30, unit: "€", sources: [francetravail, justice, inc], claim: "Remboursement mensuel (base / maximum)"}
+  - {id: code, value: 30, unit: "€", sources: [sp_permis, inc], claim: "Inscription à l'examen du code, à repayer en cas d'échec"}
+  - {id: age_min, value: 15, unit: "ans", sources: [francetravail, justice, inc], claim: "Âge minimum pour le prêt"}
+  - {id: age_max, value: 25, unit: "ans", sources: [francetravail, justice, inc], claim: "Âge maximum pour le prêt"}
+  - {id: mois_max, value: 40, unit: "mois", derived: "pret_max / mensualite", claim: "Durée de remboursement de 1 200 € à 30 € par mois"}
+  - {id: mois_min, value: 20, unit: "mois", derived: "pret_min / mensualite", claim: "Durée de remboursement de 600 € à 30 € par mois"}
+  - {id: total, value: 1500, unit: "€", derived: "pret_max + pret_comp", claim: "Montant maximal empruntable avec le prêt complémentaire"}
+
+checks:
+  - {name: "prêt initial + prêt complémentaire = maximum", parts: [pret_max, pret_comp], total: total, tolerance: 0.01}
+
+# Rien d'extérieur : visuels dessinés par le code, musique générée par le code.
+rights:
+  assets: []
+  music: {type: procedural, license: "créée par le pipeline — droits propres"}
+
+voice: true
+
+scenes:
+  - type: hook
+    duration: 4.4
+    narration: "Ton permis à un euro par jour ? En vrai, c'est jusqu'à mille deux cents euros à rembourser."
+    lines:
+      - {t: 0.0, text: "Ton permis « 1 € par jour »", size: 64}
+      - {t: 0.0, text: "1 200 €", size: 170, color: red}
+      - {t: 1.8, text: "à rembourser", size: 62}
+  - type: intro
+    duration: 4.4
+    narration: "C'est un prêt à taux zéro, pour les quinze à vingt-cinq ans. L'État paie les intérêts. Décortiquons."
+    title: "Le prêt permis"
+    subtitle: "de 15 à 25 ans\nintérêts payés par l'État"
+    source: "Sources : France Travail (État), service-public.fr"
+  - type: stack
+    duration: 5.6
+    reveal: 0
+    narration: "Tu choisis : de six cents à mille deux cents euros. Puis tu rembourses trente euros par mois. Mille deux cents euros, c'est quarante mois."
+    note: "30 € par mois\n= 40 mois"
+  - type: stack
+    duration: 4.8
+    reveal: 1
+    narration: "Et là, attention : tu rates la conduite ? Un deuxième prêt de trois cents euros."
+    note: "+ 300 € si tu\nrates la conduite"
+  - type: summary
+    duration: 5.4
+    narration: "Et le code ? Trente euros. Raté ? Tu repaies trente euros à chaque nouvelle inscription."
+    rows:
+      - {label: "Prêt", value: "600 à 1 200 €", color: amber}
+      - {label: "Si échec", value: "+ 300 €", color: red}
+      - {label: "Le code", value: "30 €", color: violet}
+  - type: outro
+    duration: 6.2
+    narration: "Et toi, ton permis t'a coûté combien ? Dis-le en commentaire. Et abonne-toi : chaque jour, je décortique un nouveau prix."
+    question: "Ton permis,\ncombien ?"
+    next: "Abonne-toi : chaque jour\nun nouveau prix"
+
+segments:   # parts de la jauge, de bas en haut (total = montant maximal empruntable)
+  - {label: "Prêt initial (max)", fact: pret_max, color: amber}
+  - {label: "Si échec à la conduite", fact: pret_comp, color: red}

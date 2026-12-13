@@ -10,6 +10,7 @@ Règles bloquantes :
 """
 from __future__ import annotations
 
+import html
 import re
 import subprocess
 import tempfile
@@ -139,4 +140,10 @@ def fetch_text(url: str) -> str:
             f.write(r.content)
             f.flush()
             return subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True).stdout
-    return re.sub(r"<[^>]+>", " ", r.text)
+    return html_to_text(r.text)
+
+
+def html_to_text(page: str) -> str:
+    """Texte tel qu'affiché : balises retirées puis entités décodées (&eacute; → é, &nbsp; → espace insécable,
+    &#8217; → ’). Sans ce décodage, un extrait accentué copié depuis la page n'était pas retrouvé (ép. 19, Arcep)."""
+    return html.unescape(re.sub(r"<[^>]+>", " ", page))

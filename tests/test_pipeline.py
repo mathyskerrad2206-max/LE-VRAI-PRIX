@@ -50,6 +50,13 @@ def test_online_excerpt_check():
     assert not rep.ok and any("introuvable" in e for e in rep.errors)
 
 
+def test_html_entities_are_decoded():
+    page = "<p>Un client a d&eacute;pens&eacute; en moyenne&nbsp;<b>15</b> euros, ce qui repr&#233;sente 44&#8239;%</p>"
+    txt = verify.html_to_text(page)
+    norm = verify.re.sub(r"\s+", " ", txt)
+    assert "dépensé en moyenne 15" in norm and "ce qui représente 44" in norm
+
+
 def test_one_unreachable_source_is_tolerated_if_another_confirms():
     pages = {u["url"]: " ".join(u["excerpts"]) for u in SPEC["sources"].values()}
 
